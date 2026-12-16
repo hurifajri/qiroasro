@@ -13,7 +13,9 @@
     "check:packages": "pnpm exec npm-check-updates",
     "fix": "eslint . --fix && prettier --write .",
     "db:push": "drizzle-kit push",
-    "db:seed": "tsx src/db/seed.ts"
+    "db:seed": "tsx src/db/seed.ts",
+    "doctor": "pnpm exec react-doctor",
+    "doctor:ci": "pnpm exec react-doctor ci install"
   },
   "license": "PolyForm-Noncommercial-1.0.0",
   "packageManager": "pnpm@12.18.0",
@@ -72,6 +74,7 @@
     "husky": "^9.1.7",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "react-doctor": "^0.9.23",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",

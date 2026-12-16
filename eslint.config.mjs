@@ -31,6 +31,7 @@ export default defineConfig([
     'next-env.d.ts',
     '.agents/**',
     '.agent/**',
+    '.claude/**',
     '.remember/**',
   ]),
 
