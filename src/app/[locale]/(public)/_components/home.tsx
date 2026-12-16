@@ -253,18 +253,24 @@ function HeroWithLetterNavigation() {
           </p>
 
           <div className="flex w-full max-w-sm flex-col gap-3 pt-1">
-            <Button size="lg" asChild className="h-12 text-sm font-bold">
-              <Link href="/login">{t('cta_login')}</Link>
-            </Button>
-
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="h-12 text-sm font-bold"
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                'h-12 text-sm font-bold',
+              )}
             >
-              <Link href="/playground">{t('cta_playground')}</Link>
-            </Button>
+              {t('cta_login')}
+            </Link>
+            <Link
+              href="/playground"
+              className={cn(
+                buttonVariants({ size: 'lg', variant: 'outline' }),
+                'h-12 text-sm font-bold',
+              )}
+            >
+              {t('cta_playground')}
+            </Link>
           </div>
         </m.div>
       </section>
