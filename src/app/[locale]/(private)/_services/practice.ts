@@ -3,6 +3,7 @@
 import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { unstable_rethrow } from 'next/navigation';
+import { after } from 'next/server';
 import { safeParse } from 'valibot';
 
 import { userMistakeItems, userSavedItems } from '@/db/curriculum-schema';
@@ -411,10 +412,12 @@ export async function getAdaptivePracticeItems(
         );
         candidates = extractAdaptiveRows(result);
       } catch (fnError) {
-        console.warn(
-          '[getAdaptivePracticeItems] fn_get_adaptive_practice_items fallback:',
-          fnError,
-        );
+        after(() => {
+          console.warn(
+            '[getAdaptivePracticeItems] fn_get_adaptive_practice_items fallback:',
+            fnError,
+          );
+        });
       }
     }
 
@@ -534,10 +537,12 @@ export async function recordPracticeAttempt(
       );
       return { ok: true };
     } catch (fnError) {
-      console.warn(
-        '[recordPracticeAttempt] fn_record_practice_attempt fallback:',
-        fnError,
-      );
+      after(() => {
+        console.warn(
+          '[recordPracticeAttempt] fn_record_practice_attempt fallback:',
+          fnError,
+        );
+      });
 
       if (isCorrect) {
         await recordCorrectFallback(userId, targetType, targetSlug);

@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { env } from '@/env';
+import { clientEnv } from '@/env-client';
 import { parseDuration } from '@/lib/utils';
 
 import type { ChallengeQuizResult } from '../schemas/quiz';
@@ -77,7 +77,7 @@ export function ChallengeActions({
       minutes: duration.minutes,
       seconds: duration.seconds,
     });
-    const shareUrl = `${env.NEXT_PUBLIC_APP_URL}/playground`;
+    const shareUrl = `${clientEnv.NEXT_PUBLIC_APP_URL}/playground`;
 
     const imageFile = await captureResultImage(resultRef.current);
     const shared = await tryNativeShare(shareText, shareUrl, imageFile);

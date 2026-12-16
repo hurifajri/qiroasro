@@ -27,6 +27,14 @@ function markTourCompleted(): void {
   }
 }
 
+async function loadDriver() {
+  const [{ driver }] = await Promise.all([
+    import('driver.js'),
+    import('driver.js/dist/driver.css'),
+  ]);
+  return driver;
+}
+
 interface UsePlaygroundTourProps {
   theme: ColorMode;
   onBeforeStart?: () => void;
@@ -207,10 +215,7 @@ export function usePlaygroundTour({
     onBeforeStartRef.current?.();
 
     // Lazy load driver.js and its CSS
-    const [{ driver }] = await Promise.all([
-      import('driver.js'),
-      import('driver.js/dist/driver.css'),
-    ]);
+    const driver = await loadDriver();
 
     // Wait for React to commit and paint any expanded panels / reset filter controls
     await new Promise<void>((resolve) => {

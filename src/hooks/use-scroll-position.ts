@@ -44,7 +44,8 @@ function useScrollPosition(
             y: window.scrollY,
           });
         } else {
-          timeoutId ??= setTimeout(
+          if (timeoutId !== null) return;
+          timeoutId = setTimeout(
             () => {
               lastRun = Date.now();
               setScrollPosition({
