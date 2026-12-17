@@ -12,7 +12,7 @@ import {
   unknown,
 } from 'valibot';
 
-import type { LetterTafkhimType } from '@/components/graph/tajweed-node';
+import type { LetterTafkhimType } from '@/components/graph/tajweed-node-constants';
 
 export const RULE_CATEGORIES = [
   'nun_sukun_tanwin',

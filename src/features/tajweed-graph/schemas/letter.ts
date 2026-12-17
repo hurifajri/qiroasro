@@ -11,7 +11,7 @@ import {
   string,
 } from 'valibot';
 
-import { LETTER_TAFKHIM_TYPES } from '@/components/graph/tajweed-node';
+import { LETTER_TAFKHIM_TYPES } from '@/components/graph/tajweed-node-constants';
 
 export const LetterSchema = object({
   id: pipe(number(), integer()),

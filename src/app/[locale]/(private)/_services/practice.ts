@@ -22,6 +22,7 @@ import {
 } from '@/db/tajwid-schema';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { getSession } from '@/lib/session';
 
 import { getAuthoredQuiz } from '../_lib/quiz-content';
 import {
@@ -522,13 +523,14 @@ async function recordCorrectFallback(
 export async function recordPracticeAttempt(
   input: RecordPracticeAttemptInput,
 ): Promise<{ ok: boolean }> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false };
+
   const parsed = safeParse(RecordPracticeAttemptInputSchema, input);
   if (!parsed.success) return { ok: false };
 
   try {
-    const userId = await getSessionUserId();
-    if (!userId) return { ok: false };
-
     const { targetType, targetSlug, isCorrect } = parsed.output;
 
     try {
@@ -562,13 +564,14 @@ export async function recordPracticeAttempt(
 export async function toggleSavedItem(
   input: ToggleSavedItemInput,
 ): Promise<{ ok: boolean; isSaved: boolean }> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false, isSaved: false };
+
   const parsed = safeParse(ToggleSavedItemInputSchema, input);
   if (!parsed.success) return { ok: false, isSaved: false };
 
   try {
-    const userId = await getSessionUserId();
-    if (!userId) return { ok: false, isSaved: false };
-
     const { targetType, targetSlug } = parsed.output;
 
     const [existing] = await db

@@ -1,8 +1,4 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -12,6 +8,7 @@ import {
   getUserProfileStatistics,
 } from '@/features/gamification/services/gamification';
 import { getUserProfileByUsernameOpt } from '@/features/user-profile/queries/user-profile';
+import { createQueryClient } from '@/lib/query-client';
 
 import { getFriendSuggestions } from '../../_services/social';
 import { Profile } from './_components/profile';
@@ -40,7 +37,7 @@ export default async function ProfilePage({ params }: Readonly<PageProps>) {
   const { locale, username } = await params;
   const t = await getTranslations({ locale, namespace: 'profile_page' });
 
-  const queryClient = new QueryClient();
+  const queryClient = createQueryClient();
 
   // Check if the profile exists before rendering
   const userProfile = await queryClient.fetchQuery(

@@ -28,7 +28,7 @@ export function LocaleSelector({ userId }: Readonly<LocaleSelectorProps>) {
   function handleLocaleChange(newLocale: Locale) {
     router.replace(pathname, { locale: newLocale });
     if (userId) {
-      void updateUserLocale(userId, newLocale);
+      void updateUserLocale(newLocale);
     }
   }
 

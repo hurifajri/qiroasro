@@ -26,7 +26,9 @@ async function captureResultImage(
     // Lazy load html-to-image
     const { toPng } = await import('html-to-image');
     const dataUrl = await toPng(element, { cacheBust: true });
-    const blob = await fetch(dataUrl).then((res) => res.blob());
+    const response = await fetch(dataUrl);
+    if (!response.ok) return undefined;
+    const blob = await response.blob();
     return new File([blob], 'qiroasro-challenge.png', {
       type: 'image/png',
     });

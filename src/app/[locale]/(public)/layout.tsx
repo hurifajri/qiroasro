@@ -13,6 +13,12 @@ import { PublicHeader } from './_components/public-header';
 const APP_NAME = env.NEXT_PUBLIC_APP_NAME;
 const APP_URL = env.NEXT_PUBLIC_APP_URL;
 
+const JSON_LD_ESCAPES: Record<string, string> = {
+  '<': '\\u003c',
+  '>': '\\u003e',
+  '&': '\\u0026',
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: 'global.metadata' });
@@ -76,7 +82,7 @@ export default async function PublicLayout({
             keywords: t('keywords'),
             inLanguage: locale,
             availableLanguage: routing.locales,
-          }),
+          }).replace(/[<>&]/g, (char) => JSON_LD_ESCAPES[char] ?? char),
         }}
       />
     </>

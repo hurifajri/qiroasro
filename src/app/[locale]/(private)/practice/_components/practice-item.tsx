@@ -45,38 +45,36 @@ export function PracticeItem({
   const colors = getPracticeColors(mode.colorCode);
 
   return (
-    <Item variant="outline" asChild>
-      <li
-        onClick={() => onSelectMode(mode)}
-        onKeyUp={(e) => {
-          if (e.key === 'Enter') {
-            onSelectMode(mode);
-          }
-        }}
-        className={cn(
-          'relative flex w-full cursor-pointer items-center gap-4 rounded-2xl! border-2 p-4! text-left transition-all',
-          colors.card,
-        )}
-      >
-        <ItemContent>
-          <ItemTitle>
-            <h4 className="font-bold">{t(mode.titleKey)}</h4>
-            {mode.isPremium && <SuperBadge />}
-          </ItemTitle>
-          <ItemDescription>{t(mode.descriptionKey)}</ItemDescription>
-        </ItemContent>
-        <ItemMedia
-          variant="icon"
-          className="relative translate-0! self-center!"
-        >
-          <Icon className={cn('size-12', colors.icon)} />
-          {mode.badge && (
-            <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
-              {mode.badge > 99 ? '99+' : mode.badge}
-            </span>
+    <li>
+      <Item variant="outline" asChild>
+        <button
+          type="button"
+          onClick={() => onSelectMode(mode)}
+          className={cn(
+            'relative flex w-full cursor-pointer items-center gap-4 rounded-2xl! border-2 p-4! text-left transition-all',
+            colors.card,
           )}
-        </ItemMedia>
-      </li>
-    </Item>
+        >
+          <ItemContent>
+            <ItemTitle>
+              <span className="font-bold">{t(mode.titleKey)}</span>
+              {mode.isPremium && <SuperBadge />}
+            </ItemTitle>
+            <ItemDescription>{t(mode.descriptionKey)}</ItemDescription>
+          </ItemContent>
+          <ItemMedia
+            variant="icon"
+            className="relative translate-0! self-center!"
+          >
+            <Icon className={cn('size-12', colors.icon)} />
+            {mode.badge && (
+              <span className="absolute -top-1 -right-1 flex size-6 items-center justify-center rounded-full bg-amber-600 text-xs font-bold text-white">
+                {mode.badge > 99 ? '99+' : mode.badge}
+              </span>
+            )}
+          </ItemMedia>
+        </button>
+      </Item>
+    </li>
   );
 }

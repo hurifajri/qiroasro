@@ -2,46 +2,25 @@
 
 import { AnimatePresence } from 'motion/react';
 import * as m from 'motion/react-m';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 
 import { cn } from '@/lib/utils';
 
-interface PointAnimationProps {
-  lastPointChange: { value: number; timestamp: number } | null;
-}
+import { useQuizStore } from '../providers/quiz';
 
-interface AnimationItem {
-  value: number;
-  id: string;
-}
-
-export function PointAnimation({
-  lastPointChange,
-}: Readonly<PointAnimationProps>) {
-  const [queue, setQueue] = useState<AnimationItem[]>([]);
-  const lastProcessedTimestamp = useRef<number>(0);
-
-  // Add new animation to queue when challengeLastPointChange changes
-  useEffect(() => {
-    if (
-      lastPointChange &&
-      lastPointChange.timestamp > lastProcessedTimestamp.current
-    ) {
-      lastProcessedTimestamp.current = lastPointChange.timestamp;
-      const id = `${lastPointChange.timestamp}-${crypto.randomUUID()}`;
-      setQueue((prev) => [...prev, { value: lastPointChange.value, id }]);
-    }
-  }, [lastPointChange]);
+export function PointAnimation() {
+  const queue = useQuizStore((s) => s.challengePointAnimations);
+  const shiftPointAnimation = useQuizStore(
+    (s) => s.shiftChallengePointAnimation,
+  );
 
   // Auto-cleanup after animation duration
   useEffect(() => {
-    if (queue.length > 0) {
-      const timer = setTimeout(() => {
-        setQueue((prev) => prev.slice(1));
-      }, 700);
-      return () => clearTimeout(timer);
-    }
-  }, [queue.length]);
+    if (queue.length === 0) return;
+
+    const timer = setTimeout(shiftPointAnimation, 700);
+    return () => clearTimeout(timer);
+  }, [queue.length, shiftPointAnimation]);
 
   if (queue.length === 0) return null;
 

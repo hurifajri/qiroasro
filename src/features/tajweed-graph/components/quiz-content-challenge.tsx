@@ -77,7 +77,6 @@ function Challenge({
   const currQuestionIdx = useQuizStore((s) => s.challengeCurrQuestionIdx);
   const questionScores = useQuizStore((s) => s.challengeQuestionScores);
   const score = useQuizStore((s) => s.challengeScore);
-  const lastPointChange = useQuizStore((s) => s.challengeLastPointChange);
 
   const topContentRef = useRef<HTMLDivElement>(null);
   const [extraTopOffset, setExtraTopOffset] = useState(0);
@@ -102,7 +101,7 @@ function Challenge({
   return (
     <>
       <div ref={topContentRef}>
-        <PointAnimation lastPointChange={lastPointChange} />
+        <PointAnimation />
         <ChallengeProgress
           currQuestionIdx={currQuestionIdx}
           totalQuestion={TOTAL_CHALLENGE_QUESTION}

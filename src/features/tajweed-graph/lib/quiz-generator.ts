@@ -254,6 +254,7 @@ function generateCase1(
 ) {
   const letter = shuffledLetters[0];
   const letterCorrectIds = getCorrectTargetIds(letter);
+  const letterCorrectIdSet = new Set(letterCorrectIds);
   const shuffledCorrectIds = shuffleArray(letterCorrectIds);
   if (shuffledCorrectIds.length === 0) {
     return { questions: [], targets: [] };
@@ -266,7 +267,7 @@ function generateCase1(
 
   const correctTarget = allTargets.find((t) => t.id === selectedTargetId);
   const distractorTargets = shuffleArray(
-    allTargets.filter((t) => !letterCorrectIds.includes(t.id)),
+    allTargets.filter((t) => !letterCorrectIdSet.has(t.id)),
   ).slice(0, settings.targetsPerQuiz - 1);
 
   const targets = correctTarget
@@ -286,17 +287,18 @@ function generateCase2(
 ) {
   const letter = shuffledLetters[0];
   const letterCorrectIds = getCorrectTargetIds(letter);
+  const letterCorrectIdSet = new Set(letterCorrectIds);
 
   const questions: QuizQuestion[] = [
     { letter, correctTargetIds: letterCorrectIds, targetType: type },
   ];
 
   const correctTargets = shuffleArray(
-    allTargets.filter((t) => letterCorrectIds.includes(t.id)),
+    allTargets.filter((t) => letterCorrectIdSet.has(t.id)),
   ).slice(0, settings.targetsPerQuiz - 1);
 
   const distractorTarget = shuffleArray(
-    allTargets.filter((t) => !letterCorrectIds.includes(t.id)),
+    allTargets.filter((t) => !letterCorrectIdSet.has(t.id)),
   )[0];
 
   const targets = distractorTarget

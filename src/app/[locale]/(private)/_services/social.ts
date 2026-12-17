@@ -22,6 +22,7 @@ import {
   type AvatarColorCode,
 } from '@/lib/avatar';
 import { db } from '@/lib/db';
+import { getSession } from '@/lib/session';
 
 import type { ActivityFeedItem, FollowEntry } from '../_schemas/private';
 import {
@@ -86,7 +87,7 @@ async function getSessionUserId(): Promise<string> {
   return session?.user?.id ?? '';
 }
 
-export async function ensureUserActiveLeagueCohort(userId: string): Promise<{
+async function ensureUserActiveLeagueCohort(userId: string): Promise<{
   cohortId: number;
   leagueSlug: string;
 }> {
@@ -446,15 +447,16 @@ export async function getFriendSuggestions(
 export async function toggleFollowUser(
   input: ToggleFollowInput,
 ): Promise<ToggleFollowResult> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false, error: 'unauthorized' };
+
   const parsed = safeParse(ToggleFollowInputSchema, input);
   if (!parsed.success) {
     return { ok: false, error: 'invalid_input' };
   }
 
   try {
-    const userId = await getSessionUserId();
-    if (!userId) return { ok: false, error: 'unauthorized' };
-
     const { targetUserId } = parsed.output;
     if (userId === targetUserId) {
       return { ok: false, error: 'cannot_follow_self' };

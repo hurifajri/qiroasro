@@ -63,7 +63,7 @@ export function Profile({ userId }: Readonly<ProfileProps>) {
     onSubmit: async ({ value }) => {
       setSaveStatus({ type: 'idle' });
 
-      const result = await updateUserProfile(userId, value);
+      const result = await updateUserProfile(value);
 
       if (result.success) {
         await queryClient.invalidateQueries(getUserProfileByUserIdOpt(userId));
@@ -115,6 +115,8 @@ export function Profile({ userId }: Readonly<ProfileProps>) {
                         type="button"
                         size="icon-lg"
                         key={colorCode}
+                        aria-label={`${t('avatar.solid_colors')}: ${colorCode.replaceAll('_', ' ')}`}
+                        aria-pressed={field.state.value === colorCode}
                         onClick={() => field.handleChange(colorCode)}
                         className={cn(
                           'relative rounded-full transition-transform hover:scale-110',
@@ -140,6 +142,8 @@ export function Profile({ userId }: Readonly<ProfileProps>) {
                         type="button"
                         size="icon-lg"
                         key={colorCode}
+                        aria-label={`${t('avatar.gradient_colors')}: ${colorCode.replaceAll('_', ' ')}`}
+                        aria-pressed={field.state.value === colorCode}
                         onClick={() => field.handleChange(colorCode)}
                         className={cn(
                           'relative rounded-full transition-transform hover:scale-110',

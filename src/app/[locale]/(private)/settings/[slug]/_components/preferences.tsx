@@ -26,17 +26,13 @@ import { cn } from '@/lib/utils';
 import { updateUserLocale } from '@/services/user-locale';
 
 interface PreferencesProps {
-  userId: string;
   lessonPreferences: PreferenceToggle[];
 }
 
 type SaveStatus =
   { type: 'idle' } | { type: 'error' | 'success'; messageKey: string };
 
-export function Preferences({
-  userId,
-  lessonPreferences,
-}: Readonly<PreferencesProps>) {
+export function Preferences({ lessonPreferences }: Readonly<PreferencesProps>) {
   const t = useTranslations();
   const locale = useLocale() as Locale;
   const dir = getLocaleDir(locale);
@@ -63,8 +59,12 @@ export function Preferences({
         }
 
         if (value.locale !== locale) {
+          const result = await updateUserLocale(value.locale);
+          if (!result.success) {
+            setSaveStatus({ type: 'error', messageKey: 'save_failed' });
+            return;
+          }
           router.replace(pathname, { locale: value.locale });
-          await updateUserLocale(userId, value.locale);
         }
 
         setSaveStatus({ type: 'success', messageKey: 'save_success' });
@@ -85,10 +85,7 @@ export function Preferences({
   return (
     <form
       id="preferences-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        void form.handleSubmit();
-      }}
+      action={() => form.handleSubmit()}
       className="mx-auto flex max-w-3xl flex-col gap-6"
     >
       {/* Lesson experience */}

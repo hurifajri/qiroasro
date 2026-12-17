@@ -2,7 +2,7 @@ import { ChevronsUpDown, CircleQuestionMarkIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { LETTER_TAFKHIM_GRADIENT } from '@/components/graph/tajweed-node';
+import { LETTER_TAFKHIM_GRADIENT } from '@/components/graph/tajweed-node-constants';
 import {
   Collapsible,
   CollapsibleContent,

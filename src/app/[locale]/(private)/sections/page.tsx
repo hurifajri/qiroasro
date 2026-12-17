@@ -1,10 +1,8 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+
+import { createQueryClient } from '@/lib/query-client';
 
 import { getSectionsWithProgressOpt } from '../_queries/curriculum-progress';
 import { Sections } from './_components/sections';
@@ -34,7 +32,7 @@ export default async function SectionsPage({ params }: Readonly<PageProps>) {
 
   const t = await getTranslations({ locale, namespace: 'sections_page' });
 
-  const queryClient = new QueryClient();
+  const queryClient = createQueryClient();
   await queryClient.prefetchQuery(getSectionsWithProgressOpt());
 
   return (

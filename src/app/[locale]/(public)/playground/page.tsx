@@ -1,8 +1,4 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { ReactFlowProvider } from '@xyflow/react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
@@ -17,6 +13,7 @@ import {
   getOgLocale,
 } from '@/i18n/locale';
 import type { Locale } from '@/i18n/routing';
+import { createQueryClient } from '@/lib/query-client';
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -51,7 +48,7 @@ export default async function PlaygroundPage({ params }: Readonly<PageProps>) {
 
   const t = await getTranslations({ locale, namespace: 'playground_page' });
 
-  const queryClient = new QueryClient();
+  const queryClient = createQueryClient();
   await queryClient.prefetchQuery(getPlaygroundDataOpt());
 
   return (

@@ -2,20 +2,11 @@
 
 import {
   isServer,
-  QueryClient,
+  type QueryClient,
   QueryClientProvider as ReactQueryClientProvider,
 } from '@tanstack/react-query';
 
-function createQueryClient() {
-  return new QueryClient({
-    defaultOptions: {
-      queries: {
-        staleTime: 60 * 1000,
-        retry: 1,
-      },
-    },
-  });
-}
+import { createQueryClient } from '@/lib/query-client';
 
 let browserQueryClient: QueryClient | undefined;
 

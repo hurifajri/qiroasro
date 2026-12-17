@@ -14,6 +14,20 @@ interface LoginButtonProps {
   errorDesc: string;
 }
 
+const DEFAULT_CALLBACK_URL = '/learn';
+
+function safeCallbackUrl(raw: string | null): string {
+  if (
+    !raw ||
+    !raw.startsWith('/') ||
+    raw.startsWith('//') ||
+    raw.includes('\\')
+  ) {
+    return DEFAULT_CALLBACK_URL;
+  }
+  return raw;
+}
+
 export function LoginButton({
   text,
   errorTitle,
@@ -22,7 +36,7 @@ export function LoginButton({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(false);
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get('callbackUrl');
+  const callbackUrl = safeCallbackUrl(searchParams.get('callbackUrl'));
 
   const handleLogin = async () => {
     setIsLoading(true);
@@ -31,7 +45,7 @@ export function LoginButton({
     try {
       await authClient.signIn.social({
         provider: 'google',
-        callbackURL: callbackUrl ?? '/learn',
+        callbackURL: callbackUrl,
       });
     } catch {
       setError(true);

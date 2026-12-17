@@ -1,7 +1,7 @@
 'use client';
 
 import { type Edge, useStoreApi } from '@xyflow/react';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useEffectEvent, useRef } from 'react';
 
 import {
   buildCanvasEdgeItems,
@@ -96,6 +96,8 @@ export function CanvasEdges({ edges }: CanvasEdgesProps) {
     });
   }, [store, syncCanvasSize, rebuildAndDraw]);
 
+  const onDrawOnly = useEffectEvent(drawOnly);
+
   useEffect(() => {
     rebuildAndDraw();
 
@@ -110,12 +112,12 @@ export function CanvasEdges({ edges }: CanvasEdgesProps) {
         state.height === prevState.height;
 
       if (isTransformOnly) {
-        drawOnly();
+        onDrawOnly();
       } else {
         rebuildAndDraw();
       }
     });
-  }, [store, rebuildAndDraw, drawOnly]);
+  }, [store, rebuildAndDraw]);
 
   useEffect(() => {
     edgesRef.current = edges;
@@ -129,7 +131,7 @@ export function CanvasEdges({ edges }: CanvasEdgesProps) {
 
     const animate = (timestamp: number) => {
       dashOffsetRef.current = 10 - ((timestamp / 500) % 1) * 10;
-      drawOnly();
+      onDrawOnly();
       rafIdRef.current = requestAnimationFrame(animate);
     };
 
@@ -141,7 +143,7 @@ export function CanvasEdges({ edges }: CanvasEdgesProps) {
         rafIdRef.current = null;
       }
     };
-  }, [edges, rebuildAndDraw, drawOnly]);
+  }, [edges, rebuildAndDraw]);
 
   return (
     <canvas
