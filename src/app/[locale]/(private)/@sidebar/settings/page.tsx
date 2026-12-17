@@ -1,1 +1,26 @@
-export { default } from '../default';
+import { SettingsNavCard } from '@/features/user-profile/components/settings-nav-card';
+import {
+  MOCK_ACCOUNT_LINKS,
+  MOCK_SUBSCRIPTION_LINKS,
+  MOCK_SUPPORT_LINKS,
+} from '@/features/user-profile/lib/settings-mock-data';
+
+import { LogoutButton } from '../../_components/logout-button';
+
+export default function SettingsIndexSidebar() {
+  return (
+    <>
+      <SettingsNavCard
+        titleKey="account.title"
+        links={MOCK_ACCOUNT_LINKS}
+        activeId="preferences"
+      />
+      <SettingsNavCard
+        titleKey="subscription.title"
+        links={MOCK_SUBSCRIPTION_LINKS}
+      />
+      <SettingsNavCard titleKey="support.title" links={MOCK_SUPPORT_LINKS} />
+      <LogoutButton />
+    </>
+  );
+}

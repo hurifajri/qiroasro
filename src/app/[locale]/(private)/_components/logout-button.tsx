@@ -7,25 +7,33 @@ import { Button } from '@/components/ui/button';
 import { useRouter } from '@/i18n/navigation';
 import { authClient } from '@/lib/auth-client';
 
+async function runLogout(
+  onSuccess: () => void,
+  onFinally: () => void,
+): Promise<void> {
+  try {
+    await authClient.signOut({ fetchOptions: { onSuccess } });
+  } finally {
+    onFinally();
+  }
+}
+
 export function LogoutButton() {
   const t = useTranslations('global.private_layout');
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
   async function handleLogout() {
-    try {
-      setIsPending(true);
-      await authClient.signOut({
-        fetchOptions: {
-          onSuccess: () => {
-            router.push('/');
-            router.refresh();
-          },
-        },
-      });
-    } finally {
-      setIsPending(false);
-    }
+    setIsPending(true);
+    await runLogout(
+      () => {
+        router.push('/');
+        router.refresh();
+      },
+      () => {
+        setIsPending(false);
+      },
+    );
   }
 
   return (

@@ -1,8 +1,4 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
@@ -13,6 +9,7 @@ import {
   getOgLocale,
 } from '@/i18n/locale';
 import type { Locale } from '@/i18n/routing';
+import { createQueryClient } from '@/lib/query-client';
 
 import { Home } from './_components/home';
 
@@ -46,7 +43,7 @@ export default async function HomePage({ params }: PageProps) {
 
   const t = await getTranslations({ locale, namespace: 'home_page' });
 
-  const queryClient = new QueryClient();
+  const queryClient = createQueryClient();
   await queryClient.prefetchQuery(getPlaygroundDataOpt());
 
   return (

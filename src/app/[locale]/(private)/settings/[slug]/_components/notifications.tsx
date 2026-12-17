@@ -29,9 +29,21 @@ export function Notifications({
 }: Readonly<NotificationsProps>) {
   const t = useTranslations('settings_page.notifications');
 
-  const [notifications, setNotifications] =
-    useState<NotificationCheckbox[]>(generalNotifications);
-  const [reminder, setReminder] = useState<DailyReminder>(dailyReminder);
+  const [notificationOverrides, setNotificationOverrides] = useState<
+    Record<string, boolean>
+  >({});
+  const [reminderOverrides, setReminderOverrides] = useState<
+    Partial<Pick<DailyReminder, 'checked' | 'time'>>
+  >({});
+
+  const notifications = generalNotifications.map((notif) => ({
+    ...notif,
+    checked: notificationOverrides[notif.id] ?? notif.checked,
+  }));
+  const reminder: DailyReminder = {
+    ...dailyReminder,
+    ...reminderOverrides,
+  };
 
   const timeOptions = [
     { value: '05:00', label: '5:00 AM' },
@@ -52,17 +64,15 @@ export function Notifications({
   ];
 
   const handleNotificationChange = (id: string, checked: boolean) => {
-    setNotifications((prev) =>
-      prev.map((notif) => (notif.id === id ? { ...notif, checked } : notif)),
-    );
+    setNotificationOverrides((prev) => ({ ...prev, [id]: checked }));
   };
 
   const handleReminderChange = (checked: boolean) => {
-    setReminder((prev) => ({ ...prev, checked }));
+    setReminderOverrides((prev) => ({ ...prev, checked }));
   };
 
   const handleTimeChange = (time: string) => {
-    setReminder((prev) => ({ ...prev, time }));
+    setReminderOverrides((prev) => ({ ...prev, time }));
   };
 
   return (

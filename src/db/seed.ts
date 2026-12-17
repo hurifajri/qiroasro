@@ -1,4 +1,3 @@
-import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { config } from 'dotenv';
@@ -13,9 +12,8 @@ config({ path: '.env' });
 
 async function runSqlFile(sql: postgres.Sql, relativePath: string) {
   const fullPath = path.resolve(process.cwd(), relativePath);
-  const sqlContent = await fs.readFile(fullPath, 'utf8');
   console.info(`[db:seed] Running ${relativePath}...`);
-  await sql.unsafe(sqlContent);
+  await sql.file(fullPath);
 }
 
 async function main() {

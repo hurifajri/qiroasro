@@ -3,6 +3,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { unstable_rethrow } from 'next/navigation';
+import { after } from 'next/server';
 
 import {
   userLessonProgress,
@@ -216,10 +217,12 @@ export async function completeLessonAction(
         sql`SELECT fn_complete_lesson_with_rewards(${userId}, ${topicSlug}, ${unitSlug}, ${lessonOrder}::smallint, ${score}, ${xpEarned}, ${timeSpentSec})`,
       );
     } catch (fnError) {
-      console.warn(
-        '[completeLessonAction] fn_complete_lesson_with_rewards failed, falling back to direct lesson progress insert:',
-        fnError,
-      );
+      after(() => {
+        console.warn(
+          '[completeLessonAction] fn_complete_lesson_with_rewards failed, falling back to direct lesson progress insert:',
+          fnError,
+        );
+      });
       await db
         .insert(userLessonProgress)
         .values({

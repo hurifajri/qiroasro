@@ -5,6 +5,7 @@ import { parse } from 'valibot';
 
 import { userProfiles } from '@/db/user-schema';
 import { db } from '@/lib/db';
+import { getSession } from '@/lib/session';
 
 import {
   type UpdateUserProfile,
@@ -81,7 +82,7 @@ export type UpdateUserProfileResult =
   | { success: true; profile: UserProfile }
   | {
       success: false;
-      error: 'username_taken' | 'not_found' | 'unknown';
+      error: 'unauthorized' | 'username_taken' | 'not_found' | 'unknown';
     };
 
 /**
@@ -89,9 +90,14 @@ export type UpdateUserProfileResult =
  * Validates username uniqueness before updating.
  */
 export async function updateUserProfile(
-  id: string,
   input: UpdateUserProfile,
 ): Promise<UpdateUserProfileResult> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) {
+    return { success: false, error: 'unauthorized' };
+  }
+
   try {
     // Validate input
     const validated = parse(UpdateUserProfileSchema, input);
@@ -100,7 +106,7 @@ export async function updateUserProfile(
     if (validated.username) {
       const availability = await checkUsernameAvailability(
         validated.username,
-        id,
+        userId,
       );
       if (!availability.available) {
         return { success: false, error: 'username_taken' };
@@ -110,7 +116,7 @@ export async function updateUserProfile(
     const result = await db
       .update(userProfiles)
       .set(validated)
-      .where(eq(userProfiles.id, id))
+      .where(eq(userProfiles.id, userId))
       .returning();
 
     const remoteUserProfile = result[0];

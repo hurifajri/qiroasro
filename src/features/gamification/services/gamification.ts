@@ -220,7 +220,7 @@ function getDefaultDailyQuests(): Quest[] {
   }));
 }
 
-export async function getUserDailyQuestsById(userId: string): Promise<Quest[]> {
+async function getUserDailyQuestsById(userId: string): Promise<Quest[]> {
   if (!userId) return getDefaultDailyQuests();
 
   try {

@@ -39,6 +39,8 @@ import { getRootLetters } from '../lib/letter';
 import { usePlaygroundStore } from '../providers/playground';
 import { useQuizStore } from '../providers/quiz';
 import { getPlaygroundDataOpt } from '../queries/tajweed-graph';
+import type { EdgeStyleOptions } from '../schemas/graph';
+import type { Letter } from '../schemas/letter';
 import { CanvasEdges } from './canvas-edges';
 import { GraphFilter } from './graph-filter';
 import { GraphLegend } from './graph-legend';
@@ -63,19 +65,94 @@ const EMPTY_EDGES: FlowEdge[] = [];
 const PRO_OPTIONS = { hideAttribution: true };
 const FIT_VIEW_OPTIONS = { padding: 0.2 };
 
-export function Playground() {
-  const t = useTranslations('playground_page');
-  const locale = useLocale() as Locale;
-  const dir = getLocaleDir(locale);
-  const { theme } = useTheme();
-  const { isMounted } = useMounted();
-  const colorMode = (isMounted ? theme : 'light') as ColorMode;
+function usePlaygroundHighlight(
+  nodes: FlowNode[],
+  edges: FlowEdge[],
+  edgeStyle: EdgeStyleOptions,
+) {
+  const selectedNodeId = usePlaygroundStore((s) => s.selectedNodeId);
+  const connectedNodeIds = usePlaygroundStore((s) => s.connectedNodeIds);
+  const connectedEdgeIds = usePlaygroundStore((s) => s.connectedEdgeIds);
+  const updateHighlight = usePlaygroundStore((s) => s.updateHighlight);
 
+  const highlightedNodes = useMemo(
+    () => applyNodesHighlight(nodes, selectedNodeId, connectedNodeIds),
+    [nodes, connectedNodeIds, selectedNodeId],
+  );
+
+  const highlightedEdges = useMemo(
+    () =>
+      applyEdgesHighlight(edges, {
+        selectedNodeId,
+        connectedEdgeIds,
+        edgeStyle,
+      }),
+    [edges, connectedEdgeIds, selectedNodeId, edgeStyle],
+  );
+
+  // Debounce ref for highlight updates
+  const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+
+  useEffect(() => {
+    return () => {
+      if (highlightTimeoutRef.current) {
+        clearTimeout(highlightTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  // Handle node click - debounced to prevent rapid highlight recalculations
+  const handleNodeClick = useCallback(
+    (_event: React.MouseEvent, node: FlowNode) => {
+      if (highlightTimeoutRef.current) {
+        clearTimeout(highlightTimeoutRef.current);
+      }
+
+      highlightTimeoutRef.current = setTimeout(() => {
+        // Toggle selection: if same node clicked again, deselect
+        const newSelectedId = selectedNodeId === node.id ? null : node.id;
+        updateHighlight(newSelectedId, edges);
+      }, 100);
+    },
+    [selectedNodeId, edges, updateHighlight],
+  );
+
+  // Handle pane click - debounced to clear selection
+  const handlePaneClick = useCallback(() => {
+    if (highlightTimeoutRef.current) {
+      clearTimeout(highlightTimeoutRef.current);
+    }
+
+    highlightTimeoutRef.current = setTimeout(() => {
+      updateHighlight(null, edges);
+    }, 100);
+  }, [edges, updateHighlight]);
+
+  return {
+    highlightedNodes,
+    highlightedEdges,
+    handleNodeClick,
+    handlePaneClick,
+  };
+}
+
+type PlaygroundFilterPanelProps = Readonly<{
+  dir: 'ltr' | 'rtl';
+  letters: readonly Letter[];
+  onParamChange: (name: string, value: string) => void;
+}>;
+
+function PlaygroundFilterPanel({
+  dir,
+  letters,
+  onParamChange,
+}: PlaygroundFilterPanelProps) {
   const viewMode = usePlaygroundStore((s) => s.viewMode);
   const layoutMode = usePlaygroundStore((s) => s.layoutMode);
   const hierarchyDirection = usePlaygroundStore((s) => s.hierarchyDirection);
   const selectedLetterId = usePlaygroundStore((s) => s.selectedLetterId);
-  const selectedNodeId = usePlaygroundStore((s) => s.selectedNodeId);
   const edgeStyle = usePlaygroundStore((s) => s.edgeStyle);
   const isTraitVisible = usePlaygroundStore((s) => s.isTraitVisible);
   const isArticulationVisible = usePlaygroundStore(
@@ -83,8 +160,6 @@ export function Playground() {
   );
   const isFilterOpen = usePlaygroundStore((s) => s.isFilterOpen);
   const isLegendOpen = usePlaygroundStore((s) => s.isLegendOpen);
-  const connectedNodeIds = usePlaygroundStore((s) => s.connectedNodeIds);
-  const connectedEdgeIds = usePlaygroundStore((s) => s.connectedEdgeIds);
   const setViewMode = usePlaygroundStore((s) => s.setViewMode);
   const setLayoutMode = usePlaygroundStore((s) => s.setLayoutMode);
   const setHierarchyDirection = usePlaygroundStore(
@@ -98,11 +173,139 @@ export function Playground() {
   );
   const setIsFilterOpen = usePlaygroundStore((s) => s.setIsFilterOpen);
   const setIsLegendOpen = usePlaygroundStore((s) => s.setIsLegendOpen);
+
+  return (
+    <Panel
+      position={dir === 'ltr' ? 'top-left' : 'top-right'}
+      className={cn(
+        'm-0! flex w-full flex-col gap-2 p-3 sm:w-auto',
+        dir === 'rtl' && 'items-end',
+      )}
+    >
+      <GraphFilter
+        dir={dir}
+        isOpen={isFilterOpen}
+        onOpenChange={setIsFilterOpen}
+        viewMode={viewMode}
+        layoutMode={layoutMode}
+        hierarchyDirection={hierarchyDirection}
+        edgeStyle={edgeStyle}
+        isTraitVisible={isTraitVisible}
+        isArticulationVisible={isArticulationVisible}
+        letters={letters}
+        selectedLetterId={selectedLetterId}
+        onViewModeChange={setViewMode}
+        onLayoutModeChange={setLayoutMode}
+        onHierarchyDirectionChange={setHierarchyDirection}
+        onEdgeStyleChange={setEdgeStyle}
+        onTraitVisibleChange={setIsTraitVisible}
+        onArticulationVisibleChange={setIsArticulationVisible}
+        onLetterSelect={setSelectedLetterId}
+        onParamChange={onParamChange}
+      />
+
+      <GraphLegend
+        dir={dir}
+        isOpen={isLegendOpen}
+        onOpenChange={setIsLegendOpen}
+        isTraitVisible={isTraitVisible}
+        isArticulationVisible={isArticulationVisible}
+      />
+    </Panel>
+  );
+}
+
+type PlaygroundActionPanelsProps = Readonly<{
+  dir: 'ltr' | 'rtl';
+  edges: FlowEdge[];
+  quizLabel: string;
+  helpLabel: string;
+  onOpenQuiz: () => void;
+  onStartTour: () => void;
+}>;
+
+function PlaygroundActionPanels({
+  dir,
+  edges,
+  quizLabel,
+  helpLabel,
+  onOpenQuiz,
+  onStartTour,
+}: PlaygroundActionPanelsProps) {
+  return (
+    <>
+      <Panel
+        position={dir === 'ltr' ? 'bottom-left' : 'bottom-right'}
+        className={cn(
+          'm-0! flex flex-col gap-2 p-3',
+          dir === 'ltr' ? 'items-start' : 'items-end',
+        )}
+      >
+        <Button
+          id="tour-quiz"
+          dir={dir}
+          size="sm"
+          onClick={onOpenQuiz}
+          className="bg-linear-to-r from-accent-sky to-accent-sky-dark text-white"
+        >
+          <TrophyIcon className="size-4" />
+          {quizLabel}
+        </Button>
+        <GraphDownload edges={edges} />
+        <Button
+          id="tour-help"
+          dir={dir}
+          variant="outline"
+          size="sm"
+          onClick={onStartTour}
+          className="bg-background!"
+        >
+          <CircleHelpIcon className="size-4" />
+          {helpLabel}
+        </Button>
+      </Panel>
+
+      <Panel
+        id="tour-controls"
+        position={dir === 'ltr' ? 'bottom-right' : 'bottom-left'}
+        className="m-3!"
+      >
+        <Controls className="static! m-0!" />
+      </Panel>
+    </>
+  );
+}
+
+export function Playground() {
+  const t = useTranslations('playground_page');
+  const locale = useLocale() as Locale;
+  const dir = getLocaleDir(locale);
+  const { theme } = useTheme();
+  const { isMounted } = useMounted();
+  const colorMode = (isMounted ? theme : 'light') as ColorMode;
+
+  const viewMode = usePlaygroundStore((s) => s.viewMode);
+  const layoutMode = usePlaygroundStore((s) => s.layoutMode);
+  const hierarchyDirection = usePlaygroundStore((s) => s.hierarchyDirection);
+  const selectedLetterId = usePlaygroundStore((s) => s.selectedLetterId);
+  const edgeStyle = usePlaygroundStore((s) => s.edgeStyle);
+  const isTraitVisible = usePlaygroundStore((s) => s.isTraitVisible);
+  const isArticulationVisible = usePlaygroundStore(
+    (s) => s.isArticulationVisible,
+  );
+  const setViewMode = usePlaygroundStore((s) => s.setViewMode);
+  const setLayoutMode = usePlaygroundStore((s) => s.setLayoutMode);
+  const setHierarchyDirection = usePlaygroundStore(
+    (s) => s.setHierarchyDirection,
+  );
+  const setSelectedLetterId = usePlaygroundStore((s) => s.setSelectedLetterId);
+  const setEdgeStyle = usePlaygroundStore((s) => s.setEdgeStyle);
+  const setIsFilterOpen = usePlaygroundStore((s) => s.setIsFilterOpen);
+  const setIsLegendOpen = usePlaygroundStore((s) => s.setIsLegendOpen);
   const resetFilterSettings = usePlaygroundStore((s) => s.resetFilterSettings);
-  const updateHighlight = usePlaygroundStore((s) => s.updateHighlight);
 
   // Sync playground settings with URL query params
-  const { clearPlaygroundParams } = usePlaygroundParams({
+  const { clearPlaygroundParams, setPlaygroundParam } = usePlaygroundParams({
     currentSettings: {
       viewMode,
       layoutMode,
@@ -205,64 +408,12 @@ export function Playground() {
     setNodes,
   ]);
 
-  const highlightedNodes = useMemo(
-    () => applyNodesHighlight(nodes, selectedNodeId, connectedNodeIds),
-    [nodes, connectedNodeIds, selectedNodeId],
-  );
-
-  const highlightedEdges = useMemo(
-    () =>
-      applyEdgesHighlight(edges, {
-        selectedNodeId,
-        connectedEdgeIds,
-        edgeStyle,
-      }),
-    [edges, connectedEdgeIds, selectedNodeId, edgeStyle],
-  );
-
-  // Debounce ref for highlight updates
-  const highlightTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
-    null,
-  );
-
-  useEffect(() => {
-    return () => {
-      if (highlightTimeoutRef.current) {
-        clearTimeout(highlightTimeoutRef.current);
-      }
-    };
-  }, []);
-
-  // Handle node click - debounced to prevent rapid highlight recalculations
-  const handleNodeClick = useCallback(
-    (_event: React.MouseEvent, node: FlowNode) => {
-      // Clear any pending highlight update
-      if (highlightTimeoutRef.current) {
-        clearTimeout(highlightTimeoutRef.current);
-      }
-
-      // Debounce highlight update (100ms)
-      highlightTimeoutRef.current = setTimeout(() => {
-        // Toggle selection: if same node clicked again, deselect
-        const newSelectedId = selectedNodeId === node.id ? null : node.id;
-        updateHighlight(newSelectedId, edges);
-      }, 100);
-    },
-    [selectedNodeId, edges, updateHighlight],
-  );
-
-  // Handle pane click - debounced to clear selection
-  const handlePaneClick = useCallback(() => {
-    // Clear any pending highlight update
-    if (highlightTimeoutRef.current) {
-      clearTimeout(highlightTimeoutRef.current);
-    }
-
-    // Debounce highlight update (100ms)
-    highlightTimeoutRef.current = setTimeout(() => {
-      updateHighlight(null, edges);
-    }, 100);
-  }, [edges, updateHighlight]);
+  const {
+    highlightedNodes,
+    highlightedEdges,
+    handleNodeClick,
+    handlePaneClick,
+  } = usePlaygroundHighlight(nodes, edges, edgeStyle);
 
   // Letter selector lists the 29 root letters (waw/ya show both variants)
   const memoizedLetters = useMemo(() => getRootLetters(letters), [letters]);
@@ -302,81 +453,19 @@ export function Playground() {
             maxZoom={2}
           >
             <CanvasEdges edges={highlightedEdges} />
-            <Panel
-              position={dir === 'ltr' ? 'top-left' : 'top-right'}
-              className={cn(
-                'm-0! flex w-full flex-col gap-2 p-3 sm:w-auto',
-                dir === 'rtl' && 'items-end',
-              )}
-            >
-              <GraphFilter
-                dir={dir}
-                isOpen={isFilterOpen}
-                onOpenChange={setIsFilterOpen}
-                viewMode={viewMode}
-                layoutMode={layoutMode}
-                hierarchyDirection={hierarchyDirection}
-                edgeStyle={edgeStyle}
-                isTraitVisible={isTraitVisible}
-                isArticulationVisible={isArticulationVisible}
-                letters={memoizedLetters}
-                selectedLetterId={selectedLetterId}
-                onViewModeChange={setViewMode}
-                onLayoutModeChange={setLayoutMode}
-                onHierarchyDirectionChange={setHierarchyDirection}
-                onEdgeStyleChange={setEdgeStyle}
-                onTraitVisibleChange={setIsTraitVisible}
-                onArticulationVisibleChange={setIsArticulationVisible}
-                onLetterSelect={setSelectedLetterId}
-              />
-
-              <GraphLegend
-                dir={dir}
-                isOpen={isLegendOpen}
-                onOpenChange={setIsLegendOpen}
-                isTraitVisible={isTraitVisible}
-                isArticulationVisible={isArticulationVisible}
-              />
-            </Panel>
-
-            <Panel
-              position={dir === 'ltr' ? 'bottom-left' : 'bottom-right'}
-              className={cn(
-                'm-0! flex flex-col gap-2 p-3',
-                dir === 'ltr' ? 'items-start' : 'items-end',
-              )}
-            >
-              <Button
-                id="tour-quiz"
-                dir={dir}
-                size="sm"
-                onClick={handleOpenQuizDialog}
-                className="bg-linear-to-r from-accent-sky to-accent-sky-dark text-white"
-              >
-                <TrophyIcon className="size-4" />
-                {t('quiz.trigger')}
-              </Button>
-              <GraphDownload edges={highlightedEdges} />
-              <Button
-                id="tour-help"
-                dir={dir}
-                variant="outline"
-                size="sm"
-                onClick={startTour}
-                className="bg-background!"
-              >
-                <CircleHelpIcon className="size-4" />
-                {t('tour.help_button')}
-              </Button>
-            </Panel>
-
-            <Panel
-              id="tour-controls"
-              position={dir === 'ltr' ? 'bottom-right' : 'bottom-left'}
-              className="m-3!"
-            >
-              <Controls className="static! m-0!" />
-            </Panel>
+            <PlaygroundFilterPanel
+              dir={dir}
+              letters={memoizedLetters}
+              onParamChange={setPlaygroundParam}
+            />
+            <PlaygroundActionPanels
+              dir={dir}
+              edges={highlightedEdges}
+              quizLabel={t('quiz.trigger')}
+              helpLabel={t('tour.help_button')}
+              onOpenQuiz={handleOpenQuizDialog}
+              onStartTour={startTour}
+            />
 
             {/* <MiniMap
               position="bottom-left"

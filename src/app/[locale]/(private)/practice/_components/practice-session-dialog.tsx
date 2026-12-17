@@ -35,6 +35,133 @@ interface PracticeSessionDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+type PracticeSessionCardProps = Readonly<{
+  item: AdaptivePracticeItem;
+  currentIndex: number;
+  totalItems: number;
+  isSaved: boolean;
+  onToggleSave: () => void;
+  onAttempt: (isCorrect: boolean) => void;
+}>;
+
+function PracticeSessionCard({
+  item,
+  currentIndex,
+  totalItems,
+  isSaved,
+  onToggleSave,
+  onAttempt,
+}: PracticeSessionCardProps) {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <Badge variant="secondary">
+          {currentIndex + 1} / {totalItems}
+        </Badge>
+        <div className="flex items-center gap-2">
+          {item.mistakeCount > 0 && (
+            <Badge variant="outline">{item.mistakeCount}x review</Badge>
+          )}
+          <Button
+            type="button"
+            size="icon-sm"
+            variant="ghost"
+            onClick={onToggleSave}
+            aria-label="Toggle bookmark"
+          >
+            <BookmarkIcon
+              className={cn(
+                'size-4',
+                isSaved && 'fill-amber-400 text-amber-500',
+              )}
+            />
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex flex-col items-center gap-2 rounded-xl border bg-muted/30 p-6 text-center">
+        {item.arabicText && (
+          <p
+            lang="ar"
+            dir="rtl"
+            className="font-arabic text-3xl leading-loose font-bold"
+          >
+            {item.arabicText}
+          </p>
+        )}
+        <p className="text-lg font-bold">{item.title}</p>
+        <p className="text-sm text-muted-foreground">{item.subtitle}</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => onAttempt(false)}
+        >
+          <RotateCcwIcon className="size-4" />
+          Needs Review
+        </Button>
+        <Button type="button" onClick={() => onAttempt(true)}>
+          <CheckIcon className="size-4" />
+          Got It
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+type PracticeSessionBodyProps = Readonly<{
+  isPending: boolean;
+  totalItems: number;
+  safeIndex: number;
+  currentItem: AdaptivePracticeItem | undefined;
+  isSaved: boolean;
+  onToggleSave: () => void;
+  onAttempt: (isCorrect: boolean) => void;
+}>;
+
+function PracticeSessionBody({
+  isPending,
+  totalItems,
+  safeIndex,
+  currentItem,
+  isSaved,
+  onToggleSave,
+  onAttempt,
+}: PracticeSessionBodyProps) {
+  if (isPending) {
+    return (
+      <div className="py-8 text-center text-sm text-muted-foreground">
+        Loading...
+      </div>
+    );
+  }
+
+  if (totalItems === 0) {
+    return (
+      <div className="py-8 text-center text-sm text-muted-foreground">
+        No items available for this practice mode yet.
+      </div>
+    );
+  }
+
+  if (!currentItem) {
+    return null;
+  }
+
+  return (
+    <PracticeSessionCard
+      item={currentItem}
+      currentIndex={safeIndex}
+      totalItems={totalItems}
+      isSaved={isSaved}
+      onToggleSave={onToggleSave}
+      onAttempt={onAttempt}
+    />
+  );
+}
+
 export function PracticeSessionDialog({
   mode,
   open,
@@ -104,79 +231,15 @@ export function PracticeSessionDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {isPending && (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            Loading...
-          </div>
-        )}
-
-        {!isPending && items.length === 0 && (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            No items available for this practice mode yet.
-          </div>
-        )}
-
-        {!isPending && currentItem && (
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <Badge variant="secondary">
-                {safeIndex + 1} / {items.length}
-              </Badge>
-              <div className="flex items-center gap-2">
-                {currentItem.mistakeCount > 0 && (
-                  <Badge variant="outline">
-                    {currentItem.mistakeCount}x review
-                  </Badge>
-                )}
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  variant="ghost"
-                  onClick={() => void handleToggleSave()}
-                  aria-label="Toggle bookmark"
-                >
-                  <BookmarkIcon
-                    className={cn(
-                      'size-4',
-                      isSaved && 'fill-amber-400 text-amber-500',
-                    )}
-                  />
-                </Button>
-              </div>
-            </div>
-
-            <div className="flex flex-col items-center gap-2 rounded-xl border bg-muted/30 p-6 text-center">
-              {currentItem.arabicText && (
-                <p
-                  lang="ar"
-                  dir="rtl"
-                  className="font-arabic text-3xl leading-loose font-bold"
-                >
-                  {currentItem.arabicText}
-                </p>
-              )}
-              <p className="text-lg font-bold">{currentItem.title}</p>
-              <p className="text-sm text-muted-foreground">
-                {currentItem.subtitle}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => void handleAttempt(false)}
-              >
-                <RotateCcwIcon className="size-4" />
-                Needs Review
-              </Button>
-              <Button type="button" onClick={() => void handleAttempt(true)}>
-                <CheckIcon className="size-4" />
-                Got It
-              </Button>
-            </div>
-          </div>
-        )}
+        <PracticeSessionBody
+          isPending={isPending}
+          totalItems={items.length}
+          safeIndex={safeIndex}
+          currentItem={currentItem}
+          isSaved={isSaved}
+          onToggleSave={() => void handleToggleSave()}
+          onAttempt={(isCorrect) => void handleAttempt(isCorrect)}
+        />
       </DialogContent>
     </Dialog>
   );

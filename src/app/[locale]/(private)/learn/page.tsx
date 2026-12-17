@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { Learn } from './_components/learn';
 
@@ -30,7 +31,9 @@ export default async function LearnPage({ params }: Readonly<PageProps>) {
   return (
     <>
       <h1 className="sr-only">{t('title')}</h1>
-      <Learn />
+      <Suspense fallback={null}>
+        <Learn />
+      </Suspense>
     </>
   );
 }

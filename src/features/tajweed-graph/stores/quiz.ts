@@ -21,6 +21,11 @@ import {
   type QuizType,
 } from '../schemas/quiz';
 
+export interface ChallengePointChange {
+  id: string;
+  value: number;
+}
+
 interface QuizState {
   // Base state
   isDialogOpen: boolean;
@@ -45,7 +50,7 @@ interface QuizState {
   challengeScore: ChallengeQuizScore;
   challengeResult: ChallengeQuizResult | null;
   challengeAnalytics: ChallengeQuizAnalytic[];
-  challengeLastPointChange: { value: number; timestamp: number } | null;
+  challengePointAnimations: ChallengePointChange[];
 }
 
 interface QuizAction {
@@ -72,6 +77,7 @@ interface QuizAction {
   startChallenge: () => void;
   nextChallengeQuestion: () => void;
   addConnectionChallengeScore: (isCorrect: boolean) => void;
+  shiftChallengePointAnimation: () => void;
   recordChallengeQuestionScore: (stat: ChallengeQuizQuestionScore) => void;
   addChallengeAnalytic: (analytic: ChallengeQuizAnalytic) => void;
   finishChallenge: () => void;
@@ -91,7 +97,7 @@ const initialChallengeState = {
   challengeScore: DEFAULT_CHALLENGE_QUIZ_SCORE,
   challengeResult: null as ChallengeQuizResult | null,
   challengeAnalytics: [] as ChallengeQuizAnalytic[],
-  challengeLastPointChange: null as { value: number; timestamp: number } | null,
+  challengePointAnimations: [] as ChallengePointChange[],
 };
 
 const initialState: QuizState = {
@@ -155,7 +161,7 @@ export function createQuizStore() {
         challengeScore: DEFAULT_CHALLENGE_QUIZ_SCORE,
         challengeAnalytics: [],
         challengeResult: null,
-        challengeLastPointChange: null,
+        challengePointAnimations: [],
       }),
     nextChallengeQuestion: () =>
       set((state) => ({
@@ -175,12 +181,19 @@ export function createQuizStore() {
               state.challengeScore.incorrectConnection + (isCorrect ? 0 : 1),
             totalPoint: state.challengeScore.totalPoint + pointChange,
           },
-          challengeLastPointChange: {
-            value: pointChange,
-            timestamp: Date.now(),
-          },
+          challengePointAnimations: [
+            ...state.challengePointAnimations,
+            {
+              id: `${Date.now()}-${crypto.randomUUID()}`,
+              value: pointChange,
+            },
+          ],
         };
       }),
+    shiftChallengePointAnimation: () =>
+      set((state) => ({
+        challengePointAnimations: state.challengePointAnimations.slice(1),
+      })),
     recordChallengeQuestionScore: (stat) =>
       set((state) => ({
         challengeQuestionScores: [...state.challengeQuestionScores, stat],

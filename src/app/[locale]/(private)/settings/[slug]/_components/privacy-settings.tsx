@@ -25,15 +25,17 @@ export function PrivacySettings({ settings }: Readonly<PrivacySettingsProps>) {
   const locale = useLocale() as Locale;
   const dir = getLocaleDir(locale);
 
-  const [privacySettings, setPrivacySettings] =
-    useState<PrivacySetting[]>(settings);
+  const [enabledOverrides, setEnabledOverrides] = useState<
+    Record<string, boolean>
+  >({});
+
+  const privacySettings = settings.map((setting) => ({
+    ...setting,
+    enabled: enabledOverrides[setting.id] ?? setting.enabled,
+  }));
 
   const handleToggle = (id: string, enabled: boolean) => {
-    setPrivacySettings((prev) =>
-      prev.map((setting) =>
-        setting.id === id ? { ...setting, enabled } : setting,
-      ),
-    );
+    setEnabledOverrides((prev) => ({ ...prev, [id]: enabled }));
   };
 
   const handleSaveChanges = () => {

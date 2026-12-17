@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import {
   LETTER_TAFKHIM_GRADIENT,
   type LetterTafkhimType,
-} from '@/components/graph/tajweed-node';
+} from '@/components/graph/tajweed-node-constants';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { cn, kebabToSnakeCase } from '@/lib/utils';
@@ -264,10 +264,12 @@ function UserAnswersList({ analytic, isMultiLetter, t }: AnalyticSectionProps) {
   }
 
   if (isMultiLetter && analytic.userSelectedLetterIds) {
+    const correctLetterIdSet = new Set(analytic.correctLetterIds);
+
     return (
       <>
         {analytic.userSelectedLetterIds.map((letterId) => {
-          const isCorrect = analytic.correctLetterIds?.includes(letterId);
+          const isCorrect = correctLetterIdSet.has(letterId);
           const letter = analytic.letters.find((l) => l.id === letterId);
           if (!letter) return null;
 

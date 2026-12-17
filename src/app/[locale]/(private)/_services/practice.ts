@@ -3,6 +3,7 @@
 import { and, asc, count, desc, eq, sql } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import { unstable_rethrow } from 'next/navigation';
+import { after } from 'next/server';
 import { safeParse } from 'valibot';
 
 import { userMistakeItems, userSavedItems } from '@/db/curriculum-schema';
@@ -21,6 +22,7 @@ import {
 } from '@/db/tajwid-schema';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
+import { getSession } from '@/lib/session';
 
 import { getAuthoredQuiz } from '../_lib/quiz-content';
 import {
@@ -411,10 +413,12 @@ export async function getAdaptivePracticeItems(
         );
         candidates = extractAdaptiveRows(result);
       } catch (fnError) {
-        console.warn(
-          '[getAdaptivePracticeItems] fn_get_adaptive_practice_items fallback:',
-          fnError,
-        );
+        after(() => {
+          console.warn(
+            '[getAdaptivePracticeItems] fn_get_adaptive_practice_items fallback:',
+            fnError,
+          );
+        });
       }
     }
 
@@ -519,13 +523,14 @@ async function recordCorrectFallback(
 export async function recordPracticeAttempt(
   input: RecordPracticeAttemptInput,
 ): Promise<{ ok: boolean }> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false };
+
   const parsed = safeParse(RecordPracticeAttemptInputSchema, input);
   if (!parsed.success) return { ok: false };
 
   try {
-    const userId = await getSessionUserId();
-    if (!userId) return { ok: false };
-
     const { targetType, targetSlug, isCorrect } = parsed.output;
 
     try {
@@ -534,10 +539,12 @@ export async function recordPracticeAttempt(
       );
       return { ok: true };
     } catch (fnError) {
-      console.warn(
-        '[recordPracticeAttempt] fn_record_practice_attempt fallback:',
-        fnError,
-      );
+      after(() => {
+        console.warn(
+          '[recordPracticeAttempt] fn_record_practice_attempt fallback:',
+          fnError,
+        );
+      });
 
       if (isCorrect) {
         await recordCorrectFallback(userId, targetType, targetSlug);
@@ -557,13 +564,14 @@ export async function recordPracticeAttempt(
 export async function toggleSavedItem(
   input: ToggleSavedItemInput,
 ): Promise<{ ok: boolean; isSaved: boolean }> {
+  const session = await getSession();
+  const userId = session?.user?.id;
+  if (!userId) return { ok: false, isSaved: false };
+
   const parsed = safeParse(ToggleSavedItemInputSchema, input);
   if (!parsed.success) return { ok: false, isSaved: false };
 
   try {
-    const userId = await getSessionUserId();
-    if (!userId) return { ok: false, isSaved: false };
-
     const { targetType, targetSlug } = parsed.output;
 
     const [existing] = await db

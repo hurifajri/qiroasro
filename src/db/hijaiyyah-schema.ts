@@ -12,11 +12,8 @@ import {
   timestamp,
 } from 'drizzle-orm/pg-core';
 
-const KEBAB_SLUG_REGEX = '^[a-z0-9]+(-[a-z0-9]+)*$';
-
 function kebabCheck(name: string, column: AnyPgColumn) {
-  const regexLiteral = `'${KEBAB_SLUG_REGEX}'`;
-  return check(name, sql`${column} ~ ${sql.raw(regexLiteral)}`);
+  return check(name, sql`${column} ~ '^[a-z0-9]+(-[a-z0-9]+)*$'`);
 }
 
 function positiveCheck(name: string, column: AnyPgColumn) {

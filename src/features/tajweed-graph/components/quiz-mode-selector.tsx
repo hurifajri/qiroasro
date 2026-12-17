@@ -3,7 +3,8 @@
 import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
 
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button-variants';
 import { cn } from '@/lib/utils';
 
 import { useQuizStore } from '../providers/quiz';

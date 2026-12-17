@@ -1,8 +1,4 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
@@ -18,6 +14,7 @@ import {
 } from '@/features/user-profile/lib/settings-mock-data';
 import { getUserProfileByUserIdOpt } from '@/features/user-profile/queries/user-profile';
 import { auth } from '@/lib/auth';
+import { createQueryClient } from '@/lib/query-client';
 
 import { Notifications } from './_components/notifications';
 import { Preferences } from './_components/preferences';
@@ -73,19 +70,13 @@ export default async function SettingsPage({
 
   // Conditional rendering based on slug
   if (slug === 'preferences') {
-    const session = await auth.api.getSession({ headers: await headers() });
-    const userId = session?.user?.id ?? '';
-
     return (
       <>
         <h1 className="hidden pb-3 text-xl font-bold md:mx-auto md:block md:max-w-3xl">
           {t('preferences.title')}
         </h1>
         <Separator className="mb-6 hidden md:mx-auto md:block md:max-w-3xl" />
-        <Preferences
-          userId={userId}
-          lessonPreferences={MOCK_LESSON_PREFERENCES}
-        />
+        <Preferences lessonPreferences={MOCK_LESSON_PREFERENCES} />
       </>
     );
   }
@@ -95,7 +86,7 @@ export default async function SettingsPage({
     const userId = session?.user?.id ?? '';
 
     // Prefetch profile so the Profile component gets it instantly
-    const queryClient = new QueryClient();
+    const queryClient = createQueryClient();
     if (userId) {
       await queryClient.prefetchQuery(getUserProfileByUserIdOpt(userId));
     }

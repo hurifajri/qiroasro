@@ -1,13 +1,10 @@
-import {
-  dehydrate,
-  HydrationBoundary,
-  QueryClient,
-} from '@tanstack/react-query';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
 import { getUserProfileByUserIdOpt } from '@/features/user-profile/queries/user-profile';
 import { auth } from '@/lib/auth';
+import { createQueryClient } from '@/lib/query-client';
 
 import { Private } from './_components/private';
 
@@ -32,7 +29,7 @@ export default async function PrivateLayout({
   const userId = session?.user?.id ?? '';
 
   // Prefetch user profile so client components get it instantly via useSuspenseQuery
-  const queryClient = new QueryClient();
+  const queryClient = createQueryClient();
   if (userId) {
     await queryClient.prefetchQuery(getUserProfileByUserIdOpt(userId));
   }

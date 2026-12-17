@@ -32,6 +32,20 @@ export async function generateMetadata({
   };
 }
 
+async function loadReferenceContent(
+  slug: string,
+  locale: string,
+): Promise<React.ComponentType | null> {
+  try {
+    const mod = (await import(`../_contents/${slug}/${locale}.mdx`)) as {
+      default: React.ComponentType;
+    };
+    return mod.default;
+  } catch {
+    return null;
+  }
+}
+
 export default async function ReferenceSlugPage({
   params,
 }: Readonly<PageProps>) {
@@ -40,17 +54,10 @@ export default async function ReferenceSlugPage({
   const topic = CURRICULUM_TOPICS.find((t) => t.slug === slug);
   if (!topic?.available) notFound();
 
-  const sections = await getTopicReferenceDetails(slug);
-
-  let Content: React.ComponentType | null = null;
-  try {
-    const mod = (await import(`../_contents/${slug}/${locale}.mdx`)) as {
-      default: React.ComponentType;
-    };
-    Content = mod.default;
-  } catch {
-    Content = null;
-  }
+  const [sections, Content] = await Promise.all([
+    getTopicReferenceDetails(slug),
+    loadReferenceContent(slug, locale),
+  ]);
 
   if (!Content && sections.length === 0) {
     notFound();

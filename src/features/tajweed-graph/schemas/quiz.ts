@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 
-import type { LetterTafkhimType } from '@/components/graph/tajweed-node';
+import type { LetterTafkhimType } from '@/components/graph/tajweed-node-constants';
 
 import type { Letter } from './letter';
 import type { NODE_TYPES } from './node';

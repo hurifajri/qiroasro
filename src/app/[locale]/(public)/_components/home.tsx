@@ -26,13 +26,14 @@ import { type ReactNode, useEffect, useMemo, useRef } from 'react';
 import { NodeButton } from '@/components/common/node-button';
 import {
   ArticulationPointNodeShell,
-  LETTER_TAFKHIM_GRADIENT,
   LetterNodeShell,
   TraitNodeShell,
 } from '@/components/graph/tajweed-node';
+import { LETTER_TAFKHIM_GRADIENT } from '@/components/graph/tajweed-node-constants';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { ButtonGroup } from '@/components/ui/button-group';
+import { buttonVariants } from '@/components/ui/button-variants';
 import {
   Card,
   CardContent,

@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { env } from '@/env';
+import { clientEnv } from '@/env-client';
 import { parseDuration } from '@/lib/utils';
 
 import type { ChallengeQuizResult } from '../schemas/quiz';
@@ -26,7 +26,9 @@ async function captureResultImage(
     // Lazy load html-to-image
     const { toPng } = await import('html-to-image');
     const dataUrl = await toPng(element, { cacheBust: true });
-    const blob = await fetch(dataUrl).then((res) => res.blob());
+    const response = await fetch(dataUrl);
+    if (!response.ok) return undefined;
+    const blob = await response.blob();
     return new File([blob], 'qiroasro-challenge.png', {
       type: 'image/png',
     });
@@ -77,7 +79,7 @@ export function ChallengeActions({
       minutes: duration.minutes,
       seconds: duration.seconds,
     });
-    const shareUrl = `${env.NEXT_PUBLIC_APP_URL}/playground`;
+    const shareUrl = `${clientEnv.NEXT_PUBLIC_APP_URL}/playground`;
 
     const imageFile = await captureResultImage(resultRef.current);
     const shared = await tryNativeShare(shareText, shareUrl, imageFile);
