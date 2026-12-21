@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { InAppBrowserBanner } from '@/features/pilot/components/in-app-browser-banner';
 
 import { LoginButton } from './login-button';
 
@@ -16,7 +17,8 @@ export function Login() {
   const t = useTranslations('auth_page');
 
   return (
-    <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-4 p-4 sm:mt-32 sm:max-w-md sm:flex-row">
+    <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-4 p-4 sm:mt-32 sm:max-w-md">
+      <InAppBrowserBanner />
       <Card className="w-full">
         <CardHeader>
           <CardTitle>{t('title')}</CardTitle>

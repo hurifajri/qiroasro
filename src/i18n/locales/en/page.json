@@ -801,5 +801,101 @@
     "error_title": "Login Failed",
     "error_description": "We couldn't log you in. Please try again.",
     "terms": "By continuing, you agree to our Terms of Service & Privacy Policy."
+  },
+  "pilot_classes": {
+    "title": "Pilot Classes",
+    "subtitle": "Join your class, record your recitation, and manage your privacy consents.",
+    "error_title": "Unable to load classes",
+    "error_description": "Please try refreshing this page.",
+    "retry": "Try again",
+    "no_assignments": "No assignments are available yet for your enrolled classes.",
+    "tabs": {
+      "record": "Classes & Record",
+      "submissions": "My Submissions",
+      "privacy": "Privacy & Account"
+    },
+    "in_app": {
+      "title": "Open in your regular browser",
+      "description": "In-app browsers (such as WhatsApp) often block Google sign-in and microphone access. Copy this link or open it in Chrome or Safari to keep your invite code.",
+      "mic_title": "Microphone unavailable in this browser",
+      "mic_description": "Please allow microphone access or open this page in Chrome (Android) or Safari (iOS). Your class invite link stays intact.",
+      "ios_hint": "On iOS: tap the share or menu button and choose Open in Safari.",
+      "open_in_chrome": "Open in Chrome",
+      "copy_link": "Copy link",
+      "copied": "Copied"
+    },
+    "consent_gate": {
+      "title": "Adult (18+) Consent Gate",
+      "description": "Before joining or uploading audio, review and confirm each consent item below.",
+      "draft_badge": "Draft (Pending UU PDP Review)",
+      "draft_blocked_production": "Consent texts are still in draft status and cannot be accepted in production until UU PDP legal review is finalized.",
+      "adult_label": "I confirm I am 18 years or older",
+      "tier1_label": "Required: Tier 1 human recitation review",
+      "tier2_label": "Optional (OFF by default): Tier 2 AI research participation",
+      "saving": "Saving...",
+      "submit": "Save consent and continue"
+    },
+    "join": {
+      "title": "Join a class",
+      "description": "Enter the invite code shared by your teacher.",
+      "input_label": "Class invite code",
+      "placeholder": "e.g. A1B2C3D4",
+      "submit": "Join class",
+      "joining": "Joining...",
+      "joined_success": "Joined class: {name}"
+    },
+    "recorder": {
+      "assess_count": "{count} target(s)",
+      "wav_fallback_label": "Compatibility mode: 16 kHz mono WAV (for older Safari)",
+      "start": "Record",
+      "stop": "Stop",
+      "re_record": "Re-record",
+      "submit": "Upload recitation",
+      "uploading": "Uploading...",
+      "confirming": "Verifying...",
+      "upload_success": "Upload verified and queued for teacher review.",
+      "upload_failed": "Upload failed. Please try again.",
+      "mic_error_generic": "Unable to start microphone recording.",
+      "size_exceeded": "Recording exceeds the {maxMb} MB limit. Please record a shorter clip."
+    },
+    "submissions": {
+      "empty": "You have not uploaded any recitations yet.",
+      "status_uploading": "Uploading",
+      "status_ready_for_review": "Ready for review",
+      "status_failed": "Upload failed",
+      "reviewed_badge": "Teacher feedback ready",
+      "play_audio": "Play",
+      "refresh_audio": "Refresh & play",
+      "playback_error": "Unable to load audio. Please try again.",
+      "delete_button": "Delete",
+      "delete_dialog_title": "Delete this submission?",
+      "delete_dialog_description": "This permanently removes your recording and any associated reviews from the app and queues storage deletion.",
+      "delete_confirm": "Delete permanently",
+      "deleting": "Deleting...",
+      "delete_error": "Unable to delete submission."
+    },
+    "privacy": {
+      "title": "Privacy & Consents",
+      "description": "Manage your consent preferences at any time.",
+      "adult_badge": "Adult 18+",
+      "tier1_badge": "Tier 1 Review",
+      "tier2_badge": "Tier 2 Research",
+      "active": "Active",
+      "inactive": "Inactive",
+      "tier2_toggle_label": "Allow optional Tier 2 research use",
+      "danger_title": "Revoke Consent or Delete Account",
+      "danger_description": "Revoking Tier 1 or deleting your account immediately blocks uploads, hides recordings from reviewers, and queues hard deletion of stored audio.",
+      "revoke_tier1_button": "Revoke Tier 1 consent",
+      "revoke_dialog_title": "Revoke Tier 1 review consent?",
+      "revoke_dialog_description": "This immediately blocks new uploads, hides your recordings from teachers and assessors, and queues hard deletion of your recordings and review voice notes.",
+      "revoke_confirm": "Yes, revoke and delete recordings",
+      "delete_account_button": "Delete account",
+      "delete_dialog_title": "Delete your account?",
+      "delete_dialog_description": "Your profile, sessions, and submissions will be deleted and queued for storage removal. Your account record is replaced with a non-identifying placeholder while consent evidence is retained per legal requirements.",
+      "delete_type_prompt": "Type DELETE to confirm",
+      "delete_confirm": "Delete my account",
+      "cancel": "Cancel",
+      "processing": "Processing..."
+    }
   }
 }

@@ -54,6 +54,7 @@ next-env.d.ts
 !/docs/books/
 !/docs/sql/
 !/docs/master.md
+!/docs/compat-matrix.md
 !/docs/migrations.md
 !/docs/phase1-clarifications.md
 !/docs/storage.md

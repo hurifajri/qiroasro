@@ -20,10 +20,22 @@ function isPrivateRoute(pathname: string): boolean {
   );
 }
 
+function safeRedirectPath(raw: string | null, fallback: string): string {
+  if (
+    !raw ||
+    !raw.startsWith('/') ||
+    raw.startsWith('//') ||
+    raw.includes('\\')
+  ) {
+    return fallback;
+  }
+  return raw;
+}
+
 export default async function middleware(
   request: NextRequest,
 ): Promise<NextResponse> {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
   const preservedLocale = /^\/([a-z]{2})\//.exec(pathname)?.[1];
   const locale = preservedLocale ?? routing.defaultLocale;
   const isLoginPage = /^(?:\/[a-z]{2})?\/login$/.test(pathname);
@@ -35,21 +47,25 @@ export default async function middleware(
     });
 
     if (!session) {
-      // Redirect unauthenticated users to /login (preserving locale)
+      // Redirect unauthenticated users to /login (preserving locale & query string)
       const loginUrl = new URL(`/${locale}/login`, request.url);
-      loginUrl.searchParams.set('callbackUrl', pathname);
+      loginUrl.searchParams.set('callbackUrl', `${pathname}${search}`);
       return NextResponse.redirect(loginUrl);
     }
   }
 
-  // Redirect authenticated users away from /login
+  // Redirect authenticated users away from /login (respecting safe callbackUrl)
   if (isLoginPage) {
     const session = await auth.api.getSession({
       headers: request.headers,
     });
 
     if (session) {
-      return NextResponse.redirect(new URL(`/${locale}/learn`, request.url));
+      const target = safeRedirectPath(
+        request.nextUrl.searchParams.get('callbackUrl'),
+        `/${locale}/learn`,
+      );
+      return NextResponse.redirect(new URL(target, request.url));
     }
   }
 

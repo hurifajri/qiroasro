@@ -801,5 +801,101 @@
     "error_title": "Log Masuk Gagal",
     "error_description": "Kami tidak dapat log masuk ke akaun anda. Sila cuba lagi.",
     "terms": "Dengan meneruskan, anda bersetuju dengan Terma Perkhidmatan & Dasar Privasi kami."
+  },
+  "pilot_classes": {
+    "title": "Kelas Rintis",
+    "subtitle": "Sertai kelas anda, rakam bacaan anda, dan urus persetujuan privasi.",
+    "error_title": "Tidak dapat memuatkan kelas",
+    "error_description": "Sila muat semula halaman ini.",
+    "retry": "Cuba lagi",
+    "no_assignments": "Belum ada tugasan untuk kelas yang anda sertai.",
+    "tabs": {
+      "record": "Kelas & Rakam",
+      "submissions": "Rakaman Saya",
+      "privacy": "Privasi & Akaun"
+    },
+    "in_app": {
+      "title": "Buka dalam pelayar utama anda",
+      "description": "Pelayar dalam aplikasi (seperti WhatsApp) sering menyekat log masuk Google dan akses mikrofon. Salin pautan ini atau buka dalam Chrome/Safari untuk mengekalkan kod jemputan anda.",
+      "mic_title": "Mikrofon tidak tersedia dalam pelayar ini",
+      "mic_description": "Sila benarkan akses mikrofon atau buka halaman ini dalam Chrome (Android) atau Safari (iOS). Pautan jemputan anda kekal.",
+      "ios_hint": "Pada iOS: ketik butang kongsi atau menu dan pilih Buka dalam Safari.",
+      "open_in_chrome": "Buka dalam Chrome",
+      "copy_link": "Salin pautan",
+      "copied": "Disalin"
+    },
+    "consent_gate": {
+      "title": "Persetujuan Dewasa (18+)",
+      "description": "Sebelum menyertai atau memuat naik audio, semak dan sahkan setiap item persetujuan di bawah.",
+      "draft_badge": "Draf (Menunggu Semakan UU PDP)",
+      "draft_blocked_production": "Teks persetujuan masih berstatus draf dan tidak boleh diterima dalam produksi sehingga semakan undang-undang UU PDP dimuktamadkan.",
+      "adult_label": "Saya mengesahkan saya berumur 18 tahun ke atas",
+      "tier1_label": "Wajib: Semakan bacaan manusia Tahap 1",
+      "tier2_label": "Pilihan (MATI secara lalai): Penyertaan penyelidikan AI Tahap 2",
+      "saving": "Menyimpan...",
+      "submit": "Simpan persetujuan dan teruskan"
+    },
+    "join": {
+      "title": "Sertai kelas",
+      "description": "Masukkan kod jemputan yang dikongsi oleh guru anda.",
+      "input_label": "Kod jemputan kelas",
+      "placeholder": "cth. A1B2C3D4",
+      "submit": "Sertai kelas",
+      "joining": "Menyertai...",
+      "joined_success": "Berjaya menyertai kelas: {name}"
+    },
+    "recorder": {
+      "assess_count": "{count} sasaran",
+      "wav_fallback_label": "Mod keserasian: WAV mono 16 kHz (untuk Safari lama)",
+      "start": "Rakam",
+      "stop": "Berhenti",
+      "re_record": "Rakam semula",
+      "submit": "Muat naik bacaan",
+      "uploading": "Memuat naik...",
+      "confirming": "Mengesahkan...",
+      "upload_success": "Muat naik disahkan dan sedia disemak guru.",
+      "upload_failed": "Muat naik gagal. Sila cuba lagi.",
+      "mic_error_generic": "Tidak dapat memulakan rakaman mikrofon.",
+      "size_exceeded": "Rakaman melebihi had {maxMb} MB. Sila rakam klip yang lebih pendek."
+    },
+    "submissions": {
+      "empty": "Anda belum memuat naik sebarang bacaan.",
+      "status_uploading": "Memuat naik",
+      "status_ready_for_review": "Sedia disemak",
+      "status_failed": "Muat naik gagal",
+      "reviewed_badge": "Maklum balas guru tersedia",
+      "play_audio": "Main",
+      "refresh_audio": "Muat semula & main",
+      "playback_error": "Tidak dapat memuatkan audio. Sila cuba lagi.",
+      "delete_button": "Padam",
+      "delete_dialog_title": "Padam rakaman ini?",
+      "delete_dialog_description": "Ini memadam secara kekal rakaman dan ulasan berkaitan daripada aplikasi serta memasukkan pemadaman storan ke dalam giliran.",
+      "delete_confirm": "Padam kekal",
+      "deleting": "Memadam...",
+      "delete_error": "Tidak dapat memadam rakaman."
+    },
+    "privacy": {
+      "title": "Privasi & Persetujuan",
+      "description": "Urus pilihan persetujuan anda pada bila-bila masa.",
+      "adult_badge": "Dewasa 18+",
+      "tier1_badge": "Semakan Tahap 1",
+      "tier2_badge": "Penyelidikan Tahap 2",
+      "active": "Aktif",
+      "inactive": "Tidak aktif",
+      "tier2_toggle_label": "Benarkan penggunaan pilihan penyelidikan Tahap 2",
+      "danger_title": "Tarik Balik Persetujuan atau Padam Akaun",
+      "danger_description": "Menarik balik Tahap 1 atau memadam akaun menyekat muat naik serta-merta, menyembunyikan rakaman daripada penyemak, dan mengantrikan pemadaman audio.",
+      "revoke_tier1_button": "Tarik balik persetujuan Tahap 1",
+      "revoke_dialog_title": "Tarik balik persetujuan semakan Tahap 1?",
+      "revoke_dialog_description": "Ini menyekat muat naik baharu serta-merta, menyembunyikan rakaman daripada guru dan penilai, serta mengantrikan pemadaman kekal rakaman dan nota suara ulasan.",
+      "revoke_confirm": "Ya, tarik balik dan padam rakaman",
+      "delete_account_button": "Padam akaun",
+      "delete_dialog_title": "Padam akaun anda?",
+      "delete_dialog_description": "Profil, sesi, dan rakaman anda akan dipadam dan diantrikan untuk pemadaman storan. Rekod akaun diganti dengan pemegang tempat bukan pengenalan manakala bukti persetujuan disimpan mengikut keperluan undang-undang.",
+      "delete_type_prompt": "Taip DELETE untuk mengesahkan",
+      "delete_confirm": "Padam akaun saya",
+      "cancel": "Batal",
+      "processing": "Memproses..."
+    }
   }
 }

@@ -801,5 +801,101 @@
     "error_title": "Gagal Masuk",
     "error_description": "Kami tidak dapat mengautentikasi akun Anda. Silakan coba lagi.",
     "terms": "Dengan melanjutkan, Anda menyetujui Ketentuan Layanan & Kebijakan Privasi kami."
+  },
+  "pilot_classes": {
+    "title": "Kelas Pilot",
+    "subtitle": "Gabung kelas, rekam bacaan Anda, dan kelola persetujuan privasi.",
+    "error_title": "Gagal memuat halaman kelas",
+    "error_description": "Silakan muat ulang halaman ini.",
+    "retry": "Coba lagi",
+    "no_assignments": "Belum ada tugas pada kelas yang Anda ikuti.",
+    "tabs": {
+      "record": "Kelas & Rekam",
+      "submissions": "Rekaman Saya",
+      "privacy": "Privasi & Akun"
+    },
+    "in_app": {
+      "title": "Buka di browser utama",
+      "description": "Browser dalam aplikasi (seperti WhatsApp) sering memblokir login Google dan akses mikrofon. Salin tautan ini atau buka di Chrome/Safari agar kode undangan tetap tersimpan.",
+      "mic_title": "Mikrofon tidak tersedia di browser ini",
+      "mic_description": "Izinkan akses mikrofon atau buka halaman ini di Chrome (Android) atau Safari (iOS). Kode undangan kelas Anda tetap terjaga.",
+      "ios_hint": "Di iOS: ketuk tombol bagikan atau menu lalu pilih Buka di Safari.",
+      "open_in_chrome": "Buka di Chrome",
+      "copy_link": "Salin tautan",
+      "copied": "Disalin"
+    },
+    "consent_gate": {
+      "title": "Persetujuan Peserta Dewasa (18+)",
+      "description": "Sebelum bergabung atau mengunggah audio, tinjau dan setujui setiap poin di bawah ini.",
+      "draft_badge": "Draf (Menunggu Tinjauan UU PDP)",
+      "draft_blocked_production": "Teks persetujuan masih berstatus draf dan tidak dapat diterima di produksi hingga tinjauan hukum UU PDP selesai.",
+      "adult_label": "Saya menyatakan berusia 18 tahun atau lebih",
+      "tier1_label": "Wajib: Persetujuan Tier 1 (tinjauan bacaan oleh manusia)",
+      "tier2_label": "Opsional (mati secara default): Persetujuan Tier 2 (riset AI)",
+      "saving": "Menyimpan...",
+      "submit": "Simpan persetujuan dan lanjut"
+    },
+    "join": {
+      "title": "Gabung kelas",
+      "description": "Masukkan kode undangan yang dibagikan oleh guru Anda.",
+      "input_label": "Kode undangan kelas",
+      "placeholder": "mis. A1B2C3D4",
+      "submit": "Gabung kelas",
+      "joining": "Memproses...",
+      "joined_success": "Berhasil bergabung ke kelas: {name}"
+    },
+    "recorder": {
+      "assess_count": "{count} target",
+      "wav_fallback_label": "Mode kompatibilitas: WAV mono 16 kHz (untuk Safari lama)",
+      "start": "Rekam",
+      "stop": "Berhenti",
+      "re_record": "Rekam ulang",
+      "submit": "Unggah rekaman",
+      "uploading": "Mengunggah...",
+      "confirming": "Memverifikasi...",
+      "upload_success": "Unggahan terverifikasi dan siap ditinjau guru.",
+      "upload_failed": "Unggahan gagal. Silakan coba lagi.",
+      "mic_error_generic": "Tidak dapat memulai perekaman mikrofon.",
+      "size_exceeded": "Rekaman melebihi batas {maxMb} MB. Silakan rekam lebih singkat."
+    },
+    "submissions": {
+      "empty": "Anda belum mengunggah rekaman apa pun.",
+      "status_uploading": "Mengunggah",
+      "status_ready_for_review": "Siap ditinjau",
+      "status_failed": "Unggahan gagal",
+      "reviewed_badge": "Umpan balik guru tersedia",
+      "play_audio": "Putar",
+      "refresh_audio": "Muat ulang & putar",
+      "playback_error": "Gagal memuat audio. Silakan coba lagi.",
+      "delete_button": "Hapus",
+      "delete_dialog_title": "Hapus rekaman ini?",
+      "delete_dialog_description": "Tindakan ini menghapus permanen rekaman beserta ulasan terkait dari aplikasi dan mengantrekan penghapusan penyimpanan.",
+      "delete_confirm": "Hapus permanen",
+      "deleting": "Menghapus...",
+      "delete_error": "Gagal menghapus rekaman."
+    },
+    "privacy": {
+      "title": "Privasi & Persetujuan",
+      "description": "Kelola preferensi persetujuan Anda kapan saja.",
+      "adult_badge": "Dewasa 18+",
+      "tier1_badge": "Tinjauan Tier 1",
+      "tier2_badge": "Riset Tier 2",
+      "active": "Aktif",
+      "inactive": "Nonaktif",
+      "tier2_toggle_label": "Izinkan penggunaan opsional untuk riset Tier 2",
+      "danger_title": "Cabut Persetujuan atau Hapus Akun",
+      "danger_description": "Mencabut Tier 1 atau menghapus akun langsung memblokir unggahan, menyembunyikan rekaman dari peninjau, dan mengantrekan penghapusan permanen audio.",
+      "revoke_tier1_button": "Cabut persetujuan Tier 1",
+      "revoke_dialog_title": "Cabut persetujuan tinjauan Tier 1?",
+      "revoke_dialog_description": "Tindakan ini langsung memblokir unggahan baru, menyembunyikan rekaman Anda dari guru dan asesor, serta mengantrekan penghapusan permanen rekaman dan catatan suara ulasan.",
+      "revoke_confirm": "Ya, cabut dan hapus rekaman",
+      "delete_account_button": "Hapus akun",
+      "delete_dialog_title": "Hapus akun Anda?",
+      "delete_dialog_description": "Profil, sesi, dan rekaman Anda akan dihapus dan diantrekan untuk penghapusan penyimpanan. Data akun diganti placeholder non-identifikasi sementara bukti persetujuan disimpan sesuai ketentuan hukum.",
+      "delete_type_prompt": "Ketik DELETE untuk konfirmasi",
+      "delete_confirm": "Hapus akun saya",
+      "cancel": "Batal",
+      "processing": "Memproses..."
+    }
   }
 }

@@ -7,6 +7,7 @@
 export const PUBLIC_ROUTES = ['/', '/playground'] as const;
 
 export const PRIVATE_ROUTES = [
+  '/classes',
   '/leaderboard',
   '/learn',
   '/sections',
@@ -16,6 +17,7 @@ export const PRIVATE_ROUTES = [
   '/reference',
   '/settings',
   '/shop',
+  '/teach',
 ] as const;
 
 export type PublicRoute = (typeof PUBLIC_ROUTES)[number];

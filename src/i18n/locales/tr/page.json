@@ -801,5 +801,101 @@
     "error_title": "Giriş Başarısız",
     "error_description": "Giriş yapılamadı. Lütfen tekrar deneyin.",
     "terms": "Devam ederek, Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursunuz."
+  },
+  "pilot_classes": {
+    "title": "Pilot Sınıflar",
+    "subtitle": "Sınıfınıza katılın, tilavetinizi kaydedin ve gizlilik onaylarınızı yönetin.",
+    "error_title": "Sınıflar yüklenemedi",
+    "error_description": "Lütfen sayfayı yenileyip tekrar deneyin.",
+    "retry": "Tekrar dene",
+    "no_assignments": "Kayıtlı olduğunuz sınıflarda henüz ödev bulunmuyor.",
+    "tabs": {
+      "record": "Sınıflar & Kayıt",
+      "submissions": "Kayıtlarım",
+      "privacy": "Gizlilik & Hesap"
+    },
+    "in_app": {
+      "title": "Ana tarayıcınızda açın",
+      "description": "Uygulama içi tarayıcılar (ör. WhatsApp) Google ile giriş ve mikrofon erişimini engelleyebilir. Davet kodunuzu korumak için bağlantıyı kopyalayın veya Chrome/Safari ile açın.",
+      "mic_title": "Bu tarayıcıda mikrofon kullanılamıyor",
+      "mic_description": "Lütfen mikrofon izni verin veya bu sayfayı Chrome (Android) ya da Safari (iOS) ile açın. Davet bağlantınız korunur.",
+      "ios_hint": "iOS cihazlarda paylaşım veya menü düğmesine dokunup Safari ile Aç seçeneğini seçin.",
+      "open_in_chrome": "Chrome ile aç",
+      "copy_link": "Bağlantıyı kopyala",
+      "copied": "Kopyalandı"
+    },
+    "consent_gate": {
+      "title": "Yetişkin (18+) Onay Ekranı",
+      "description": "Katılmadan veya ses yüklemeden önce aşağıdaki her onay maddesini inceleyip onaylayın.",
+      "draft_badge": "Taslak (Hukuki İnceleme Bekliyor)",
+      "draft_blocked_production": "Onay metinleri hâlâ taslak durumunda olduğundan yasal inceleme tamamlanana kadar üretim ortamında kabul edilemez.",
+      "adult_label": "18 yaş veya üzerinde olduğumu onaylıyorum",
+      "tier1_label": "Zorunlu: Tier 1 insan değerlendirme onayı",
+      "tier2_label": "İsteğe bağlı (varsayılan KAPALI): Tier 2 yapay zekâ araştırma katılımı",
+      "saving": "Kaydediliyor...",
+      "submit": "Onayı kaydet ve devam et"
+    },
+    "join": {
+      "title": "Sınıfa katıl",
+      "description": "Öğretmeninizin paylaştığı davet kodunu girin.",
+      "input_label": "Sınıf davet kodu",
+      "placeholder": "örn. A1B2C3D4",
+      "submit": "Sınıfa katıl",
+      "joining": "Katılınıyor...",
+      "joined_success": "Sınıfa katılındı: {name}"
+    },
+    "recorder": {
+      "assess_count": "{count} hedef",
+      "wav_fallback_label": "Uyumluluk modu: 16 kHz mono WAV (eski Safari için)",
+      "start": "Kaydet",
+      "stop": "Durdur",
+      "re_record": "Yeniden kaydet",
+      "submit": "Kaydı yükle",
+      "uploading": "Yükleniyor...",
+      "confirming": "Doğrulanıyor...",
+      "upload_success": "Yükleme doğrulandı ve öğretmen değerlendirmesine alındı.",
+      "upload_failed": "Yükleme başarısız oldu. Lütfen tekrar deneyin.",
+      "mic_error_generic": "Mikrofon kaydı başlatılamadı.",
+      "size_exceeded": "Kayıt {maxMb} MB sınırını aşıyor. Lütfen daha kısa bir kayıt alın."
+    },
+    "submissions": {
+      "empty": "Henüz bir kayıt yüklemediniz.",
+      "status_uploading": "Yükleniyor",
+      "status_ready_for_review": "Değerlendirmeye hazır",
+      "status_failed": "Yükleme başarısız",
+      "reviewed_badge": "Öğretmen geri bildirimi hazır",
+      "play_audio": "Oynat",
+      "refresh_audio": "Yenile ve oynat",
+      "playback_error": "Ses yüklenemedi. Lütfen tekrar deneyin.",
+      "delete_button": "Sil",
+      "delete_dialog_title": "Bu kayıt silinsin mi?",
+      "delete_dialog_description": "Bu işlem kaydınızı ve ilişkili değerlendirmeleri uygulamadan kalıcı olarak kaldırır ve depolama silme kuyruğuna ekler.",
+      "delete_confirm": "Kalıcı olarak sil",
+      "deleting": "Siliniyor...",
+      "delete_error": "Kayıt silinemedi."
+    },
+    "privacy": {
+      "title": "Gizlilik & Onaylar",
+      "description": "Onay tercihlerinizi istediğiniz zaman yönetin.",
+      "adult_badge": "Yetişkin 18+",
+      "tier1_badge": "Tier 1 Değerlendirme",
+      "tier2_badge": "Tier 2 Araştırma",
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "tier2_toggle_label": "İsteğe bağlı Tier 2 araştırma kullanımına izin ver",
+      "danger_title": "Onayı Geri Çek veya Hesabı Sil",
+      "danger_description": "Tier 1 onayını geri çekmek veya hesabı silmek yeni yüklemeleri hemen engeller, kayıtları inceleyenlerden gizler ve kalıcı silme kuyruğuna alır.",
+      "revoke_tier1_button": "Tier 1 onayını geri çek",
+      "revoke_dialog_title": "Tier 1 değerlendirme onayı geri çekilsin mi?",
+      "revoke_dialog_description": "Bu işlem yeni yüklemeleri hemen durdurur, kayıtlarınızı öğretmenlerden ve değerlendiricilerden gizler ve ses dosyalarını silme kuyruğuna ekler.",
+      "revoke_confirm": "Evet, geri çek ve kayıtları sil",
+      "delete_account_button": "Hesabı sil",
+      "delete_dialog_title": "Hesabınız silinsin mi?",
+      "delete_dialog_description": "Profiliniz, oturumlarınız ve kayıtlarınız silinip depolama temizliğine alınır. Hesap kaydı kimliksiz bir yer tutucu ile değiştirilir, onay kayıtları yasal süre boyunca saklanır.",
+      "delete_type_prompt": "Onaylamak için DELETE yazın",
+      "delete_confirm": "Hesabımı sil",
+      "cancel": "İptal",
+      "processing": "İşleniyor..."
+    }
   }
 }
