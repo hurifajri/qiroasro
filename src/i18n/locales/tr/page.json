@@ -897,5 +897,149 @@
       "cancel": "İptal",
       "processing": "İşleniyor..."
     }
+  },
+  "pilot_teach": {
+    "title": "Öğretmen & Değerlendirici Paneli",
+    "subtitle": "Kayıtları tarafsız gözlemler, zaman damgalı notlar ve isteğe bağlı sesli geri bildirimle bağımsız olarak inceleyin.",
+    "back_to_dashboard": "Panele dön",
+    "error_title": "İnceleme alanı yüklenemedi",
+    "error_description": "Lütfen sayfayı yenilemeyi deneyin.",
+    "retry": "Tekrar dene",
+    "terms": {
+      "title": "Öğretmen & Değerlendirici Pilot Şartları",
+      "draft_badge": "Taslak (UU PDP İncelemesi Bekliyor)",
+      "description": "Sesli geri bildirim kaydetmeden veya değerlendirme göndermeden önce pilot şartlarını kabul edin.",
+      "draft_blocked_production": "Pilot şartları hâlâ taslak durumundadır ve hukuki inceleme tamamlanmadan üretim ortamında kabul edilemez.",
+      "required_before_submit": "Değerlendirme göndermeden veya sesli not yüklemeden önce /teach panelinde pilot şartlarını kabul edin.",
+      "checkbox_label": "Pilot şartlarını kabul ediyorum (sesli not işleme, etiket lisansı ve aktif inceleme süresi ölçümü dahil).",
+      "accept_button": "Şartları kabul et ve devam et"
+    },
+    "queue": {
+      "title": "Bekleyen İnceleme Kuyruğu",
+      "teacher_description": "Sınıflarınızda henüz gönderilmiş değerlendirmeniz bulunmayan tüm hazır kayıtlar.",
+      "assessor_description": "Atanan sınıflarınız için deterministik QA örneklemi.",
+      "empty": "Şu anda incelemenizi bekleyen kayıt yok.",
+      "draft_badge": "Taslak sesli not",
+      "resume_button": "İncelemeye devam et",
+      "review_button": "İncele"
+    },
+    "classes": {
+      "title": "Sınıflar ve Ödevler",
+      "teacher_description": "Sınıfları yönetin, davet kodlarını paylaşın, yalnızca öğretmene özel okuma profilini açın ve kapsamı görün.",
+      "assessor_description": "Kör QA örneklemesi için atanan sınıflar. Sınıf okuma profilleri değerlendiricilerden gizlidir.",
+      "empty": "Henüz sınıf yok.",
+      "invite_code": "Davet kodu: {code}",
+      "edit_profile_link": "Sınıf okuma profili",
+      "create_title": "Sınıf oluştur",
+      "create_placeholder": "Sınıf adı",
+      "create_button": "Sınıf oluştur",
+      "created_success": "{name} sınıfı oluşturuldu (davet kodu: {code})."
+    },
+    "assignments": {
+      "create_title": "Ödev oluştur",
+      "prerequisites_missing": "Ödev eklemeden önce bir sınıf oluşturun ve öğretmen onaylı pilot ayetleri yükleyin.",
+      "class_label": "Sınıf",
+      "verse_label": "Pilot ayet",
+      "title_placeholder": "Ödev başlığı",
+      "create_button": "Ödev oluştur",
+      "created_success": "Ödev oluşturuldu: {title}"
+    },
+    "coverage": {
+      "badge": "{testable}/{total} oturum kontrolü test edilebilir",
+      "assess_summary": "{count} değerlendirme hedefi",
+      "preview": "{assessCount} değerlendirme hedefi · {testable}/{total} oturum kontrolü test edilebilir"
+    },
+    "submitted_list": {
+      "title": "Son Gönderilen İncelemeler",
+      "view_button": "Görüntüle"
+    },
+    "workspace": {
+      "meta_title": "İnceleme Alanı",
+      "verse_title": "Okuma Metni"
+    },
+    "player": {
+      "title": "Ses Dalgası",
+      "description": "Her hedefi gözlemlerken oynatın, duraklatın veya 3 saniye kaydırın.",
+      "waveform_aria": "Kayıt ses dalgası",
+      "loading": "Ses dalgası yükleniyor...",
+      "load_error": "Ses yüklenemedi. Yeni bağlantı istemek için tekrar deneyin.",
+      "retry": "Sesi yeniden dene",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "back_3s": "-3 sn",
+      "forward_3s": "+3 sn"
+    },
+    "checklist": {
+      "neutral_note": "Yalnızca duyduğunuzu kaydedin. Türetilmiş sonuçlar sadece gönderimden sonra görünür.",
+      "active_timer": "Aktif süre: {seconds} sn",
+      "ms_ok": "Tamam",
+      "ms_makhraj_error": "Mahreç hatası",
+      "ms_sifat_error": "Sıfat hatası",
+      "unsure": "Emin değil",
+      "not_assessed": "Değerlendirilmedi",
+      "manual_notes_title": "Zaman Damgalı Notlar",
+      "manual_notes_description": "Mevcut oynatma zamanını yakalayın ve isteğe bağlı kural kodlu not ekleyin.",
+      "tap_current_time": "Şu anki zamanı al",
+      "note_category_label": "Not kategorisi",
+      "note_rule_label": "Kural kodu",
+      "note_rule_optional": "Kural kodu yok",
+      "note_placeholder": "Bu zaman damgası için kısa gözlem",
+      "add_note": "Not ekle",
+      "remove_note": "Sil",
+      "voice_and_overall_title": "Sesli Not ve Genel Özet",
+      "voice_note_record": "Sesli not kaydet",
+      "voice_note_replace": "Sesli notu değiştir",
+      "voice_note_stop_upload": "Durdur ve yükle",
+      "voice_note_uploading": "Sesli not yükleniyor...",
+      "voice_note_saved": "Sesli not taslağa kaydedildi.",
+      "voice_note_present_badge": "Sesli not eklendi",
+      "voice_note_mic_error": "Sesli not için mikrofona erişilemedi.",
+      "voice_note_upload_error": "Sesli not yüklenemedi.",
+      "overall_note_label": "Genel not (isteğe bağlı)",
+      "overall_note_placeholder": "Öğrenci için isteğe bağlı özet notu",
+      "review_summary_button": "Göndermeden önce ham girişleri incele"
+    },
+    "confirm": {
+      "title": "Ham Girişleri Onayla",
+      "description": "Aşağıda seçtiğiniz ham gözlemleri doğrulayın. Türetilmiş sonuçlar gönderimde hesaplanır.",
+      "notes_count": "Zaman damgalı notlar: {count}",
+      "voice_note_status": "Sesli not: {status}",
+      "present": "Eklendi",
+      "none": "Yok",
+      "active_seconds": "Aktif inceleme süresi: {seconds} sn",
+      "back_to_edit": "Düzenlemeye dön",
+      "submit_final": "Son incelemeyi gönder",
+      "submitting": "Gönderiliyor..."
+    },
+    "submitted": {
+      "locked_banner": "Bu inceleme gönderildi ve kilitlendi.",
+      "peer_available": "Her iki inceleyen de gönderdi. Bağımsız eş inceleme aşağıdadır.",
+      "peer_waiting": "Eş inceleme hem öğretmen hem değerlendirici gönderene kadar gizlidir.",
+      "own_heading": "Gönderdiğiniz İnceleme",
+      "peer_heading": "Eş İnceleme",
+      "duration_label": "Aktif süre: {seconds} sn",
+      "duration_capped": "30 dk sınırı",
+      "assessments_heading": "Hedef Değerlendirmeleri",
+      "differs_from_profile": "Sınıf standardından farklı",
+      "session_checks_heading": "Türetilmiş Oturum Kontrolleri",
+      "manual_notes_heading": "Zaman Damgalı Notlar",
+      "overall_note_heading": "Genel Not",
+      "play_voice_note": "Sesli notu yükle",
+      "voice_note_error": "Sesli not yüklenemedi."
+    },
+    "profile": {
+      "title": "Sınıf Okuma Profili",
+      "card_title": "Yalnızca Öğretmene Özel Standart",
+      "description": "Bu değerler yalnızca gönderimde sunucu tarafında ve öğrenci geri bildiriminde kullanılır. Değerlendiriciler asla görmez.",
+      "muttasil_label": "Medd-i Muttasıl (hareke)",
+      "munfasil_label": "Medd-i Munfasıl (hareke)",
+      "arid_label": "Medd-i Arız (hareke)",
+      "layyin_label": "Medd-i Lîn (hareke)",
+      "unset": "Ayarlanmadı",
+      "hierarchy_hint": "Kısıt: munfasıl muttasıldan, lîn arızdan büyük olamaz.",
+      "save": "Profili kaydet",
+      "saving": "Kaydediliyor...",
+      "saved_success": "Sınıf okuma profili kaydedildi."
+    }
   }
 }

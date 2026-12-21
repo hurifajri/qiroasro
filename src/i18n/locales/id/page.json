@@ -897,5 +897,149 @@
       "cancel": "Batal",
       "processing": "Memproses..."
     }
+  },
+  "pilot_teach": {
+    "title": "Co-Pilot Guru & Asesor",
+    "subtitle": "Tinjau rekaman secara independen dengan observasi netral, catatan waktu, dan pesan suara opsional.",
+    "back_to_dashboard": "Kembali ke dasbor",
+    "error_title": "Tidak dapat memuat ruang tinjauan",
+    "error_description": "Silakan coba muat ulang halaman ini.",
+    "retry": "Coba lagi",
+    "terms": {
+      "title": "Ketentuan Pilot Guru & Asesor",
+      "draft_badge": "Draf (Menunggu Tinjauan UU PDP)",
+      "description": "Setujui ketentuan pilot sebelum merekam pesan suara atau mengirim ulasan.",
+      "draft_blocked_production": "Ketentuan pilot masih berstatus draf dan belum dapat diterima di produksi hingga tinjauan hukum UU PDP selesai.",
+      "required_before_submit": "Harap setujui ketentuan pilot guru/asesor di dasbor /teach sebelum mengirim ulasan atau mengunggah pesan suara.",
+      "checkbox_label": "Saya menyetujui ketentuan pilot (termasuk penanganan catatan suara, lisensi label, dan pencatatan durasi tinjauan aktif).",
+      "accept_button": "Setujui ketentuan dan lanjutkan"
+    },
+    "queue": {
+      "title": "Antrean Tinjauan",
+      "teacher_description": "Semua setoran siap tinjau di kelas Anda yang belum memiliki ulasan terkirim dari Anda.",
+      "assessor_description": "Sampel QA deterministik dari setoran siap tinjau di kelas yang ditugaskan.",
+      "empty": "Belum ada setoran yang menunggu tinjauan Anda.",
+      "draft_badge": "Draf catatan suara",
+      "resume_button": "Lanjutkan tinjauan",
+      "review_button": "Tinjau"
+    },
+    "classes": {
+      "title": "Kelas & Tugas",
+      "teacher_description": "Kelola kelas, bagikan kode undangan, buka profil bacaan khusus guru, dan lihat cakupan target.",
+      "assessor_description": "Kelas yang ditugaskan untuk sampel QA buta. Profil bacaan kelas disembunyikan dari asesor.",
+      "empty": "Belum ada kelas tersedia.",
+      "invite_code": "Kode undangan: {code}",
+      "edit_profile_link": "Profil bacaan kelas",
+      "create_title": "Buat kelas",
+      "create_placeholder": "Nama kelas",
+      "create_button": "Buat kelas",
+      "created_success": "Kelas {name} dibuat (kode undangan: {code})."
+    },
+    "assignments": {
+      "create_title": "Buat tugas",
+      "prerequisites_missing": "Buat kelas dan masukkan ayat pilot terverifikasi guru sebelum menambah tugas.",
+      "class_label": "Kelas",
+      "verse_label": "Ayat pilot",
+      "title_placeholder": "Judul tugas",
+      "create_button": "Buat tugas",
+      "created_success": "Tugas dibuat: {title}"
+    },
+    "coverage": {
+      "badge": "{testable}/{total} cek sesi dapat diuji",
+      "assess_summary": "{count} target penilaian",
+      "preview": "{assessCount} target penilaian · {testable}/{total} cek sesi dapat diuji"
+    },
+    "submitted_list": {
+      "title": "Ulasan yang Baru Dikirim",
+      "view_button": "Lihat"
+    },
+    "workspace": {
+      "meta_title": "Ruang Tinjauan",
+      "verse_title": "Teks Bacaan"
+    },
+    "player": {
+      "title": "Gelombang Audio",
+      "description": "Putar, jeda, atau geser 3 detik saat mengamati setiap target.",
+      "waveform_aria": "Gelombang audio rekaman",
+      "loading": "Memuat gelombang audio...",
+      "load_error": "Audio gagal dimuat. Klik coba lagi untuk meminta tautan baru.",
+      "retry": "Muat ulang audio",
+      "play": "Putar",
+      "pause": "Jeda",
+      "back_3s": "-3 dtk",
+      "forward_3s": "+3 dtk"
+    },
+    "checklist": {
+      "neutral_note": "Catat hanya apa yang Anda dengar. Hasil turunan baru muncul setelah dikirim.",
+      "active_timer": "Waktu aktif: {seconds} dtk",
+      "ms_ok": "OK",
+      "ms_makhraj_error": "Kesalahan makhraj",
+      "ms_sifat_error": "Kesalahan sifat",
+      "unsure": "Ragu",
+      "not_assessed": "Tidak dinilai",
+      "manual_notes_title": "Catatan Waktu Tambahan",
+      "manual_notes_description": "Tangkap waktu pemutaran saat ini dan tambahkan catatan opsional dengan kode kaidah.",
+      "tap_current_time": "Catat waktu saat ini",
+      "note_category_label": "Kategori catatan",
+      "note_rule_label": "Kode kaidah",
+      "note_rule_optional": "Tanpa kode kaidah",
+      "note_placeholder": "Observasi singkat pada waktu ini",
+      "add_note": "Tambah catatan",
+      "remove_note": "Hapus",
+      "voice_and_overall_title": "Catatan Suara & Ringkasan",
+      "voice_note_record": "Rekam catatan suara",
+      "voice_note_replace": "Ganti catatan suara",
+      "voice_note_stop_upload": "Hentikan & unggah",
+      "voice_note_uploading": "Mengunggah catatan suara...",
+      "voice_note_saved": "Catatan suara tersimpan di draf.",
+      "voice_note_present_badge": "Catatan suara terlampir",
+      "voice_note_mic_error": "Tidak dapat mengakses mikrofon untuk catatan suara.",
+      "voice_note_upload_error": "Gagal mengunggah catatan suara.",
+      "overall_note_label": "Catatan umum (opsional)",
+      "overall_note_placeholder": "Catatan ringkas opsional untuk peserta",
+      "review_summary_button": "Periksa isian mentah sebelum kirim"
+    },
+    "confirm": {
+      "title": "Konfirmasi Isian Mentah",
+      "description": "Periksa kembali observasi mentah yang Anda pilih di bawah ini. Status turunan dihitung saat dikirim.",
+      "notes_count": "Catatan waktu: {count}",
+      "voice_note_status": "Catatan suara: {status}",
+      "present": "Terlampir",
+      "none": "Tidak ada",
+      "active_seconds": "Durasi tinjauan aktif: {seconds} dtk",
+      "back_to_edit": "Kembali ubah",
+      "submit_final": "Kirim ulasan akhir",
+      "submitting": "Mengirim..."
+    },
+    "submitted": {
+      "locked_banner": "Ulasan ini sudah dikirim dan dikunci.",
+      "peer_available": "Kedua peninjau telah mengirim. Ulasan pasangan independen ditampilkan di bawah.",
+      "peer_waiting": "Ulasan pasangan disembunyikan hingga guru dan asesor sama-sama mengirim.",
+      "own_heading": "Ulasan Anda",
+      "peer_heading": "Ulasan Pasangan",
+      "duration_label": "Durasi aktif: {seconds} dtk",
+      "duration_capped": "dibatasi 30 mnt",
+      "assessments_heading": "Penilaian Target",
+      "differs_from_profile": "Berbeda dari standar kelas",
+      "session_checks_heading": "Cek Sesi Turunan",
+      "manual_notes_heading": "Catatan Waktu",
+      "overall_note_heading": "Catatan Umum",
+      "play_voice_note": "Muat catatan suara",
+      "voice_note_error": "Tidak dapat memuat catatan suara."
+    },
+    "profile": {
+      "title": "Profil Bacaan Kelas",
+      "card_title": "Standar Khusus Guru",
+      "description": "Nilai ini hanya digunakan di server saat Submit dan pada umpan balik peserta. Asesor tidak pernah melihatnya.",
+      "muttasil_label": "Mad Wajib Muttasil (harakat)",
+      "munfasil_label": "Mad Jaiz Munfasil (harakat)",
+      "arid_label": "Mad Arid Lissukun (harakat)",
+      "layyin_label": "Mad Layyin (harakat)",
+      "unset": "Belum diatur",
+      "hierarchy_hint": "Batasan: munfasil tidak boleh melebihi muttasil, dan layyin tidak boleh melebihi arid.",
+      "save": "Simpan profil",
+      "saving": "Menyimpan...",
+      "saved_success": "Profil bacaan kelas tersimpan."
+    }
   }
 }

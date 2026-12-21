@@ -897,5 +897,149 @@
       "cancel": "Batal",
       "processing": "Memproses..."
     }
+  },
+  "pilot_teach": {
+    "title": "Co-Pilot Guru & Penilai",
+    "subtitle": "Semak rakaman secara bebas dengan pemerhatian neutral, nota cap masa, dan maklum balas suara pilihan.",
+    "back_to_dashboard": "Kembali ke papan pemuka",
+    "error_title": "Tidak dapat memuatkan ruang semakan",
+    "error_description": "Sila cuba muat semula halaman ini.",
+    "retry": "Cuba lagi",
+    "terms": {
+      "title": "Syarat Pilot Guru & Penilai",
+      "draft_badge": "Draf (Menunggu Semakan UU PDP)",
+      "description": "Terima syarat pilot sebelum merakam nota suara atau menghantar semakan.",
+      "draft_blocked_production": "Syarat pilot masih berstatus draf dan tidak boleh diterima dalam produksi sehingga semakan undang-undang UU PDP selesai.",
+      "required_before_submit": "Sila terima syarat pilot guru/penilai di papan pemuka /teach sebelum menghantar semakan atau memuat naik nota suara.",
+      "checkbox_label": "Saya menerima syarat pilot (termasuk pengendalian nota suara, lesen label, dan penjejakan tempoh semakan aktif).",
+      "accept_button": "Terima syarat dan teruskan"
+    },
+    "queue": {
+      "title": "Baris Gilir Semakan",
+      "teacher_description": "Semua serahan sedia disemak dalam kelas anda yang belum mempunyai semakan dihantar daripada anda.",
+      "assessor_description": "Sampel QA deterministik daripada serahan sedia disemak dalam kelas yang ditugaskan.",
+      "empty": "Tiada serahan yang menunggu semakan anda sekarang.",
+      "draft_badge": "Draf nota suara",
+      "resume_button": "Sambung semakan",
+      "review_button": "Semak"
+    },
+    "classes": {
+      "title": "Kelas & Tugasan",
+      "teacher_description": "Urus kelas, kongsi kod jemputan, buka profil bacaan khas guru, dan semak liputan sasaran.",
+      "assessor_description": "Kelas yang ditugaskan untuk sampel QA buta. Profil bacaan kelas disembunyikan daripada penilai.",
+      "empty": "Belum ada kelas tersedia.",
+      "invite_code": "Kod jemputan: {code}",
+      "edit_profile_link": "Profil bacaan kelas",
+      "create_title": "Cipta kelas",
+      "create_placeholder": "Nama kelas",
+      "create_button": "Cipta kelas",
+      "created_success": "Kelas {name} dicipta (kod jemputan: {code})."
+    },
+    "assignments": {
+      "create_title": "Cipta tugasan",
+      "prerequisites_missing": "Cipta kelas dan masukkan ayat pilot yang disahkan guru sebelum menambah tugasan.",
+      "class_label": "Kelas",
+      "verse_label": "Ayat pilot",
+      "title_placeholder": "Tajuk tugasan",
+      "create_button": "Cipta tugasan",
+      "created_success": "Tugasan dicipta: {title}"
+    },
+    "coverage": {
+      "badge": "{testable}/{total} semakan sesi boleh diuji",
+      "assess_summary": "{count} sasaran penilaian",
+      "preview": "{assessCount} sasaran penilaian · {testable}/{total} semakan sesi boleh diuji"
+    },
+    "submitted_list": {
+      "title": "Semakan Terkini Dihantar",
+      "view_button": "Lihat"
+    },
+    "workspace": {
+      "meta_title": "Ruang Semakan",
+      "verse_title": "Teks Bacaan"
+    },
+    "player": {
+      "title": "Gelombang Audio",
+      "description": "Main, jeda, atau langkau 3 saat sambil memerhati setiap sasaran.",
+      "waveform_aria": "Gelombang audio rakaman",
+      "loading": "Memuatkan gelombang audio...",
+      "load_error": "Gagal memuatkan audio. Klik cuba lagi untuk meminta pautan baharu.",
+      "retry": "Cuba semula audio",
+      "play": "Main",
+      "pause": "Jeda",
+      "back_3s": "-3s",
+      "forward_3s": "+3s"
+    },
+    "checklist": {
+      "neutral_note": "Rekod apa yang anda dengar sahaja. Keputusan terbitan hanya dipaparkan selepas dihantar.",
+      "active_timer": "Masa aktif: {seconds}s",
+      "ms_ok": "OK",
+      "ms_makhraj_error": "Ralat makhraj",
+      "ms_sifat_error": "Ralat sifat",
+      "unsure": "Kurang pasti",
+      "not_assessed": "Tidak dinilai",
+      "manual_notes_title": "Nota Cap Masa",
+      "manual_notes_description": "Rakam masa main balik semasa dan tambah nota pilihan bersama kod kaedah.",
+      "tap_current_time": "Catat masa semasa",
+      "note_category_label": "Kategori nota",
+      "note_rule_label": "Kod kaedah",
+      "note_rule_optional": "Tiada kod kaedah",
+      "note_placeholder": "Pemerhatian ringkas pada masa ini",
+      "add_note": "Tambah nota",
+      "remove_note": "Buang",
+      "voice_and_overall_title": "Nota Suara & Ringkasan",
+      "voice_note_record": "Rakam nota suara",
+      "voice_note_replace": "Ganti nota suara",
+      "voice_note_stop_upload": "Henti & muat naik",
+      "voice_note_uploading": "Memuat naik nota suara...",
+      "voice_note_saved": "Nota suara disimpan ke draf.",
+      "voice_note_present_badge": "Nota suara dilampirkan",
+      "voice_note_mic_error": "Tidak dapat mengakses mikrofon untuk nota suara.",
+      "voice_note_upload_error": "Gagal memuat naik nota suara.",
+      "overall_note_label": "Nota keseluruhan (pilihan)",
+      "overall_note_placeholder": "Nota ringkas pilihan untuk pelajar",
+      "review_summary_button": "Semak input mentah sebelum hantar"
+    },
+    "confirm": {
+      "title": "Sahkan Input Mentah",
+      "description": "Sahkan pemerhatian mentah yang anda pilih di bawah. Keputusan terbitan dikira semasa dihantar.",
+      "notes_count": "Nota cap masa: {count}",
+      "voice_note_status": "Nota suara: {status}",
+      "present": "Dilampirkan",
+      "none": "Tiada",
+      "active_seconds": "Tempoh semakan aktif: {seconds}s",
+      "back_to_edit": "Kembali sunting",
+      "submit_final": "Hantar semakan akhir",
+      "submitting": "Menghantar..."
+    },
+    "submitted": {
+      "locked_banner": "Semakan ini telah dihantar dan dikunci.",
+      "peer_available": "Kedua-dua penyemak telah menghantar. Semakan rakan bebas dipaparkan di bawah.",
+      "peer_waiting": "Semakan rakan disembunyikan sehingga guru dan penilai kedua-duanya menghantar.",
+      "own_heading": "Semakan Anda",
+      "peer_heading": "Semakan Rakan",
+      "duration_label": "Tempoh aktif: {seconds}s",
+      "duration_capped": "dihadkan 30 min",
+      "assessments_heading": "Penilaian Sasaran",
+      "differs_from_profile": "Berbeza daripada standard kelas",
+      "session_checks_heading": "Semakan Sesi Terbitan",
+      "manual_notes_heading": "Nota Cap Masa",
+      "overall_note_heading": "Nota Keseluruhan",
+      "play_voice_note": "Muatkan nota suara",
+      "voice_note_error": "Tidak dapat memuatkan nota suara."
+    },
+    "profile": {
+      "title": "Profil Bacaan Kelas",
+      "card_title": "Standard Khas Guru",
+      "description": "Nilai ini hanya digunakan di pelayan semasa Hantar dan dalam maklum balas pelajar. Penilai tidak pernah melihatnya.",
+      "muttasil_label": "Mad Wajib Muttasil (harakat)",
+      "munfasil_label": "Mad Jaiz Munfasil (harakat)",
+      "arid_label": "Mad Arid Lissukun (harakat)",
+      "layyin_label": "Mad Layyin (harakat)",
+      "unset": "Belum ditetapkan",
+      "hierarchy_hint": "Kekangan: munfasil tidak boleh melebihi muttasil, dan layyin tidak boleh melebihi arid.",
+      "save": "Simpan profil",
+      "saving": "Menyimpan...",
+      "saved_success": "Profil bacaan kelas disimpan."
+    }
   }
 }

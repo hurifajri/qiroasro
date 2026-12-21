@@ -897,5 +897,149 @@
       "cancel": "Cancel",
       "processing": "Processing..."
     }
+  },
+  "pilot_teach": {
+    "title": "Teacher & Assessor Co-Pilot",
+    "subtitle": "Review recitations independently with neutral observations, timestamped notes, and optional voice feedback.",
+    "back_to_dashboard": "Back to dashboard",
+    "error_title": "Unable to load review workspace",
+    "error_description": "Please try refreshing this page.",
+    "retry": "Try again",
+    "terms": {
+      "title": "Teacher & Assessor Pilot Terms",
+      "draft_badge": "Draft (Pending UU PDP Review)",
+      "description": "Accept the pilot terms before recording voice feedback or submitting reviews.",
+      "draft_blocked_production": "Pilot terms are still in draft status and cannot be accepted in production until UU PDP legal review is finalized.",
+      "required_before_submit": "Please accept the teacher/assessor pilot terms on the /teach dashboard before submitting reviews or uploading voice notes.",
+      "checkbox_label": "I accept the pilot terms (including voice note handling, label licence, and active review duration tracking).",
+      "accept_button": "Accept terms and continue"
+    },
+    "queue": {
+      "title": "Pending Review Queue",
+      "teacher_description": "All ready submissions across your classes that do not yet have your submitted review.",
+      "assessor_description": "Deterministic QA sample of ready submissions across your assigned classes.",
+      "empty": "No submissions are waiting for your review right now.",
+      "draft_badge": "Draft voice note",
+      "resume_button": "Resume review",
+      "review_button": "Review"
+    },
+    "classes": {
+      "title": "Classes & Assignments",
+      "teacher_description": "Manage classes, share invite codes, open your teacher-only class reading profile, and inspect assess-target coverage.",
+      "assessor_description": "Assigned classes for blind QA sampling. Class reading profiles are hidden from assessors.",
+      "empty": "No classes available yet.",
+      "invite_code": "Invite code: {code}",
+      "edit_profile_link": "Class reading profile",
+      "create_title": "Create a class",
+      "create_placeholder": "Class name",
+      "create_button": "Create class",
+      "created_success": "Created class {name} (invite code: {code})."
+    },
+    "assignments": {
+      "create_title": "Create an assignment",
+      "prerequisites_missing": "Create a class and seed teacher-verified pilot verses before adding assignments.",
+      "class_label": "Class",
+      "verse_label": "Pilot verse",
+      "title_placeholder": "Assignment title",
+      "create_button": "Create assignment",
+      "created_success": "Created assignment: {title}"
+    },
+    "coverage": {
+      "badge": "{testable}/{total} session checks testable",
+      "assess_summary": "{count} assess target(s)",
+      "preview": "{assessCount} assess target(s) · {testable}/{total} session checks testable"
+    },
+    "submitted_list": {
+      "title": "Recently Submitted Reviews",
+      "view_button": "View"
+    },
+    "workspace": {
+      "meta_title": "Review Workspace",
+      "verse_title": "Recitation Text"
+    },
+    "player": {
+      "title": "Audio Waveform",
+      "description": "Play, pause, or step 3 seconds while observing each target.",
+      "waveform_aria": "Recitation audio waveform",
+      "loading": "Loading audio waveform...",
+      "load_error": "Unable to load audio. Click retry to request a fresh link.",
+      "retry": "Retry audio",
+      "play": "Play",
+      "pause": "Pause",
+      "back_3s": "-3s",
+      "forward_3s": "+3s"
+    },
+    "checklist": {
+      "neutral_note": "Record only what you hear. Derived checks appear only after submission.",
+      "active_timer": "Active time: {seconds}s",
+      "ms_ok": "OK",
+      "ms_makhraj_error": "Makhraj error",
+      "ms_sifat_error": "Sifat error",
+      "unsure": "Unsure",
+      "not_assessed": "Not assessed",
+      "manual_notes_title": "Timestamped Ad-Hoc Notes",
+      "manual_notes_description": "Capture the current playback time and add an optional note with rule code.",
+      "tap_current_time": "Tap at current time",
+      "note_category_label": "Note category",
+      "note_rule_label": "Rule code",
+      "note_rule_optional": "No rule code",
+      "note_placeholder": "Brief observation at this timestamp",
+      "add_note": "Add note",
+      "remove_note": "Remove",
+      "voice_and_overall_title": "Voice Note & Overall Feedback",
+      "voice_note_record": "Record voice note",
+      "voice_note_replace": "Replace voice note",
+      "voice_note_stop_upload": "Stop & upload voice note",
+      "voice_note_uploading": "Uploading voice note...",
+      "voice_note_saved": "Voice note saved to draft.",
+      "voice_note_present_badge": "Voice note attached",
+      "voice_note_mic_error": "Unable to access microphone for voice note.",
+      "voice_note_upload_error": "Failed to upload voice note.",
+      "overall_note_label": "Overall note (optional)",
+      "overall_note_placeholder": "Optional summary note for the student",
+      "review_summary_button": "Review raw entries before submit"
+    },
+    "confirm": {
+      "title": "Confirm Raw Entries",
+      "description": "Verify the raw observations you tapped below. Derived verdicts are computed on submit.",
+      "notes_count": "Timestamped notes: {count}",
+      "voice_note_status": "Voice note: {status}",
+      "present": "Attached",
+      "none": "None",
+      "active_seconds": "Active review time: {seconds}s",
+      "back_to_edit": "Back to edit",
+      "submit_final": "Submit final review",
+      "submitting": "Submitting..."
+    },
+    "submitted": {
+      "locked_banner": "This review is submitted and locked.",
+      "peer_available": "Both reviewers have submitted. Independent peer review is shown below.",
+      "peer_waiting": "Peer review stays hidden until both teacher and assessor submit.",
+      "own_heading": "Your Submitted Review",
+      "peer_heading": "Peer Submitted Review",
+      "duration_label": "Active duration: {seconds}s",
+      "duration_capped": "capped at 30 min",
+      "assessments_heading": "Item Assessments",
+      "differs_from_profile": "Differs from class standard",
+      "session_checks_heading": "Derived Session Checks",
+      "manual_notes_heading": "Timestamped Notes",
+      "overall_note_heading": "Overall Note",
+      "play_voice_note": "Load voice note",
+      "voice_note_error": "Unable to load voice note."
+    },
+    "profile": {
+      "title": "Class Reading Profile",
+      "card_title": "Teacher-Only Standard",
+      "description": "These values are used only server-side at Submit and in student feedback. Assessors never see them.",
+      "muttasil_label": "Mad Wajib Muttasil (harakat)",
+      "munfasil_label": "Mad Jaiz Munfasil (harakat)",
+      "arid_label": "Mad Arid Lissukun (harakat)",
+      "layyin_label": "Mad Layyin (harakat)",
+      "unset": "Unset",
+      "hierarchy_hint": "Constraint: munfasil cannot exceed muttasil, and layyin cannot exceed arid.",
+      "save": "Save profile",
+      "saving": "Saving...",
+      "saved_success": "Class reading profile saved."
+    }
   }
 }
