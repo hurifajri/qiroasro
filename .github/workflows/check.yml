@@ -20,6 +20,17 @@ env:
   DATABASE_URL_DIRECT: 'postgresql://postgres:postgres@localhost:5432/qiroasro'
   GOOGLE_CLIENT_ID: 'dummy_google_client_id'
   GOOGLE_CLIENT_SECRET: 'dummy_google_client_secret'
+  S3_ENDPOINT: 'https://dummy.r2.cloudflarestorage.com'
+  S3_REGION: 'auto'
+  S3_BUCKET: 'qiroasro-ci-dummy'
+  S3_ACCESS_KEY_ID: 'dummy_access_key_id'
+  S3_SECRET_ACCESS_KEY: 'dummy_secret_access_key'
+  S3_FORCE_PATH_STYLE: 'false'
+  MAX_AUDIO_BYTES: '5242880'
+  PRESIGNED_GET_TTL_SEC: '600'
+  PRESIGNED_PUT_TTL_SEC: '600'
+  ASSESSOR_SAMPLE_PERCENT: '30'
+  CONSENT_EVIDENCE_RETENTION_DAYS: '730'
 
 jobs:
   lint-and-types:

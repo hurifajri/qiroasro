@@ -5,6 +5,7 @@ import * as authSchema from '@/db/auth-schema';
 import * as curriculumSchema from '@/db/curriculum-schema';
 import * as gamificationSchema from '@/db/gamification-schema';
 import * as hijaiyyahSchema from '@/db/hijaiyyah-schema';
+import * as phase1Schema from '@/db/phase1-schema';
 import * as playgroundSchema from '@/db/playground-schema';
 import * as tajwidSchema from '@/db/tajwid-schema';
 import * as userSchema from '@/db/user-schema';
@@ -28,6 +29,7 @@ export const db = drizzle(conn, {
     ...curriculumSchema,
     ...gamificationSchema,
     ...hijaiyyahSchema,
+    ...phase1Schema,
     ...playgroundSchema,
     ...tajwidSchema,
     ...userSchema,

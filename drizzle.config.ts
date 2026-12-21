@@ -21,6 +21,7 @@ export default defineConfig({
     './src/db/curriculum-schema.ts',
     './src/db/gamification-schema.ts',
     './src/db/hijaiyyah-schema.ts',
+    './src/db/phase1-schema.ts',
     './src/db/playground-schema.ts',
     './src/db/tajwid-schema.ts',
     './src/db/user-schema.ts',

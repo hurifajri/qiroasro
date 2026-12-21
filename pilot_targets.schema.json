@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qiroasro.local/schemas/pilot_targets.schema.json",
+  "title": "Qiroasro Pilot Targets Contract",
+  "description": "Shared cross-repo contract between Phase 1 (pilot_verses / pilot_verse_targets) and Phase 0 (load_targets.py). Populate strictly with teacher-verified Quranic text and anchors; never LLM-generate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "normalization_version", "verses"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "normalization_version": {
+      "const": "nfc-ccc-codepoint-v1"
+    },
+    "verses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/verse"
+      }
+    }
+  },
+  "$defs": {
+    "verse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verse_id",
+        "surah_name",
+        "ayah_range",
+        "source_attribution",
+        "arabic_text",
+        "arabic_text_normalized",
+        "normalization_version",
+        "normalized_sha256",
+        "words",
+        "targets"
+      ],
+      "properties": {
+        "verse_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "surah_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ayah_range": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_attribution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arabic_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arabic_text_normalized": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalization_version": {
+          "const": "nfc-ccc-codepoint-v1"
+        },
+        "normalized_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "targets": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "$ref": "#/$defs/target"
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_key",
+        "type",
+        "role",
+        "rule_code",
+        "label",
+        "expected_min_harakat",
+        "expected_max_harakat",
+        "word_index",
+        "target_surface_text",
+        "text_anchor_start",
+        "text_anchor_end",
+        "order_index"
+      ],
+      "properties": {
+        "target_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": ["mad", "makhraj_sifat"]
+        },
+        "role": {
+          "enum": ["assess", "reference"]
+        },
+        "rule_code": {
+          "type": ["string", "null"]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_min_harakat": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 7
+        },
+        "expected_max_harakat": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 7
+        },
+        "word_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "target_surface_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_anchor_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "text_anchor_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "order_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "near_waqaf": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "assess"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rule_code": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

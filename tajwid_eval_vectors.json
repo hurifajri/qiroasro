@@ -1,0 +1,1122 @@
+{
+  "version": "2",
+  "source": "qiroasro/docs/phase_1_agent_handoff_final_locked.md#single-source-verdict",
+  "notes": "7 means 7+; unsure and not_assessed are excluded from scoring and session checks.",
+  "item_vectors": [
+    {
+      "id": "mad__mad_thabii__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_thabii__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_wajib_muttasil__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_jaiz_munfasil__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "coarse_violation",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_lazim__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_lazim",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "long",
+        "truth_class": "gray",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_arid_lissukun__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__1",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 1,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__3",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__6",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad__mad_layyin__7",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 7,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "invalid_length",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "profile__muttasil_4_vs_profile_5",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": 5
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": true
+      }
+    },
+    {
+      "id": "profile__muttasil_4_vs_profile_4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": 4
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": false
+      }
+    },
+    {
+      "id": "profile__muttasil_3_vs_profile_4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_wajib_muttasil",
+        "state": "assessed",
+        "perceived_harakat": 3,
+        "profile_value": 4
+      },
+      "expected": {
+        "verdict": "short",
+        "truth_class": "gray",
+        "differs_from_profile": true
+      }
+    },
+    {
+      "id": "profile__munfasil_5_vs_profile_4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_jaiz_munfasil",
+        "state": "assessed",
+        "perceived_harakat": 5,
+        "profile_value": 4
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": true
+      }
+    },
+    {
+      "id": "profile__arid_2_vs_profile_4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": 4
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": true
+      }
+    },
+    {
+      "id": "profile__arid_4_vs_profile_4",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_arid_lissukun",
+        "state": "assessed",
+        "perceived_harakat": 4,
+        "profile_value": 4
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": false
+      }
+    },
+    {
+      "id": "profile__layyin_6_vs_profile_2",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_layyin",
+        "state": "assessed",
+        "perceived_harakat": 6,
+        "profile_value": 2
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": true
+      }
+    },
+    {
+      "id": "profile__thabii_2_vs_profile_null",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "assessed",
+        "perceived_harakat": 2,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "clearly_ok",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad_state__unsure",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "unsure",
+        "perceived_harakat": null,
+        "profile_value": 2
+      },
+      "expected": {
+        "verdict": "unsure",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "mad_state__not_assessed",
+      "input": {
+        "target_type": "mad",
+        "rule_code": "mad_thabii",
+        "state": "not_assessed",
+        "perceived_harakat": null,
+        "profile_value": 2
+      },
+      "expected": {
+        "verdict": "not_assessed",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "ms__ok",
+      "input": {
+        "target_type": "makhraj_sifat",
+        "rule_code": "makhraj_aqsha-halq",
+        "state": "assessed",
+        "perceived_harakat": null,
+        "profile_value": null,
+        "reviewer_verdict": "ok"
+      },
+      "expected": {
+        "verdict": "ok",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "ms__makhraj_error",
+      "input": {
+        "target_type": "makhraj_sifat",
+        "rule_code": "makhraj_aqsha-lisan-fauq",
+        "state": "assessed",
+        "perceived_harakat": null,
+        "profile_value": null,
+        "reviewer_verdict": "makhraj_error"
+      },
+      "expected": {
+        "verdict": "makhraj_error",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "ms__sifat_error",
+      "input": {
+        "target_type": "makhraj_sifat",
+        "rule_code": "sifat_qalqalah",
+        "state": "assessed",
+        "perceived_harakat": null,
+        "profile_value": null,
+        "reviewer_verdict": "sifat_error"
+      },
+      "expected": {
+        "verdict": "sifat_error",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "ms__unsure",
+      "input": {
+        "target_type": "makhraj_sifat",
+        "rule_code": "sifat_hams",
+        "state": "unsure",
+        "perceived_harakat": null,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "unsure",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    },
+    {
+      "id": "ms__not_assessed",
+      "input": {
+        "target_type": "makhraj_sifat",
+        "rule_code": "makhraj_jauf",
+        "state": "not_assessed",
+        "perceived_harakat": null,
+        "profile_value": null
+      },
+      "expected": {
+        "verdict": "not_assessed",
+        "truth_class": "not_scored",
+        "differs_from_profile": null
+      }
+    }
+  ],
+  "session_vectors": [
+    {
+      "id": "session__empty",
+      "items": [],
+      "expected": {
+        "muttasil_consistency": "not_applicable",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "not_applicable",
+        "layyin_consistency": "not_applicable",
+        "hierarchy_munfasil_le_muttasil": "not_applicable",
+        "hierarchy_layyin_le_arid": "not_applicable"
+      }
+    },
+    {
+      "id": "session__single_instance_not_applicable_consistency_ok_hierarchy",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 2
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "not_applicable",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "not_applicable",
+        "layyin_consistency": "not_applicable",
+        "hierarchy_munfasil_le_muttasil": "ok",
+        "hierarchy_layyin_le_arid": "ok"
+      }
+    },
+    {
+      "id": "session__all_consistent_and_valid_hierarchy",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 5
+        },
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 5
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 6
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 6
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 4
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "ok",
+        "munfasil_consistency": "ok",
+        "arid_consistency": "ok",
+        "layyin_consistency": "ok",
+        "hierarchy_munfasil_le_muttasil": "ok",
+        "hierarchy_layyin_le_arid": "ok"
+      }
+    },
+    {
+      "id": "session__hierarchy_violated",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 5
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 2
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 4
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "not_applicable",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "not_applicable",
+        "layyin_consistency": "not_applicable",
+        "hierarchy_munfasil_le_muttasil": "violated",
+        "hierarchy_layyin_le_arid": "violated"
+      }
+    },
+    {
+      "id": "session__reference_inconsistent_indeterminate",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 5
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 6
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 2
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "violated",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "violated",
+        "layyin_consistency": "not_applicable",
+        "hierarchy_munfasil_le_muttasil": "indeterminate",
+        "hierarchy_layyin_le_arid": "indeterminate"
+      }
+    },
+    {
+      "id": "session__reference_non_ok_indeterminate",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 3
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "assessed",
+          "perceived_harakat": 2
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 3
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 2
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "not_applicable",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "not_applicable",
+        "layyin_consistency": "not_applicable",
+        "hierarchy_munfasil_le_muttasil": "indeterminate",
+        "hierarchy_layyin_le_arid": "indeterminate"
+      }
+    },
+    {
+      "id": "session__ignores_unsure_and_not_assessed",
+      "items": [
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_wajib_muttasil",
+          "state": "unsure",
+          "perceived_harakat": null
+        },
+        {
+          "rule_code": "mad_jaiz_munfasil",
+          "state": "not_assessed",
+          "perceived_harakat": null
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_arid_lissukun",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 4
+        },
+        {
+          "rule_code": "mad_layyin",
+          "state": "assessed",
+          "perceived_harakat": 6
+        }
+      ],
+      "expected": {
+        "muttasil_consistency": "not_applicable",
+        "munfasil_consistency": "not_applicable",
+        "arid_consistency": "ok",
+        "layyin_consistency": "violated",
+        "hierarchy_munfasil_le_muttasil": "not_applicable",
+        "hierarchy_layyin_le_arid": "violated"
+      }
+    }
+  ]
+}

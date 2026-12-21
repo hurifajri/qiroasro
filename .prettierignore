@@ -11,3 +11,8 @@ pnpm-lock.yaml
 next-env.d.ts
 CHANGELOG.md
 *.mdx
+drizzle/
+rule_codes.json
+tajwid_eval_vectors.json
+pilot_targets.json
+pilot_targets.schema.json
