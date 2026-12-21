@@ -22,6 +22,13 @@
       "when": 1797867693504,
       "tag": "0002_phase1_views_and_freeze_triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797869236024,
+      "tag": "0003_fix_ria_harakat_not_null_check",
+      "breakpoints": true
     }
   ]
 }

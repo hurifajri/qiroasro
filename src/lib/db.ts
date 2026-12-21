@@ -23,15 +23,21 @@ const conn = globalForDb.conn ?? postgres(env.DATABASE_URL);
 
 if (process.env.NODE_ENV !== 'production') globalForDb.conn = conn;
 
-export const db = drizzle(conn, {
-  schema: {
-    ...authSchema,
-    ...curriculumSchema,
-    ...gamificationSchema,
-    ...hijaiyyahSchema,
-    ...phase1Schema,
-    ...playgroundSchema,
-    ...tajwidSchema,
-    ...userSchema,
-  },
-});
+export const dbSchema = {
+  ...authSchema,
+  ...curriculumSchema,
+  ...gamificationSchema,
+  ...hijaiyyahSchema,
+  ...phase1Schema,
+  ...playgroundSchema,
+  ...tajwidSchema,
+  ...userSchema,
+};
+
+export const db = drizzle(conn, { schema: dbSchema });
+
+export type DbClient = typeof db;
+export type DbTransaction = Parameters<
+  Parameters<DbClient['transaction']>[0]
+>[0];
+export type DbExecutor = DbClient | DbTransaction;

@@ -4,12 +4,13 @@ import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { eq } from 'drizzle-orm';
 
+import { user } from '@/db/auth-schema';
 import { userGamification } from '@/db/gamification-schema';
 import { userProfiles } from '@/db/user-schema';
 import { env } from '@/env';
 import { type Locale, routing } from '@/i18n/routing';
 import { DEFAULT_AVATAR_COLOR_CODE } from '@/lib/avatar';
-import { db } from '@/lib/db';
+import { db, type DbClient, type DbExecutor, dbSchema } from '@/lib/db';
 
 // =====================================================================
 // USERNAME GENERATION HELPERS
@@ -20,9 +21,9 @@ function slugifyName(name: string): string {
   return (
     name
       .toLowerCase()
-      .replace(/\s+/g, '') // remove spaces entirely
-      .replace(/[^a-z0-9]/g, '') // remove non-latin characters
-      .slice(0, 20) || 'user' // fallback to 'user' if name is entirely non-Latin
+      .replace(/\s+/g, '')
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 20) || 'user'
   );
 }
 
@@ -37,6 +38,7 @@ function randomSuffix(): string {
  * result in collisions (extremely unlikely in practice).
  */
 async function generateUniqueUsername(
+  database: DbExecutor,
   userId: string,
   displayName: string,
 ): Promise<string> {
@@ -45,7 +47,7 @@ async function generateUniqueUsername(
   for (let attempt = 0; attempt < 5; attempt++) {
     const candidate = `${slug}_${randomSuffix()}`;
 
-    const existing = await db
+    const existing = await database
       .select({ id: userProfiles.id })
       .from(userProfiles)
       .where(eq(userProfiles.username, candidate))
@@ -54,7 +56,6 @@ async function generateUniqueUsername(
     if (!existing[0]) return candidate;
   }
 
-  // Ultimate fallback — userId is always unique
   return userId.slice(0, 30);
 }
 
@@ -62,55 +63,116 @@ async function generateUniqueUsername(
 // AUTH CONFIGURATION
 // =====================================================================
 
-export const auth = betterAuth({
-  baseURL: env.NEXT_PUBLIC_APP_URL,
-  database: drizzleAdapter(db, { provider: 'pg' }),
-  socialProviders: {
-    google: {
-      clientId: env.GOOGLE_CLIENT_ID,
-      clientSecret: env.GOOGLE_CLIENT_SECRET,
-    },
+export const AUTH_USER_ADDITIONAL_FIELDS = {
+  role: {
+    type: 'string',
+    required: false,
+    defaultValue: 'student',
+    input: false,
   },
-  session: {
-    expiresIn: 60 * 60 * 24 * 30, // 30 days
-    updateAge: 60 * 60 * 24, // refresh session if older than 1 day
-    cookieCache: {
-      enabled: true,
-      maxAge: 5 * 60, // cache session cookie for 5 minutes
-    },
+  deletedAt: {
+    type: 'date',
+    required: false,
+    defaultValue: null,
+    input: false,
   },
-  rateLimit: {
-    enabled: true,
-    window: 60, // 60 second window
-    max: 100, // max 100 requests per window
-  },
-  databaseHooks: {
+} as const;
+
+export type CreateAuthOptions = Readonly<{
+  /** Enables email/password routes strictly for isolated integration tests. */
+  enableEmailAndPasswordForTest?: boolean;
+  /** Optional base URL override for tests. */
+  baseURL?: string;
+}>;
+
+export function createAuth(
+  database: DbExecutor = db,
+  options?: CreateAuthOptions,
+) {
+  return betterAuth({
+    baseURL: options?.baseURL ?? env.NEXT_PUBLIC_APP_URL,
+    secret: env.BETTER_AUTH_SECRET,
+    database: drizzleAdapter(database as DbClient, {
+      provider: 'pg',
+      schema: dbSchema,
+    }),
     user: {
-      create: {
-        after: async (user, ctx) => {
-          const cookieLocale = ctx?.getCookie('NEXT_LOCALE');
-          const locale: Locale =
-            routing.locales.find((item) => item === cookieLocale) ??
-            routing.defaultLocale;
-          const username = await generateUniqueUsername(user.id, user.name);
+      additionalFields: AUTH_USER_ADDITIONAL_FIELDS,
+    },
+    ...(options?.enableEmailAndPasswordForTest
+      ? {
+          emailAndPassword: {
+            enabled: true,
+            autoSignIn: false,
+          },
+        }
+      : {}),
+    socialProviders: {
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+      },
+    },
+    session: {
+      expiresIn: 60 * 60 * 24 * 30, // 30 days
+      updateAge: 60 * 60 * 24, // refresh session if older than 1 day
+      cookieCache: {
+        enabled: true,
+        maxAge: 5 * 60, // cache session cookie for 5 minutes
+      },
+    },
+    rateLimit: {
+      enabled: true,
+      window: 60,
+      max: 100,
+    },
+    databaseHooks: {
+      session: {
+        create: {
+          before: async (sessionData) => {
+            const [row] = await database
+              .select({ deletedAt: user.deletedAt })
+              .from(user)
+              .where(eq(user.id, sessionData.userId))
+              .limit(1);
 
-          // Auto-create a user profile after every new signup
-          await db.insert(userProfiles).values({
-            id: user.id,
-            username,
-            displayName: user.name,
-            email: user.email,
-            avatarColorCode: DEFAULT_AVATAR_COLOR_CODE,
-            locale,
-          });
+            if (row?.deletedAt !== null) {
+              return false;
+            }
+          },
+        },
+      },
+      user: {
+        create: {
+          after: async (createdUser, ctx) => {
+            const cookieLocale = ctx?.getCookie('NEXT_LOCALE');
+            const locale: Locale =
+              routing.locales.find((item) => item === cookieLocale) ??
+              routing.defaultLocale;
+            const username = await generateUniqueUsername(
+              database,
+              createdUser.id,
+              createdUser.name,
+            );
 
-          // Initialize default gamification row for the new user
-          await db
-            .insert(userGamification)
-            .values({ userId: user.id })
-            .onConflictDoNothing();
+            await database.insert(userProfiles).values({
+              id: createdUser.id,
+              username,
+              displayName: createdUser.name,
+              email: createdUser.email,
+              avatarColorCode: DEFAULT_AVATAR_COLOR_CODE,
+              locale,
+            });
+
+            await database
+              .insert(userGamification)
+              .values({ userId: createdUser.id })
+              .onConflictDoNothing();
+          },
         },
       },
     },
-  },
-});
+  });
+}
+
+export const auth = createAuth(db);

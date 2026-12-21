@@ -480,7 +480,7 @@ export const reviewItemAssessments = pgTable(
     index('idx_ria_target_item').on(table.targetItemId),
     check(
       'chk_ria_harakat_by_type_and_state',
-      sql`(${table.targetType} = 'mad' AND ${table.state} = 'assessed' AND ${table.perceivedHarakat} BETWEEN 1 AND 7) OR ((${table.targetType} <> 'mad' OR ${table.state} <> 'assessed') AND ${table.perceivedHarakat} IS NULL)`,
+      sql`(${table.targetType} = 'mad' AND ${table.state} = 'assessed' AND ${table.perceivedHarakat} IS NOT NULL AND ${table.perceivedHarakat} BETWEEN 1 AND 7) OR ((${table.targetType} <> 'mad' OR ${table.state} <> 'assessed') AND ${table.perceivedHarakat} IS NULL)`,
     ),
   ],
 );

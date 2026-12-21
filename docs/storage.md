@@ -8,17 +8,17 @@ Phase 1 uses standard S3-compatible APIs via `@aws-sdk/client-s3` and `@aws-sdk/
 
 Configure these server-only variables (validated via Valibot in `src/env.ts`):
 
-| Variable | Default | Notes |
-| :--- | :--- | :--- |
-| `S3_ENDPOINT` | *(required at call time)* | R2: `https://<account_id>.r2.cloudflarestorage.com`; MinIO: `http://localhost:9000` |
-| `S3_REGION` | `auto` | Use `auto` for Cloudflare R2, `us-east-1` (or configured region) for MinIO |
-| `S3_BUCKET` | *(required at call time)* | Dedicated private bucket for pilot audio |
-| `S3_ACCESS_KEY_ID` | *(required at call time)* | Scoped Read/Write/Delete key for this bucket only |
-| `S3_SECRET_ACCESS_KEY` | *(required at call time)* | Secret key paired with `S3_ACCESS_KEY_ID` |
-| `S3_FORCE_PATH_STYLE` | `false` | Set `true` for MinIO / local path-style endpoints |
-| `MAX_AUDIO_BYTES` | `5242880` (5 MB) | Enforced server-side during `confirmUpload` HEAD verification |
-| `PRESIGNED_PUT_TTL_SEC` | `600` (10 min) | Presigned upload URL lifetime (max `900`) |
-| `PRESIGNED_GET_TTL_SEC` | `600` (10 min) | Presigned playback URL lifetime (max `900` / 15 min) |
+| Variable                | Default                   | Notes                                                                               |
+| :---------------------- | :------------------------ | :---------------------------------------------------------------------------------- |
+| `S3_ENDPOINT`           | _(required at call time)_ | R2: `https://<account_id>.r2.cloudflarestorage.com`; MinIO: `http://localhost:9000` |
+| `S3_REGION`             | `auto`                    | Use `auto` for Cloudflare R2, `us-east-1` (or configured region) for MinIO          |
+| `S3_BUCKET`             | _(required at call time)_ | Dedicated private bucket for pilot audio                                            |
+| `S3_ACCESS_KEY_ID`      | _(required at call time)_ | Scoped Read/Write/Delete key for this bucket only                                   |
+| `S3_SECRET_ACCESS_KEY`  | _(required at call time)_ | Secret key paired with `S3_ACCESS_KEY_ID`                                           |
+| `S3_FORCE_PATH_STYLE`   | `false`                   | Set `true` for MinIO / local path-style endpoints                                   |
+| `MAX_AUDIO_BYTES`       | `5242880` (5 MB)          | Enforced server-side during `confirmUpload` HEAD verification                       |
+| `PRESIGNED_PUT_TTL_SEC` | `600` (10 min)            | Presigned upload URL lifetime (max `900`)                                           |
+| `PRESIGNED_GET_TTL_SEC` | `600` (10 min)            | Presigned playback URL lifetime (max `900` / 15 min)                                |
 
 `S3_*` variables are optional at Next.js boot so existing public routes continue to build/run locally without R2 credentials. Any storage helper call in `src/lib/storage.ts` fails closed with an explicit error if required variables are missing.
 

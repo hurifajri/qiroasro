@@ -9,8 +9,8 @@ This document is an addendum to [phase_1_agent_handoff_final_locked.md](phase_1_
 - Canonical contract: [rule_codes.json](../rule_codes.json), mirrored byte-for-byte with Phase 0 and exported from [src/lib/tajwid-rules.ts](../src/lib/tajwid-rules.ts).
 - Exact membership:
   - 6 Mad rules: `mad_thabii`, `mad_wajib_muttasil`, `mad_jaiz_munfasil`, `mad_lazim`, `mad_arid_lissukun`, `mad_layyin`.
-  - 17 *Makhraj khas* codes: `makhraj_<slug>` matching [docs/sql/seed.articulations.sql](sql/seed.articulations.sql) verbatim (hyphens preserved, e.g. `makhraj_aqsha-halq`).
-  - 22 *Sifat* codes: `sifat_<slug>` matching [docs/sql/seed.traits.sql](sql/seed.traits.sql) verbatim.
+  - 17 _Makhraj khas_ codes: `makhraj_<slug>` matching [docs/sql/seed.articulations.sql](sql/seed.articulations.sql) verbatim (hyphens preserved, e.g. `makhraj_aqsha-halq`).
+  - 22 _Sifat_ codes: `sifat_<slug>` matching [docs/sql/seed.traits.sql](sql/seed.traits.sql) verbatim.
 - No colon (`:`) formats anywhere.
 - `pilot_verse_targets.rule_code`: required (`NOT NULL`) for `role = 'assess'`, nullable (`null` or valid closed-enum code) for `role = 'reference'` (enforced by Valibot + DB CHECK constraint `chk_pvt_assess_requires_rule_code`).
 

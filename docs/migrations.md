@@ -6,10 +6,10 @@ Phase 1 transitions the database schema from `drizzle-kit push` to versioned, ad
 
 ## 1. Migration Sequence
 
-| File | Purpose |
-| :--- | :--- |
-| `drizzle/0000_baseline_existing_schema.sql` | Baseline snapshot of the 34 pre-Phase-1 tables |
-| `drizzle/0001_phase1_assessment_and_privacy.sql` | Additive `user.role`, `user.deleted_at`, and 16 Phase 1 tables/enums/constraints |
+| File                                                | Purpose                                                                               |
+| :-------------------------------------------------- | :------------------------------------------------------------------------------------ |
+| `drizzle/0000_baseline_existing_schema.sql`         | Baseline snapshot of the 34 pre-Phase-1 tables                                        |
+| `drizzle/0001_phase1_assessment_and_privacy.sql`    | Additive `user.role`, `user.deleted_at`, and 16 Phase 1 tables/enums/constraints      |
 | `drizzle/0002_phase1_views_and_freeze_triggers.sql` | Custom SQL for `pending_offline_deletions` view and `frozen_at` immutability triggers |
 
 Always run migrations with `DATABASE_URL_DIRECT` (session pooler / unpooled port 5432), configured in `drizzle.config.ts`.
