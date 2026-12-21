@@ -18,6 +18,7 @@ import {
 } from '@xyflow/react';
 import { CircleHelpIcon, TrophyIcon } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import { useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -30,6 +31,7 @@ import { cn } from '@/lib/utils';
 
 import { usePlaygroundParams } from '../hooks/use-playground-params';
 import { usePlaygroundTour } from '../hooks/use-playground-tour';
+import { getFocusCategory, resolveFocusNodeId } from '../lib/focus-node';
 import {
   applyEdgesHighlight,
   applyNodesHighlight,
@@ -39,7 +41,7 @@ import { getRootLetters } from '../lib/letter';
 import { usePlaygroundStore } from '../providers/playground';
 import { useQuizStore } from '../providers/quiz';
 import { getPlaygroundDataOpt } from '../queries/tajweed-graph';
-import type { EdgeStyleOptions } from '../schemas/graph';
+import { type EdgeStyleOptions, PARAM_FOCUS } from '../schemas/graph';
 import type { Letter } from '../schemas/letter';
 import { CanvasEdges } from './canvas-edges';
 import { GraphFilter } from './graph-filter';
@@ -302,7 +304,15 @@ export function Playground() {
   const setEdgeStyle = usePlaygroundStore((s) => s.setEdgeStyle);
   const setIsFilterOpen = usePlaygroundStore((s) => s.setIsFilterOpen);
   const setIsLegendOpen = usePlaygroundStore((s) => s.setIsLegendOpen);
+  const setIsArticulationVisible = usePlaygroundStore(
+    (s) => s.setIsArticulationVisible,
+  );
+  const setIsTraitVisible = usePlaygroundStore((s) => s.setIsTraitVisible);
+  const updateHighlight = usePlaygroundStore((s) => s.updateHighlight);
   const resetFilterSettings = usePlaygroundStore((s) => s.resetFilterSettings);
+  const searchParams = useSearchParams();
+  const focusParam = searchParams.get(PARAM_FOCUS);
+  const lastAppliedFocusRef = useRef<string | null>(null);
 
   // Sync playground settings with URL query params
   const { clearPlaygroundParams, setPlaygroundParam } = usePlaygroundParams({
@@ -374,19 +384,53 @@ export function Playground() {
     };
 
     function updateLayout() {
+      const focusCategory = getFocusCategory(focusParam);
+      const effectiveArticulationVisible =
+        focusCategory === 'articulation' ? true : isArticulationVisible;
+      const effectiveTraitVisible =
+        focusCategory === 'trait' ? true : isTraitVisible;
+
+      if (focusCategory === 'articulation' && !isArticulationVisible) {
+        setIsArticulationVisible(true);
+      }
+      if (focusCategory === 'trait' && !isTraitVisible) {
+        setIsTraitVisible(true);
+      }
+
       const { nodes: nodesWithLayoutInfo, edges: newEdges } =
         buildLayoutedGraph(data, {
           viewMode,
           layoutMode,
           hierarchyDirection,
           selectedLetterId,
-          isTraitVisible,
-          isArticulationVisible,
+          isTraitVisible: effectiveTraitVisible,
+          isArticulationVisible: effectiveArticulationVisible,
           isFloating: edgeStyle.isFloating,
         });
 
       setNodes(nodesWithLayoutInfo);
       setEdges(newEdges);
+
+      const targetNodeId = resolveFocusNodeId(focusParam, {
+        articulationPoints: data.articulationPoints,
+        traits: data.traits,
+      });
+      const shouldApplyFocus =
+        targetNodeId !== null &&
+        focusParam !== lastAppliedFocusRef.current &&
+        nodesWithLayoutInfo.some((node) => node.id === targetNodeId);
+
+      if (shouldApplyFocus) {
+        lastAppliedFocusRef.current = focusParam;
+        updateHighlight(targetNodeId, newEdges);
+        return setTimeout(() => {
+          void fitView({
+            nodes: [{ id: targetNodeId }],
+            padding: 0.5,
+            duration: 300,
+          });
+        }, 50);
+      }
 
       return setTimeout(() => {
         void fitView({ padding: 0.2, duration: 300 });
@@ -404,6 +448,10 @@ export function Playground() {
     selectedLetterId,
     isTraitVisible,
     isArticulationVisible,
+    focusParam,
+    setIsArticulationVisible,
+    setIsTraitVisible,
+    updateHighlight,
     fitView,
     setNodes,
   ]);

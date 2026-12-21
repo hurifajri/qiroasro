@@ -896,6 +896,27 @@
       "delete_confirm": "Delete my account",
       "cancel": "Cancel",
       "processing": "Processing..."
+    },
+    "feedback": {
+      "heading": "Teacher Feedback Breakdown",
+      "status_ok": "OK",
+      "status_valid_differs_from_class": "Valid, differs from class standard",
+      "status_needs_improvement": "Needs Improvement",
+      "status_not_assessed": "Not Assessed",
+      "status_unsure": "Unsure",
+      "heard_vs_standard": "Heard {heard} harakat · Class standard: {standard} harakat",
+      "heard_only": "Heard {heard} harakat",
+      "open_reference": "Review rule",
+      "session_checks_heading": "Session Consistency & Hierarchy",
+      "manual_notes_heading": "Timestamped Notes",
+      "overall_note_heading": "Overall Note",
+      "load_voice_note": "Play teacher voice note",
+      "refresh_voice_note": "Refresh voice note",
+      "voice_note_error": "Unable to load teacher voice note.",
+      "verdict_ok": "OK",
+      "verdict_violated": "Needs attention",
+      "verdict_indeterminate": "Indeterminate",
+      "verdict_not_applicable": "N/A"
     }
   },
   "pilot_teach": {
@@ -1040,6 +1061,27 @@
       "save": "Save profile",
       "saving": "Saving...",
       "saved_success": "Class reading profile saved."
+    },
+    "exports": {
+      "link_label": "Tier-2 Exports & Offline Deletions",
+      "title": "Tier-2 Research Exports",
+      "subtitle": "Audited export logs and 14-day offline copy deletion tracker (admin only).",
+      "back_to_teach": "Back to /teach",
+      "cli_title": "Run Audited Export via CLI",
+      "eligible_summary": "{count} submission(s) currently have active Tier-2 consent with offline_export scope.",
+      "pending_title": "Pending Offline Deletions (14-day SLA)",
+      "pending_description": "Mark items complete once the corresponding <export_file_ref>.<ext> file is permanently deleted from offline storage.",
+      "pending_empty": "No offline export copies are awaiting deletion.",
+      "exported_at": "Exported: {date}",
+      "due_by": "Due by: {date}",
+      "reason_deleted": "Submission deleted",
+      "reason_revoked": "Tier-2 revoked",
+      "mark_done_button": "Mark offline copy deleted",
+      "marking": "Updating...",
+      "marked_done_success": "Marked {count} offline copy item(s) deleted.",
+      "logs_title": "Export Audit Logs",
+      "logs_empty": "No Tier-2 exports have been recorded yet.",
+      "items_count": "{count} item(s)"
     }
   }
 }

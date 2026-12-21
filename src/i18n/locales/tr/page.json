@@ -896,6 +896,27 @@
       "delete_confirm": "Hesabımı sil",
       "cancel": "İptal",
       "processing": "İşleniyor..."
+    },
+    "feedback": {
+      "heading": "Öğretmen Geri Bildirim Detayı",
+      "status_ok": "Tamam",
+      "status_valid_differs_from_class": "Geçerli, sınıf standardından farklı",
+      "status_needs_improvement": "Geliştirilmeli",
+      "status_not_assessed": "Değerlendirilmedi",
+      "status_unsure": "Emin değil",
+      "heard_vs_standard": "Duyulan {heard} hareke · Sınıf standardı: {standard} hareke",
+      "heard_only": "Duyulan {heard} hareke",
+      "open_reference": "Kuralı incele",
+      "session_checks_heading": "Oturum Tutarlılığı ve Hiyerarşi",
+      "manual_notes_heading": "Zaman Damgalı Notlar",
+      "overall_note_heading": "Genel Not",
+      "load_voice_note": "Öğretmen sesli notunu çal",
+      "refresh_voice_note": "Sesli notu yenile",
+      "voice_note_error": "Öğretmen sesli notu yüklenemedi.",
+      "verdict_ok": "Tamam",
+      "verdict_violated": "Dikkat gerekli",
+      "verdict_indeterminate": "Belirsiz",
+      "verdict_not_applicable": "U/D"
     }
   },
   "pilot_teach": {
@@ -1040,6 +1061,27 @@
       "save": "Profili kaydet",
       "saving": "Kaydediliyor...",
       "saved_success": "Sınıf okuma profili kaydedildi."
+    },
+    "exports": {
+      "link_label": "Tier-2 Dışa Aktarım ve Silme",
+      "title": "Tier-2 Araştırma Dışa Aktarımları",
+      "subtitle": "Denetlenen dışa aktarım günlükleri ve 14 günlük çevrimdışı kopya silme takibi (yalnızca yönetici).",
+      "back_to_teach": "/teach paneline dön",
+      "cli_title": "CLI ile Denetimli Dışa Aktarım",
+      "eligible_summary": "{count} kayıt şu anda offline_export kapsamlı aktif Tier-2 iznine sahip.",
+      "pending_title": "Bekleyen Çevrimdışı Silmeler (14 gün)",
+      "pending_description": "İlgili <export_file_ref>.<ext> dosyası çevrimdışı depolamadan kalıcı olarak silindiğinde tamamlandı olarak işaretleyin.",
+      "pending_empty": "Silinmeyi bekleyen çevrimdışı dışa aktarım kopyası yok.",
+      "exported_at": "Dışa aktarım: {date}",
+      "due_by": "Son tarih: {date}",
+      "reason_deleted": "Kayıt silindi",
+      "reason_revoked": "Tier-2 geri çekildi",
+      "mark_done_button": "Çevrimdışı kopyayı silindi işaretle",
+      "marking": "Güncelleniyor...",
+      "marked_done_success": "{count} çevrimdışı kopya silindi olarak işaretlendi.",
+      "logs_title": "Dışa Aktarım Denetim Günlükleri",
+      "logs_empty": "Henüz kaydedilmiş Tier-2 dışa aktarımı yok.",
+      "items_count": "{count} öğe"
     }
   }
 }

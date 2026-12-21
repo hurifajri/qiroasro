@@ -4,8 +4,11 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import { NodeButton } from '@/components/common/node-button';
+import type {
+  CurriculumLesson,
+  CurriculumUnit,
+} from '@/features/reference/lib/curriculum';
 
-import type { CurriculumLesson, CurriculumUnit } from '../../_lib/curriculum';
 import { LessonQuizDialog } from './lesson-quiz-dialog';
 import { UnitHeader } from './unit-header';
 

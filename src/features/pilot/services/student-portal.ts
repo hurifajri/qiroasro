@@ -6,7 +6,10 @@ import {
   classMembers,
   pilotVerses,
   pilotVerseTargets,
+  reviewItemAssessments,
+  reviewManualNotes,
   reviews,
+  reviewSessionChecks,
   submissions,
 } from '@/db/phase1-schema';
 import { env } from '@/env';
@@ -17,9 +20,24 @@ import {
   getConsentEntry,
 } from '@/lib/consent-registry';
 import type { DbExecutor } from '@/lib/db';
+import type {
+  AssessmentState,
+  AssessmentVerdict,
+  SessionCheckCode,
+  SessionCheckVerdict,
+  TargetType,
+} from '@/lib/tajwid-eval';
+import { getTajwidReferenceUrl } from '@/lib/tajwid-links';
+import { isValidRuleCode } from '@/lib/tajwid-rules';
 
+import {
+  classifyStudentItemFeedback,
+  getSessionCheckReferenceUrl,
+  type StudentFeedbackStatus,
+} from '../lib/student-feedback';
 import { requireActiveUser } from './auth-guards';
 import { getUserConsentMap } from './consents';
+import { getProfileValueForRule } from './reviews';
 
 export type ConsentCopyItem = Readonly<{
   consentType: ConsentType;
@@ -47,6 +65,47 @@ export type StudentAssignmentItem = Readonly<{
   assessTargetCount: number;
 }>;
 
+export type StudentFeedbackItem = Readonly<{
+  targetItemId: string;
+  label: string;
+  targetSurfaceText: string;
+  wordIndex: number;
+  targetType: TargetType;
+  ruleCode: string;
+  state: AssessmentState;
+  perceivedHarakat: number | null;
+  verdict: AssessmentVerdict;
+  differsFromProfile: boolean | null;
+  classStandardHarakat: number | null;
+  feedbackStatus: StudentFeedbackStatus;
+  referenceUrl: string | null;
+}>;
+
+export type StudentSessionCheckItem = Readonly<{
+  checkCode: SessionCheckCode;
+  derivedVerdict: SessionCheckVerdict;
+  referenceUrl: string;
+}>;
+
+export type StudentManualNoteItem = Readonly<{
+  id: string;
+  timestampMs: number;
+  category: 'makhraj' | 'sifat' | 'mad' | 'other';
+  ruleCode: string | null;
+  noteText: string;
+  referenceUrl: string | null;
+}>;
+
+export type StudentTeacherReview = Readonly<{
+  id: string;
+  submittedAt: string;
+  overallNote: string | null;
+  hasVoiceNote: boolean;
+  items: readonly StudentFeedbackItem[];
+  sessionChecks: readonly StudentSessionCheckItem[];
+  manualNotes: readonly StudentManualNoteItem[];
+}>;
+
 export type StudentSubmissionItem = Readonly<{
   id: string;
   assignmentId: string;
@@ -58,12 +117,7 @@ export type StudentSubmissionItem = Readonly<{
   durationMs: number | null;
   createdAt: string;
   /** ONLY the class teacher's submitted review; drafts & assessor reviews are NEVER exposed. */
-  teacherReview: Readonly<{
-    id: string;
-    submittedAt: string;
-    overallNote: string | null;
-    hasVoiceNote: boolean;
-  }> | null;
+  teacherReview: StudentTeacherReview | null;
 }>;
 
 export type StudentPortalData = Readonly<{
@@ -100,12 +154,159 @@ function buildConsentCopyItem(
   };
 }
 
+function safeTajwidUrl(ruleCode: string | null): string | null {
+  if (!ruleCode || !isValidRuleCode(ruleCode)) return null;
+  return getTajwidReferenceUrl(ruleCode);
+}
+
+async function hydrateTeacherReviews(
+  database: DbExecutor,
+  submissionIds: readonly string[],
+): Promise<Map<string, StudentTeacherReview>> {
+  const result = new Map<string, StudentTeacherReview>();
+  if (submissionIds.length === 0) return result;
+
+  const teacherReviews = await database
+    .select({
+      id: reviews.id,
+      submissionId: reviews.submissionId,
+      submittedAt: reviews.submittedAt,
+      overallNote: reviews.overallNote,
+      voiceNoteKey: reviews.voiceNoteKey,
+      profileSnapshotJson: reviews.profileSnapshotJson,
+    })
+    .from(reviews)
+    .where(
+      and(
+        inArray(reviews.submissionId, [...submissionIds]),
+        eq(reviews.reviewerRole, 'teacher'),
+        eq(reviews.status, 'submitted'),
+      ),
+    );
+
+  const submittedRows = teacherReviews.filter((r) => r.submittedAt !== null);
+  const reviewIds = submittedRows.map((r) => r.id);
+  if (reviewIds.length === 0) return result;
+
+  const [itemRows, checkRows, noteRows] = await Promise.all([
+    database
+      .select({
+        reviewId: reviewItemAssessments.reviewId,
+        targetItemId: reviewItemAssessments.targetItemId,
+        label: pilotVerseTargets.label,
+        targetSurfaceText: pilotVerseTargets.targetSurfaceText,
+        wordIndex: pilotVerseTargets.wordIndex,
+        targetType: reviewItemAssessments.targetType,
+        ruleCode: pilotVerseTargets.ruleCode,
+        state: reviewItemAssessments.state,
+        perceivedHarakat: reviewItemAssessments.perceivedHarakat,
+        verdict: reviewItemAssessments.verdict,
+        differsFromProfile: reviewItemAssessments.differsFromProfile,
+        orderIndex: pilotVerseTargets.orderIndex,
+      })
+      .from(reviewItemAssessments)
+      .innerJoin(
+        pilotVerseTargets,
+        eq(pilotVerseTargets.id, reviewItemAssessments.targetItemId),
+      )
+      .where(
+        and(
+          inArray(reviewItemAssessments.reviewId, reviewIds),
+          eq(pilotVerseTargets.role, 'assess'),
+        ),
+      )
+      .orderBy(asc(pilotVerseTargets.orderIndex)),
+    database
+      .select({
+        reviewId: reviewSessionChecks.reviewId,
+        checkCode: reviewSessionChecks.checkCode,
+        derivedVerdict: reviewSessionChecks.derivedVerdict,
+      })
+      .from(reviewSessionChecks)
+      .where(inArray(reviewSessionChecks.reviewId, reviewIds)),
+    database
+      .select({
+        id: reviewManualNotes.id,
+        reviewId: reviewManualNotes.reviewId,
+        timestampMs: reviewManualNotes.timestampMs,
+        category: reviewManualNotes.category,
+        ruleCode: reviewManualNotes.ruleCode,
+        noteText: reviewManualNotes.noteText,
+      })
+      .from(reviewManualNotes)
+      .where(inArray(reviewManualNotes.reviewId, reviewIds))
+      .orderBy(asc(reviewManualNotes.timestampMs)),
+  ]);
+
+  for (const rev of submittedRows) {
+    const items: StudentFeedbackItem[] = itemRows
+      .filter((row) => row.reviewId === rev.id)
+      .map((row) => {
+        const ruleCode = row.ruleCode ?? '';
+        const classStandardHarakat =
+          row.targetType === 'mad' && rev.profileSnapshotJson
+            ? getProfileValueForRule(ruleCode, rev.profileSnapshotJson)
+            : null;
+        return {
+          targetItemId: row.targetItemId,
+          label: row.label,
+          targetSurfaceText: row.targetSurfaceText,
+          wordIndex: row.wordIndex,
+          targetType: row.targetType,
+          ruleCode,
+          state: row.state,
+          perceivedHarakat: row.perceivedHarakat,
+          verdict: row.verdict,
+          differsFromProfile: row.differsFromProfile,
+          classStandardHarakat,
+          feedbackStatus: classifyStudentItemFeedback({
+            state: row.state,
+            verdict: row.verdict,
+            differsFromProfile: row.differsFromProfile,
+          }),
+          referenceUrl: safeTajwidUrl(ruleCode),
+        };
+      });
+
+    const sessionChecks: StudentSessionCheckItem[] = checkRows
+      .filter((row) => row.reviewId === rev.id)
+      .map((row) => ({
+        checkCode: row.checkCode,
+        derivedVerdict: row.derivedVerdict,
+        referenceUrl: getSessionCheckReferenceUrl(row.checkCode),
+      }));
+
+    const manualNotes: StudentManualNoteItem[] = noteRows
+      .filter((row) => row.reviewId === rev.id)
+      .map((row) => ({
+        id: row.id,
+        timestampMs: row.timestampMs,
+        category: row.category,
+        ruleCode: row.ruleCode,
+        noteText: row.noteText,
+        referenceUrl: safeTajwidUrl(row.ruleCode),
+      }));
+
+    result.set(rev.submissionId, {
+      id: rev.id,
+      submittedAt: (rev.submittedAt ?? new Date()).toISOString(),
+      overallNote: rev.overallNote,
+      hasVoiceNote: rev.voiceNoteKey !== null,
+      items,
+      sessionChecks,
+      manualNotes,
+    });
+  }
+
+  return result;
+}
+
 /**
  * Loads all `/classes` portal data for the authenticated active user.
  * Enforces:
  * - No `role = 'reference'` targets returned.
  * - No `draft` reviews or `assessor` reviews returned.
- * - No class profile columns leaked to the student UI.
+ * - Transparent teacher feedback statuses distinguish `OK`, `Valid, differs from class standard`, `Needs Improvement`, `Not Assessed`, and `Unsure`.
  */
 export async function getStudentPortalData(
   database: DbExecutor,
@@ -213,54 +414,24 @@ export async function getStudentPortalData(
     .where(eq(submissions.studentId, activeUser.id))
     .orderBy(desc(submissions.createdAt));
 
-  const submissionIds = rawSubmissions.map((row) => row.id);
-  const teacherReviews =
-    submissionIds.length > 0
-      ? await database
-          .select({
-            id: reviews.id,
-            submissionId: reviews.submissionId,
-            submittedAt: reviews.submittedAt,
-            overallNote: reviews.overallNote,
-            voiceNoteKey: reviews.voiceNoteKey,
-          })
-          .from(reviews)
-          .where(
-            and(
-              inArray(reviews.submissionId, submissionIds),
-              eq(reviews.reviewerRole, 'teacher'),
-              eq(reviews.status, 'submitted'),
-            ),
-          )
-      : [];
-
-  const teacherReviewBySubId = new Map(
-    teacherReviews.map((row) => [row.submissionId, row]),
+  const teacherReviewBySubId = await hydrateTeacherReviews(
+    database,
+    rawSubmissions.map((row) => row.id),
   );
 
   const formattedSubmissions: StudentSubmissionItem[] = rawSubmissions.map(
-    (row) => {
-      const review = teacherReviewBySubId.get(row.id);
-      return {
-        id: row.id,
-        assignmentId: row.assignmentId,
-        assignmentTitle: row.assignmentTitle,
-        className: row.className,
-        status: row.status,
-        mimeType: row.mimeType,
-        sizeBytes: row.sizeBytes,
-        durationMs: row.durationMs,
-        createdAt: row.createdAt.toISOString(),
-        teacherReview: review?.submittedAt
-          ? {
-              id: review.id,
-              submittedAt: review.submittedAt.toISOString(),
-              overallNote: review.overallNote,
-              hasVoiceNote: review.voiceNoteKey !== null,
-            }
-          : null,
-      };
-    },
+    (row) => ({
+      id: row.id,
+      assignmentId: row.assignmentId,
+      assignmentTitle: row.assignmentTitle,
+      className: row.className,
+      status: row.status,
+      mimeType: row.mimeType,
+      sizeBytes: row.sizeBytes,
+      durationMs: row.durationMs,
+      createdAt: row.createdAt.toISOString(),
+      teacherReview: teacherReviewBySubId.get(row.id) ?? null,
+    }),
   );
 
   return {

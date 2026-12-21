@@ -10,10 +10,10 @@ import {
   userSectionProgress,
   userUnitProgress,
 } from '@/db/curriculum-schema';
+import { CURRICULUM_TOPICS } from '@/features/reference/lib/curriculum';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
 
-import { CURRICULUM_TOPICS } from '../_lib/curriculum';
 import type {
   SectionWithProgress,
   UnitWithProgress,

@@ -25,6 +25,7 @@ import {
 import { useRouter } from '@/i18n/navigation';
 
 import type { StudentSubmissionItem } from '../services/student-portal';
+import { StudentFeedbackCard } from './student-feedback-card';
 
 type StudentSubmissionsListProps = Readonly<{
   submissions: readonly StudentSubmissionItem[];
@@ -127,10 +128,11 @@ export function StudentSubmissionsList({
                   className="w-full"
                 />
               )}
-              {sub.teacherReview?.overallNote && (
-                <p className="rounded-lg bg-muted p-3 text-sm">
-                  {sub.teacherReview.overallNote}
-                </p>
+              {sub.teacherReview && (
+                <StudentFeedbackCard
+                  submissionId={sub.id}
+                  review={sub.teacherReview}
+                />
               )}
               <div className="flex flex-wrap gap-2">
                 {sub.status === 'ready_for_review' && (

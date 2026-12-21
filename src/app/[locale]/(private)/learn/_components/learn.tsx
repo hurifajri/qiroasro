@@ -2,7 +2,8 @@
 
 import { useSearchParams } from 'next/navigation';
 
-import { CURRICULUM_TOPICS } from '../../_lib/curriculum';
+import { CURRICULUM_TOPICS } from '@/features/reference/lib/curriculum';
+
 import { UnitPath } from './unit-path';
 
 /**

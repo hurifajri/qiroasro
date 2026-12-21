@@ -896,6 +896,27 @@
       "delete_confirm": "حذف حسابي",
       "cancel": "إلغاء",
       "processing": "جارٍ المعالجة..."
+    },
+    "feedback": {
+      "heading": "تفاصيل ملاحظات المعلم",
+      "status_ok": "صحيح",
+      "status_valid_differs_from_class": "صحيح، يختلف عن معيار الفصل",
+      "status_needs_improvement": "يحتاج إلى تحسين",
+      "status_not_assessed": "غير مقيّم",
+      "status_unsure": "غير متأكد",
+      "heard_vs_standard": "المسموع {heard} حركات · معيار الفصل: {standard} حركات",
+      "heard_only": "المسموع {heard} حركات",
+      "open_reference": "مراجعة القاعدة",
+      "session_checks_heading": "اتساق الجلسة والترتيب",
+      "manual_notes_heading": "ملاحظات مؤرقة بالزمن",
+      "overall_note_heading": "الملاحظة العامة",
+      "load_voice_note": "تشغيل الملاحظة الصوتية للمعلم",
+      "refresh_voice_note": "تحديث الملاحظة الصوتية",
+      "voice_note_error": "تعذر تحميل الملاحظة الصوتية للمعلم.",
+      "verdict_ok": "صحيح",
+      "verdict_violated": "يحتاج إلى انتباه",
+      "verdict_indeterminate": "غير محدد",
+      "verdict_not_applicable": "غ/م"
     }
   },
   "pilot_teach": {
@@ -1040,6 +1061,27 @@
       "save": "حفظ المعيار",
       "saving": "جارٍ الحفظ...",
       "saved_success": "تم حفظ معيار قراءة الفصل."
+    },
+    "exports": {
+      "link_label": "تصدير المستوى 2 والحذف المحلي",
+      "title": "تصديرات أبحاث المستوى الثاني",
+      "subtitle": "سجلات التصدير المدققة ومتابعة حذف النسخ المحلية خلال 14 يوماً (للمشرف فقط).",
+      "back_to_teach": "العودة إلى /teach",
+      "cli_title": "تشغيل التصدير المدقق عبر سطر الأوامر",
+      "eligible_summary": "يوجد {count} تسجيل بموافقة مستوى ثانٍ نشطة ونطاق offline_export حالياً.",
+      "pending_title": "النسخ المحلية بانتظار الحذف (مهلة 14 يوماً)",
+      "pending_description": "علّم العناصر كمكتملة بعد حذف ملف <export_file_ref>.<ext> نهائياً من التخزين المحلي.",
+      "pending_empty": "لا توجد نسخ تصدير محلية بانتظار الحذف.",
+      "exported_at": "تاريخ التصدير: {date}",
+      "due_by": "الموعد النهائي: {date}",
+      "reason_deleted": "حُذف التسجيل",
+      "reason_revoked": "سُحبت موافقة المستوى الثاني",
+      "mark_done_button": "تحديد النسخة المحلية كمحذوفة",
+      "marking": "جارٍ التحديث...",
+      "marked_done_success": "تم تحديد {count} عنصر من النسخ المحلية كمحذوف.",
+      "logs_title": "سجلات تدقيق التصدير",
+      "logs_empty": "لم يتم تسجيل أي تصدير للمستوى الثاني بعد.",
+      "items_count": "{count} عنصر"
     }
   }
 }

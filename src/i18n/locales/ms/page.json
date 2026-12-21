@@ -896,6 +896,27 @@
       "delete_confirm": "Padam akaun saya",
       "cancel": "Batal",
       "processing": "Memproses..."
+    },
+    "feedback": {
+      "heading": "Butiran Maklum Balas Guru",
+      "status_ok": "OK",
+      "status_valid_differs_from_class": "Sah, berbeza daripada standard kelas",
+      "status_needs_improvement": "Perlu Penambahbaikan",
+      "status_not_assessed": "Tidak Dinilai",
+      "status_unsure": "Kurang pasti",
+      "heard_vs_standard": "Didengar {heard} harakat · Standard kelas: {standard} harakat",
+      "heard_only": "Didengar {heard} harakat",
+      "open_reference": "Semak kaedah",
+      "session_checks_heading": "Konsistensi & Hierarki Sesi",
+      "manual_notes_heading": "Nota Cap Masa",
+      "overall_note_heading": "Nota Keseluruhan",
+      "load_voice_note": "Main nota suara guru",
+      "refresh_voice_note": "Muat semula nota suara",
+      "voice_note_error": "Tidak dapat memuatkan nota suara guru.",
+      "verdict_ok": "OK",
+      "verdict_violated": "Perlu perhatian",
+      "verdict_indeterminate": "Belum pasti",
+      "verdict_not_applicable": "T/B"
     }
   },
   "pilot_teach": {
@@ -1040,6 +1061,27 @@
       "save": "Simpan profil",
       "saving": "Menyimpan...",
       "saved_success": "Profil bacaan kelas disimpan."
+    },
+    "exports": {
+      "link_label": "Eksport Tahap 2 & Padam Luar Talian",
+      "title": "Eksport Penyelidikan Tahap 2",
+      "subtitle": "Log audit eksport dan penjejak pemadaman salinan luar talian 14 hari (admin sahaja).",
+      "back_to_teach": "Kembali ke /teach",
+      "cli_title": "Jalankan Eksport Beraudit melalui CLI",
+      "eligible_summary": "{count} serahan kini mempunyai persetujuan Tahap 2 aktif dengan skop offline_export.",
+      "pending_title": "Pemadaman Luar Talian Tertangguh (14 hari)",
+      "pending_description": "Tandakan selesai setelah fail <export_file_ref>.<ext> berkaitan dipadam secara kekal daripada storan luar talian.",
+      "pending_empty": "Tiada salinan eksport luar talian yang menunggu pemadaman.",
+      "exported_at": "Dieksport: {date}",
+      "due_by": "Tarikh akhir: {date}",
+      "reason_deleted": "Serahan dipadam",
+      "reason_revoked": "Tahap 2 ditarik balik",
+      "mark_done_button": "Tandakan salinan luar talian dipadam",
+      "marking": "Mengemas kini...",
+      "marked_done_success": "{count} item salinan luar talian ditandakan dipadam.",
+      "logs_title": "Log Audit Eksport",
+      "logs_empty": "Belum ada eksport Tahap 2 direkodkan.",
+      "items_count": "{count} item"
     }
   }
 }

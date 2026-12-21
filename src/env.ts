@@ -57,6 +57,7 @@ export const env = createEnv({
     PRESIGNED_PUT_TTL_SEC: intEnvSchema(600, 1, 900),
     ASSESSOR_SAMPLE_PERCENT: intEnvSchema(30, 0, 100),
     CONSENT_EVIDENCE_RETENTION_DAYS: intEnvSchema(730, 1),
+    PILOT_ADMIN_EMAILS: optional(string()),
   },
   runtimeEnv: {
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
@@ -76,5 +77,6 @@ export const env = createEnv({
     ASSESSOR_SAMPLE_PERCENT: process.env.ASSESSOR_SAMPLE_PERCENT,
     CONSENT_EVIDENCE_RETENTION_DAYS:
       process.env.CONSENT_EVIDENCE_RETENTION_DAYS,
+    PILOT_ADMIN_EMAILS: process.env.PILOT_ADMIN_EMAILS,
   },
 });

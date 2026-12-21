@@ -28,6 +28,8 @@
     "admin:set-role": "tsx src/db/set-user-role.ts",
     "admin:correct-review": "tsx src/db/correct-review.ts",
     "metrics:pilot": "tsx src/db/metrics-pilot.ts",
+    "export:tier2": "tsx src/db/export-tier2.ts",
+    "export:mark-deleted": "tsx src/db/mark-offline-deleted.ts",
     "doctor": "pnpm exec react-doctor",
     "doctor:ci": "pnpm exec react-doctor ci install"
   },

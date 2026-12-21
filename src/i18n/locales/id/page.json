@@ -896,6 +896,27 @@
       "delete_confirm": "Hapus akun saya",
       "cancel": "Batal",
       "processing": "Memproses..."
+    },
+    "feedback": {
+      "heading": "Rincian Umpan Balik Guru",
+      "status_ok": "OK",
+      "status_valid_differs_from_class": "Sah, berbeda dari standar kelas",
+      "status_needs_improvement": "Perlu Perbaikan",
+      "status_not_assessed": "Tidak Dinilai",
+      "status_unsure": "Ragu",
+      "heard_vs_standard": "Terdengar {heard} harakat · Standar kelas: {standard} harakat",
+      "heard_only": "Terdengar {heard} harakat",
+      "open_reference": "Pelajari kaidah",
+      "session_checks_heading": "Konsistensi & Hirarki Sesi",
+      "manual_notes_heading": "Catatan Waktu",
+      "overall_note_heading": "Catatan Umum",
+      "load_voice_note": "Putar catatan suara guru",
+      "refresh_voice_note": "Muat ulang catatan suara",
+      "voice_note_error": "Tidak dapat memuat catatan suara guru.",
+      "verdict_ok": "OK",
+      "verdict_violated": "Perlu perhatian",
+      "verdict_indeterminate": "Belum pasti",
+      "verdict_not_applicable": "T/A"
     }
   },
   "pilot_teach": {
@@ -1040,6 +1061,27 @@
       "save": "Simpan profil",
       "saving": "Menyimpan...",
       "saved_success": "Profil bacaan kelas tersimpan."
+    },
+    "exports": {
+      "link_label": "Ekspor Tier-2 & Hapus Offline",
+      "title": "Ekspor Riset Tier-2",
+      "subtitle": "Log audit ekspor dan pelacak penghapusan salinan offline 14 hari (khusus admin).",
+      "back_to_teach": "Kembali ke /teach",
+      "cli_title": "Jalankan Ekspor Teraudit via CLI",
+      "eligible_summary": "{count} setoran saat ini memiliki izin Tier-2 aktif dengan cakupan offline_export.",
+      "pending_title": "Antrean Penghapusan Salinan Offline (SLA 14 hari)",
+      "pending_description": "Tandai selesai setelah berkas <export_file_ref>.<ext> terkait dihapus permanen dari penyimpanan offline.",
+      "pending_empty": "Tidak ada salinan ekspor offline yang menunggu penghapusan.",
+      "exported_at": "Diekspor: {date}",
+      "due_by": "Batas waktu: {date}",
+      "reason_deleted": "Setoran dihapus",
+      "reason_revoked": "Tier-2 dicabut",
+      "mark_done_button": "Tandai salinan offline terhapus",
+      "marking": "Memperbarui...",
+      "marked_done_success": "{count} item salinan offline ditandai terhapus.",
+      "logs_title": "Log Audit Ekspor",
+      "logs_empty": "Belum ada ekspor Tier-2 yang tercatat.",
+      "items_count": "{count} item"
     }
   }
 }

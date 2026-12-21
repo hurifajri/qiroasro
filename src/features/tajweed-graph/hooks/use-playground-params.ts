@@ -13,6 +13,7 @@ import {
   LAYOUT_MODES,
   type LayoutMode,
   PARAM_DIRECTION,
+  PARAM_FOCUS,
   PARAM_LAYOUT,
   PARAM_LETTER,
   PARAM_SHAPE,
@@ -27,6 +28,7 @@ const PLAYGROUND_QUERY_PARAMS = [
   PARAM_DIRECTION,
   PARAM_SHAPE,
   PARAM_LETTER,
+  PARAM_FOCUS,
 ] as const;
 
 // Type guards for validation
@@ -86,8 +88,15 @@ function syncEnumPlaygroundParams(
   }: UsePlaygroundParamsOptions,
 ) {
   const viewParam = searchParams.get(PARAM_VIEW);
+  const focusParam = searchParams.get(PARAM_FOCUS);
   if (isValidViewMode(viewParam) && viewParam !== currentSettings.viewMode) {
     onViewModeChange(viewParam);
+  } else if (
+    focusParam &&
+    (focusParam.startsWith('makhraj_') || focusParam.startsWith('sifat_')) &&
+    currentSettings.viewMode !== 'all'
+  ) {
+    onViewModeChange('all');
   }
 
   const layoutParam = searchParams.get(PARAM_LAYOUT);

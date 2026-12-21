@@ -70,6 +70,7 @@ import {
 } from '../lib/assignment-coverage';
 import {
   assertClassTeacher,
+  isPilotAdminEmail,
   isSubmissionSampledForAssessor,
   requireActiveUser,
   requireRole,
@@ -149,6 +150,7 @@ export type TeachSubmittedItem = Readonly<{
 
 export type TeachDashboardData = Readonly<{
   userRole: 'teacher' | 'assessor';
+  isPilotAdmin: boolean;
   hasTeacherTerms: boolean;
   isDraftBlockedInProduction: boolean;
   teacherTermsCopy: Readonly<{
@@ -723,8 +725,15 @@ export async function getTeachDashboardData(
     .orderBy(desc(reviews.submittedAt))
     .limit(50);
 
+  const [userEmailRow] = await database
+    .select({ email: user.email })
+    .from(user)
+    .where(eq(user.id, actor.id))
+    .limit(1);
+
   return {
     userRole: actor.role as 'teacher' | 'assessor',
+    isPilotAdmin: isPilotAdminEmail(userEmailRow?.email),
     hasTeacherTerms: latestTerms?.action === 'granted',
     isDraftBlockedInProduction,
     teacherTermsCopy: {

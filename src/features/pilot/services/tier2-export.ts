@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 
-import { and, eq, inArray, isNull } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNull } from 'drizzle-orm';
 
 import {
   assignments,
@@ -24,6 +24,7 @@ import {
 import type { DbExecutor } from '@/lib/db';
 import { getAudioObjectBytes, normalizeMimeType } from '@/lib/storage';
 
+import { requirePilotAdmin } from './auth-guards';
 import { getLatestConsentEvent } from './consents';
 
 const execFileAsync = promisify(execFile);
@@ -314,6 +315,102 @@ export async function markOfflineCopyDeleted(
     )
     .returning({ id: researchExportItems.id });
   return updated.length;
+}
+
+export async function markOfflineCopyDeletedByRefs(
+  database: DbExecutor,
+  exportFileRefs: readonly string[],
+  now: Date = new Date(),
+): Promise<number> {
+  if (exportFileRefs.length === 0) return 0;
+  const updated = await database
+    .update(researchExportItems)
+    .set({ offlineCopyDeletedAt: now })
+    .where(
+      and(
+        inArray(researchExportItems.exportFileRef, [...exportFileRefs]),
+        isNull(researchExportItems.offlineCopyDeletedAt),
+      ),
+    )
+    .returning({ id: researchExportItems.id });
+  return updated.length;
+}
+
+export type Tier2ExportLogSummary = Readonly<{
+  id: string;
+  exportedAt: string;
+  purpose: string;
+  itemCount: number;
+}>;
+
+export type PendingOfflineDeletionSummary = Readonly<{
+  id: string;
+  exportId: string;
+  exportFileRef: string;
+  exportedAt: string;
+  dueByIso: string;
+  isSubmissionDeleted: boolean;
+}>;
+
+export type Tier2ExportAdminData = Readonly<{
+  eligibleCount: number;
+  exportLogs: readonly Tier2ExportLogSummary[];
+  pendingOfflineDeletions: readonly PendingOfflineDeletionSummary[];
+}>;
+
+/**
+ * Fail-closed admin overview for `/teach/admin/exports`.
+ * Never exposes `studentId`, `submissionId`, or `exportedBy` PII to the UI.
+ */
+export async function getTier2ExportAdminData(
+  database: DbExecutor,
+  actorUserId: string | null | undefined,
+  options?: Readonly<{
+    adminEmailsCsv?: string;
+    nodeEnv?: string;
+    registry?: ConsentRegistry;
+  }>,
+): Promise<Tier2ExportAdminData> {
+  await requirePilotAdmin(database, actorUserId, options?.adminEmailsCsv);
+
+  const [eligible, logs, pending] = await Promise.all([
+    getEligibleTier2Submissions(database, {
+      nodeEnv: options?.nodeEnv,
+      registry: options?.registry,
+    }),
+    database
+      .select({
+        id: researchExportLogs.id,
+        exportedAt: researchExportLogs.exportedAt,
+        purpose: researchExportLogs.purpose,
+        itemCount: researchExportLogs.itemCount,
+      })
+      .from(researchExportLogs)
+      .orderBy(desc(researchExportLogs.exportedAt))
+      .limit(50),
+    listPendingOfflineDeletions(database),
+  ]);
+
+  return {
+    eligibleCount: eligible.length,
+    exportLogs: logs.map((row) => ({
+      id: row.id,
+      exportedAt: row.exportedAt.toISOString(),
+      purpose: row.purpose,
+      itemCount: row.itemCount,
+    })),
+    pendingOfflineDeletions: pending.map((row) => {
+      const dueBy = new Date(row.exportedAt.getTime() + 14 * 86_400_000);
+      return {
+        id: row.id,
+        exportId: row.exportId,
+        exportFileRef: row.exportFileRef,
+        exportedAt: row.exportedAt.toISOString(),
+        dueByIso: dueBy.toISOString(),
+        isSubmissionDeleted: row.submissionId === null,
+      };
+    }),
+  };
 }
 
 export function readExportManifest(

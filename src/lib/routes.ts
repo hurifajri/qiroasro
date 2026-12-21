@@ -4,7 +4,12 @@
  * Defines all public and private routes for reuse across the application (e.g., middleware, sitemap, robots.txt)
  */
 
-export const PUBLIC_ROUTES = ['/', '/playground'] as const;
+export const PUBLIC_ROUTES = [
+  '/',
+  '/playground',
+  '/reference',
+  '/reference/mad',
+] as const;
 
 export const PRIVATE_ROUTES = [
   '/classes',
@@ -14,7 +19,6 @@ export const PRIVATE_ROUTES = [
   '/practice',
   '/profile',
   '/quests',
-  '/reference',
   '/settings',
   '/shop',
   '/teach',

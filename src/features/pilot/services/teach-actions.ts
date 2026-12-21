@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { unstable_rethrow } from 'next/navigation';
 import {
+  array,
   literal,
   minLength,
   object,
@@ -34,6 +35,7 @@ import {
   type SubmitReviewInput,
 } from './reviews';
 import type { ActionResult } from './student-actions';
+import { markOfflineCopyDeleted } from './tier2-export';
 
 async function getAuthenticatedUserId(): Promise<string> {
   const session = await auth.api.getSession({
@@ -205,6 +207,34 @@ export async function submitReviewAction(input: SubmitReviewInput): Promise<
         durationCapped: result.durationCapped,
       },
     };
+  } catch (error: unknown) {
+    unstable_rethrow(error);
+    return { ok: false, error: mapActionError(error) };
+  }
+}
+
+const MarkOfflineDeletionsSchema = object({
+  exportItemIds: pipe(array(pipe(string(), uuid())), minLength(1)),
+});
+
+export async function markOfflineDeletionsDoneAction(
+  input: Readonly<{ exportItemIds: readonly string[] }>,
+): Promise<ActionResult<{ updatedCount: number }>> {
+  const parsed = safeParse(MarkOfflineDeletionsSchema, input);
+  if (!parsed.success) {
+    return { ok: false, error: 'Select at least one offline export item.' };
+  }
+
+  try {
+    const userId = await getAuthenticatedUserId();
+    const { requirePilotAdmin } = await import('./auth-guards');
+    await requirePilotAdmin(db, userId);
+    const updatedCount = await markOfflineCopyDeleted(
+      db,
+      parsed.output.exportItemIds,
+    );
+    revalidatePath('/teach/admin/exports');
+    return { ok: true, data: { updatedCount } };
   } catch (error: unknown) {
     unstable_rethrow(error);
     return { ok: false, error: mapActionError(error) };

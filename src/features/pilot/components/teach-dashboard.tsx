@@ -406,14 +406,21 @@ export function TeachDashboard({ data }: TeachDashboardProps) {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
-      <div className="space-y-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            {t('title')}
-          </h1>
-          <Badge variant="secondary">{data.userRole}</Badge>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-semibold tracking-tight">
+              {t('title')}
+            </h1>
+            <Badge variant="secondary">{data.userRole}</Badge>
+          </div>
+          <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
-        <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
+        {data.isPilotAdmin ? (
+          <Button asChild variant="outline" className="min-h-11">
+            <Link href="/teach/admin/exports">{t('exports.link_label')}</Link>
+          </Button>
+        ) : null}
       </div>
 
       {!data.hasTeacherTerms ? (

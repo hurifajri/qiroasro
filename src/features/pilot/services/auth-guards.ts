@@ -121,6 +121,55 @@ export async function assertClassMember(
   return student;
 }
 
+export function isPilotAdminEmail(
+  email: string | null | undefined,
+  adminEmailsCsv: string | undefined = env.PILOT_ADMIN_EMAILS,
+): boolean {
+  if (!email || !adminEmailsCsv) return false;
+  const normalizedTarget = email.trim().toLowerCase();
+  if (!normalizedTarget) return false;
+
+  const allowlist = adminEmailsCsv
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .filter((entry) => entry.length > 0);
+  return allowlist.includes(normalizedTarget);
+}
+
+/** Fail-closed admin guard backed by live DB `user` row and `PILOT_ADMIN_EMAILS` allowlist. */
+export async function requirePilotAdmin(
+  database: DbExecutor,
+  userId: string | null | undefined,
+  adminEmailsCsv: string | undefined = env.PILOT_ADMIN_EMAILS,
+): Promise<ActiveUser & Readonly<{ email: string }>> {
+  if (!userId) {
+    throw new AuthenticationError();
+  }
+
+  const [row] = await database
+    .select({
+      id: user.id,
+      role: user.role,
+      email: user.email,
+      deletedAt: user.deletedAt,
+    })
+    .from(user)
+    .where(eq(user.id, userId))
+    .limit(1);
+
+  if (row?.deletedAt !== null) {
+    throw new AuthenticationError('Account is inactive or deleted.');
+  }
+
+  if (!isPilotAdminEmail(row.email, adminEmailsCsv)) {
+    throw new AuthorizationError(
+      'Admin access required for Tier-2 export operations.',
+    );
+  }
+
+  return { id: row.id, role: row.role, email: row.email };
+}
+
 /**
  * Deterministic assessor sampling rule (§7):
  * `parseInt(sha256(submissionId).slice(0, 8), 16) % 100 < ASSESSOR_SAMPLE_PERCENT`.

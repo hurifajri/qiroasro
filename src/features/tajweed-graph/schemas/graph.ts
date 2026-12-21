@@ -15,6 +15,7 @@ export const PARAM_LAYOUT = 'layout';
 export const PARAM_DIRECTION = 'direction';
 export const PARAM_SHAPE = 'shape';
 export const PARAM_LETTER = 'letter';
+export const PARAM_FOCUS = 'focus';
 
 // Types derived from constants
 export type HierarchyDirection = (typeof HIERARCHY_DIRECTIONS)[number];

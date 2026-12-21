@@ -11,11 +11,10 @@ import {
   ItemDescription,
   ItemTitle,
 } from '@/components/ui/item';
+import type { CurriculumUnit } from '@/features/reference/lib/curriculum';
 import { useRouter } from '@/i18n/navigation';
 import { getCardColorClass } from '@/lib/colors';
 import { cn, spaceToKebabCase } from '@/lib/utils';
-
-import type { CurriculumUnit } from '../../_lib/curriculum';
 
 interface UnitHeaderProps {
   unit: CurriculumUnit;
