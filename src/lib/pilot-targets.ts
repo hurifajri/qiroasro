@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-import { eq } from 'drizzle-orm';
+import { inArray, sql } from 'drizzle-orm';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import {
   array,
@@ -430,25 +430,34 @@ export async function seedPilotTargets<TSchema extends Record<string, unknown>>(
   database: PostgresJsDatabase<TSchema>,
   payload: PilotTargetsFile,
 ): Promise<Readonly<{ verses: number; targets: number }>> {
+  if (payload.verses.length === 0) {
+    return { verses: 0, targets: 0 };
+  }
+
   let targetCount = 0;
 
   await database.transaction(async (tx) => {
-    for (const verse of payload.verses) {
-      const existing = await tx
-        .select({ id: pilotVerses.id, frozenAt: pilotVerses.frozenAt })
-        .from(pilotVerses)
-        .where(eq(pilotVerses.verseKey, verse.verse_id))
-        .limit(1);
+    const verseKeys = payload.verses.map((verse) => verse.verse_id);
+    const existingRows = await tx
+      .select({
+        id: pilotVerses.id,
+        verseKey: pilotVerses.verseKey,
+        frozenAt: pilotVerses.frozenAt,
+      })
+      .from(pilotVerses)
+      .where(inArray(pilotVerses.verseKey, verseKeys));
 
-      if (existing[0]?.frozenAt) {
-        throw new Error(
-          `Cannot re-seed frozen pilot_verse '${verse.verse_id}' (frozen_at=${existing[0].frozenAt.toISOString()})`,
-        );
-      }
+    const frozenVerse = existingRows.find((row) => row.frozenAt !== null);
+    if (frozenVerse?.frozenAt) {
+      throw new Error(
+        `Cannot re-seed frozen pilot_verse '${frozenVerse.verseKey}' (frozen_at=${frozenVerse.frozenAt.toISOString()})`,
+      );
+    }
 
-      const [upsertedVerse] = await tx
-        .insert(pilotVerses)
-        .values({
+    const upsertedVerses = await tx
+      .insert(pilotVerses)
+      .values(
+        payload.verses.map((verse) => ({
           verseKey: verse.verse_id,
           surahName: verse.surah_name,
           ayahRange: verse.ayah_range,
@@ -458,64 +467,73 @@ export async function seedPilotTargets<TSchema extends Record<string, unknown>>(
           normalizationVersion: verse.normalization_version,
           normalizedSha256: verse.normalized_sha256,
           wordsJson: verse.words,
-        })
-        .onConflictDoUpdate({
-          target: pilotVerses.verseKey,
-          set: {
-            surahName: verse.surah_name,
-            ayahRange: verse.ayah_range,
-            sourceAttribution: verse.source_attribution,
-            arabicText: verse.arabic_text,
-            arabicTextNormalized: verse.arabic_text_normalized,
-            normalizationVersion: verse.normalization_version,
-            normalizedSha256: verse.normalized_sha256,
-            wordsJson: verse.words,
-          },
-        })
-        .returning({ id: pilotVerses.id });
+        })),
+      )
+      .onConflictDoUpdate({
+        target: pilotVerses.verseKey,
+        set: {
+          surahName: sql`excluded.surah_name`,
+          ayahRange: sql`excluded.ayah_range`,
+          sourceAttribution: sql`excluded.source_attribution`,
+          arabicText: sql`excluded.arabic_text`,
+          arabicTextNormalized: sql`excluded.arabic_text_normalized`,
+          normalizationVersion: sql`excluded.normalization_version`,
+          normalizedSha256: sql`excluded.normalized_sha256`,
+          wordsJson: sql`excluded.words_json`,
+        },
+      })
+      .returning({ id: pilotVerses.id, verseKey: pilotVerses.verseKey });
 
-      for (const target of verse.targets) {
-        const typedRuleCode =
-          target.rule_code === null ? null : (target.rule_code as RuleCode);
+    const verseIdByKey = new Map(
+      upsertedVerses.map((row) => [row.verseKey, row.id]),
+    );
 
-        await tx
-          .insert(pilotVerseTargets)
-          .values({
-            pilotVerseId: upsertedVerse.id,
-            targetKey: target.target_key,
-            type: target.type,
-            role: target.role,
-            ruleCode: typedRuleCode,
-            label: target.label,
-            expectedMinHarakat: target.expected_min_harakat,
-            expectedMaxHarakat: target.expected_max_harakat,
-            wordIndex: target.word_index,
-            targetSurfaceText: target.target_surface_text,
-            textAnchorStart: target.text_anchor_start,
-            textAnchorEnd: target.text_anchor_end,
-            orderIndex: target.order_index,
-          })
-          .onConflictDoUpdate({
-            target: [
-              pilotVerseTargets.pilotVerseId,
-              pilotVerseTargets.targetKey,
-            ],
-            set: {
-              type: target.type,
-              role: target.role,
-              ruleCode: typedRuleCode,
-              label: target.label,
-              expectedMinHarakat: target.expected_min_harakat,
-              expectedMaxHarakat: target.expected_max_harakat,
-              wordIndex: target.word_index,
-              targetSurfaceText: target.target_surface_text,
-              textAnchorStart: target.text_anchor_start,
-              textAnchorEnd: target.text_anchor_end,
-              orderIndex: target.order_index,
-            },
-          });
-        targetCount += 1;
+    const targetValues = payload.verses.flatMap((verse) => {
+      const pilotVerseId = verseIdByKey.get(verse.verse_id);
+      if (!pilotVerseId) {
+        throw new Error(
+          `Missing upserted pilot_verse id for '${verse.verse_id}'`,
+        );
       }
+      return verse.targets.map((target) => ({
+        pilotVerseId,
+        targetKey: target.target_key,
+        type: target.type,
+        role: target.role,
+        ruleCode:
+          target.rule_code === null ? null : (target.rule_code as RuleCode),
+        label: target.label,
+        expectedMinHarakat: target.expected_min_harakat,
+        expectedMaxHarakat: target.expected_max_harakat,
+        wordIndex: target.word_index,
+        targetSurfaceText: target.target_surface_text,
+        textAnchorStart: target.text_anchor_start,
+        textAnchorEnd: target.text_anchor_end,
+        orderIndex: target.order_index,
+      }));
+    });
+
+    targetCount = targetValues.length;
+    if (targetValues.length > 0) {
+      await tx
+        .insert(pilotVerseTargets)
+        .values(targetValues)
+        .onConflictDoUpdate({
+          target: [pilotVerseTargets.pilotVerseId, pilotVerseTargets.targetKey],
+          set: {
+            type: sql`excluded.type`,
+            role: sql`excluded.role`,
+            ruleCode: sql`excluded.rule_code`,
+            label: sql`excluded.label`,
+            expectedMinHarakat: sql`excluded.expected_min_harakat`,
+            expectedMaxHarakat: sql`excluded.expected_max_harakat`,
+            wordIndex: sql`excluded.word_index`,
+            targetSurfaceText: sql`excluded.target_surface_text`,
+            textAnchorStart: sql`excluded.text_anchor_start`,
+            textAnchorEnd: sql`excluded.text_anchor_end`,
+            orderIndex: sql`excluded.order_index`,
+          },
+        });
     }
   });
 

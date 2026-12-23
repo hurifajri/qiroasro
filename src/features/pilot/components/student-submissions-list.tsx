@@ -2,7 +2,7 @@
 
 import { PlayIcon, Trash2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -31,6 +31,20 @@ type StudentSubmissionsListProps = Readonly<{
   submissions: readonly StudentSubmissionItem[];
 }>;
 
+async function deleteSubmissionRequest(
+  submissionId: string,
+  fallbackError: string,
+): Promise<Readonly<{ ok: true }> | Readonly<{ ok: false; error: string }>> {
+  const res = await fetch(`/api/pilot/submissions/${submissionId}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    const json = (await res.json()) as { error?: string };
+    return { ok: false, error: json.error ?? fallbackError };
+  }
+  return { ok: true };
+}
+
 export function StudentSubmissionsList({
   submissions,
 }: StudentSubmissionsListProps) {
@@ -39,7 +53,7 @@ export function StudentSubmissionsList({
   const [audioUrls, setAudioUrls] = useState<Readonly<Record<string, string>>>(
     {},
   );
-  const [retriedIds, setRetriedIds] = useState<ReadonlySet<string>>(new Set());
+  const retriedIdsRef = useRef<Set<string>>(new Set());
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
@@ -56,30 +70,27 @@ export function StudentSubmissionsList({
   };
 
   const handleAudioError = async (submissionId: string) => {
-    if (retriedIds.has(submissionId)) {
+    if (retriedIdsRef.current.has(submissionId)) {
       setErrorMessage(t('playback_error'));
       return;
     }
-    setRetriedIds((prev) => new Set(prev).add(submissionId));
+    retriedIdsRef.current.add(submissionId);
     await loadAudioUrl(submissionId);
   };
 
   const handleDelete = async (submissionId: string) => {
     setErrorMessage(null);
     setDeletingId(submissionId);
-    try {
-      const res = await fetch(`/api/pilot/submissions/${submissionId}`, {
-        method: 'DELETE',
-      });
-      if (!res.ok) {
-        const json = (await res.json()) as { error?: string };
-        setErrorMessage(json.error ?? t('delete_error'));
-        return;
-      }
-      router.refresh();
-    } finally {
-      setDeletingId(null);
+    const result = await deleteSubmissionRequest(
+      submissionId,
+      t('delete_error'),
+    );
+    setDeletingId(null);
+    if (!result.ok) {
+      setErrorMessage(result.error);
+      return;
     }
+    router.refresh();
   };
 
   if (submissions.length === 0) {

@@ -2,7 +2,7 @@
 
 import { ExternalLinkIcon, PlayIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -53,7 +53,7 @@ export function StudentFeedbackCard({
 }: StudentFeedbackCardProps) {
   const t = useTranslations('pilot_classes.feedback');
   const [voiceUrl, setVoiceUrl] = useState<string | null>(null);
-  const [hasRetriedVoice, setHasRetriedVoice] = useState(false);
+  const hasRetriedVoiceRef = useRef(false);
   const [voiceError, setVoiceError] = useState<string | null>(null);
 
   const loadVoiceNote = async () => {
@@ -71,11 +71,11 @@ export function StudentFeedbackCard({
   };
 
   const handleVoiceError = async () => {
-    if (hasRetriedVoice) {
+    if (hasRetriedVoiceRef.current) {
       setVoiceError(t('voice_note_error'));
       return;
     }
-    setHasRetriedVoice(true);
+    hasRetriedVoiceRef.current = true;
     await loadVoiceNote();
   };
 
@@ -109,7 +109,7 @@ export function StudentFeedbackCard({
             size="sm"
             className="min-h-11"
             onClick={() => {
-              setHasRetriedVoice(false);
+              hasRetriedVoiceRef.current = false;
               void loadVoiceNote();
             }}
           >

@@ -49,9 +49,9 @@ export function StudentPortal({
           adultCopy={data.consentCopy.adult_confirmation}
           tier1Copy={data.consentCopy.student_tier1_review}
           tier2Copy={data.consentCopy.student_tier2_ai_research}
-          hasAdultConfirmation={data.hasAdultConfirmation}
-          hasTier1Consent={data.hasTier1Consent}
-          hasTier2Consent={data.hasTier2Consent}
+          initialAdultConfirmed={data.hasAdultConfirmation}
+          initialTier1Accepted={data.hasTier1Consent}
+          initialTier2OptIn={data.hasTier2Consent}
           isDraftBlockedInProduction={data.isDraftBlockedInProduction}
         />
       ) : (

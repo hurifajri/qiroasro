@@ -49,6 +49,8 @@ jobs:
       - run: pnpm exec next typegen
       - run: pnpm check
       - run: pnpm check:types
+      - run: pnpm tajwid:vectors:verify
+      - run: pnpm test
 
   build:
     name: Build

@@ -31,10 +31,10 @@ export async function generateMetadata({
 
 export default async function TeachPage({ params }: TeachPageProps) {
   await connection();
-  const { locale } = await params;
+  const [{ locale }, requestHeaders] = await Promise.all([params, headers()]);
 
   const session = await auth.api.getSession({
-    headers: await headers(),
+    headers: requestHeaders,
     query: { disableCookieCache: true },
   });
   if (!session?.user?.id) {

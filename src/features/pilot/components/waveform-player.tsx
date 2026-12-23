@@ -1,8 +1,9 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import type WaveSurfer from 'wavesurfer.js';
+import WaveSurfer from 'wavesurfer.js';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,9 +22,8 @@ type WaveformPlayerProps = Readonly<{
 }>;
 
 type AudioUrlPayload = Readonly<{
-  url?: string;
-  expiresInSec?: number;
-  error?: string;
+  url: string;
+  expiresInSec: number;
 }>;
 
 function formatSec(sec: number): string {
@@ -31,6 +31,28 @@ function formatSec(sec: number): string {
   const min = Math.floor(safe / 60);
   const rem = safe % 60;
   return `${min}:${String(rem).padStart(2, '0')}`;
+}
+
+async function fetchSubmissionAudioUrl(
+  submissionId: string,
+): Promise<AudioUrlPayload> {
+  const response = await fetch(
+    `/api/pilot/submissions/${encodeURIComponent(submissionId)}/audio-url`,
+    { cache: 'no-store' },
+  );
+  const data = (await response.json()) as {
+    url?: string;
+    expiresInSec?: number;
+    error?: string;
+  };
+  if (!response.ok || !data.url) {
+    throw new Error(data.error ?? 'Failed to obtain presigned audio URL.');
+  }
+  return {
+    url: data.url,
+    expiresInSec:
+      typeof data.expiresInSec === 'number' ? data.expiresInSec : 600,
+  };
 }
 
 export function WaveformPlayer({
@@ -43,18 +65,14 @@ export function WaveformPlayer({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const waveSurferRef = useRef<WaveSurfer | null>(null);
   const hasRetriedRef = useRef(false);
-  const isPlayingRef = useRef(false);
-  const refreshTimerRef = useRef<number | null>(null);
-  const reloadTokenRef = useRef(0);
 
   const [isReady, setIsReady] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSec, setCurrentSec] = useState(0);
   const [durationSec, setDurationSec] = useState(
     durationMsHint ? durationMsHint / 1000 : 0,
   );
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [decodeFailed, setDecodeFailed] = useState(false);
   const [reloadNonce, setReloadNonce] = useState(0);
 
   const onPlayingChangeRef = useRef(onPlayingChange);
@@ -64,153 +82,97 @@ export function WaveformPlayer({
     onTimeUpdateMsRef.current = onTimeUpdateMs;
   }, [onPlayingChange, onTimeUpdateMs]);
 
+  const {
+    data: audioPayload,
+    isPending: isUrlLoading,
+    isError: isUrlError,
+    refetch,
+  } = useQuery({
+    queryKey: ['pilot-audio-url', submissionId, reloadNonce],
+    queryFn: () => fetchSubmissionAudioUrl(submissionId),
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchInterval: isPlaying
+      ? false
+      : (query) => {
+          const ttlSec = query.state.data?.expiresInSec ?? 600;
+          return Math.max(30_000, (ttlSec - 60) * 1000);
+        },
+  });
+
+  const activeUrl = audioPayload?.url ?? null;
+
   useEffect(() => {
-    let cancelled = false;
-    let instance: WaveSurfer | null = null;
-    const token = reloadTokenRef.current + 1;
-    reloadTokenRef.current = token;
+    const container = containerRef.current;
+    if (!container || !activeUrl) return;
 
-    const clearRefreshTimer = () => {
-      if (refreshTimerRef.current !== null) {
-        window.clearTimeout(refreshTimerRef.current);
-        refreshTimerRef.current = null;
+    const ws = WaveSurfer.create({
+      container,
+      height: 84,
+      waveColor: '#94a3b8',
+      progressColor: '#0f766e',
+      cursorColor: '#0f172a',
+      barWidth: 2,
+      barGap: 2,
+      barRadius: 2,
+      normalize: true,
+    });
+    waveSurferRef.current = ws;
+
+    const triggerRetryOrFail = () => {
+      if (!hasRetriedRef.current) {
+        hasRetriedRef.current = true;
+        setReloadNonce((n) => n + 1);
+        return;
       }
+      setDecodeFailed(true);
     };
 
-    const fetchFreshAudioUrl = async (): Promise<AudioUrlPayload> => {
-      const response = await fetch(
-        `/api/pilot/submissions/${encodeURIComponent(submissionId)}/audio-url`,
-        { cache: 'no-store' },
-      );
-      const data = (await response.json()) as AudioUrlPayload;
-      if (!response.ok || !data.url) {
-        throw new Error(data.error ?? 'Failed to obtain presigned audio URL.');
-      }
-      return data;
-    };
+    ws.on('ready', (dur: number) => {
+      hasRetriedRef.current = false;
+      setDurationSec(dur);
+      setIsReady(true);
+      setDecodeFailed(false);
+    });
 
-    const loadWithUrl = async (
-      ws: WaveSurfer,
-      url: string,
-      expiresInSec: number | undefined,
-    ) => {
-      if (cancelled) return;
-      clearRefreshTimer();
-      const ttlSec = typeof expiresInSec === 'number' ? expiresInSec : 600;
-      const refreshDelayMs = Math.max(30_000, (ttlSec - 60) * 1000);
-      refreshTimerRef.current = window.setTimeout(() => {
-        if (!cancelled && !isPlayingRef.current) {
-          setReloadNonce((n) => n + 1);
-        }
-      }, refreshDelayMs);
-      await ws.load(url);
-    };
+    ws.on('play', () => {
+      setIsPlaying(true);
+      onPlayingChangeRef.current(true);
+    });
 
-    const boot = async () => {
-      const container = containerRef.current;
-      if (!container) return;
+    ws.on('pause', () => {
+      setIsPlaying(false);
+      onPlayingChangeRef.current(false);
+    });
 
-      try {
-        const [{ default: WaveSurferLib }, initialPayload] = await Promise.all([
-          import('wavesurfer.js'),
-          fetchFreshAudioUrl(),
-        ]);
-        if (cancelled || reloadTokenRef.current !== token) return;
+    ws.on('finish', () => {
+      setIsPlaying(false);
+      onPlayingChangeRef.current(false);
+    });
 
-        instance = WaveSurferLib.create({
-          container,
-          height: 84,
-          waveColor: '#94a3b8',
-          progressColor: '#0f766e',
-          cursorColor: '#0f172a',
-          barWidth: 2,
-          barGap: 2,
-          barRadius: 2,
-          normalize: true,
-        });
-        waveSurferRef.current = instance;
+    ws.on('timeupdate', (sec: number) => {
+      setCurrentSec(sec);
+      onTimeUpdateMsRef.current(Math.max(0, Math.round(sec * 1000)));
+    });
 
-        instance.on('ready', (dur: number) => {
-          if (cancelled) return;
-          hasRetriedRef.current = false;
-          setDurationSec(dur);
-          setIsReady(true);
-          setIsLoading(false);
-          setErrorMessage(null);
-        });
+    ws.on('error', () => {
+      triggerRetryOrFail();
+    });
 
-        instance.on('play', () => {
-          isPlayingRef.current = true;
-          setIsPlaying(true);
-          onPlayingChangeRef.current(true);
-        });
-
-        instance.on('pause', () => {
-          isPlayingRef.current = false;
-          setIsPlaying(false);
-          onPlayingChangeRef.current(false);
-        });
-
-        instance.on('finish', () => {
-          isPlayingRef.current = false;
-          setIsPlaying(false);
-          onPlayingChangeRef.current(false);
-        });
-
-        instance.on('timeupdate', (sec: number) => {
-          if (cancelled) return;
-          setCurrentSec(sec);
-          onTimeUpdateMsRef.current(Math.max(0, Math.round(sec * 1000)));
-        });
-
-        instance.on('error', () => {
-          if (cancelled || !instance) return;
-          // Treat load failure as possible expired presigned URL: refresh & retry ONCE.
-          if (!hasRetriedRef.current) {
-            hasRetriedRef.current = true;
-            void fetchFreshAudioUrl()
-              .then(async (fresh) => {
-                if (cancelled || !instance || !fresh.url) return;
-                await loadWithUrl(instance, fresh.url, fresh.expiresInSec);
-              })
-              .catch(() => {
-                if (cancelled) return;
-                setIsLoading(false);
-                setErrorMessage(t('player.load_error'));
-              });
-            return;
-          }
-          setIsLoading(false);
-          setErrorMessage(t('player.load_error'));
-        });
-
-        await loadWithUrl(
-          instance,
-          initialPayload.url ?? '',
-          initialPayload.expiresInSec,
-        );
-      } catch {
-        if (cancelled) return;
-        setIsLoading(false);
-        setErrorMessage(t('player.load_error'));
-      }
-    };
-
-    void boot();
+    void ws.load(activeUrl).catch(() => {
+      triggerRetryOrFail();
+    });
 
     return () => {
-      cancelled = true;
-      clearRefreshTimer();
-      isPlayingRef.current = false;
       onPlayingChangeRef.current(false);
-      if (instance) {
-        instance.destroy();
-      }
-      if (waveSurferRef.current === instance) {
+      ws.destroy();
+      if (waveSurferRef.current === ws) {
         waveSurferRef.current = null;
       }
     };
-  }, [submissionId, reloadNonce, t]);
+  }, [activeUrl]);
 
   function handlePlayPause() {
     const ws = waveSurferRef.current;
@@ -230,11 +192,13 @@ export function WaveformPlayer({
 
   function handleManualRetry() {
     hasRetriedRef.current = false;
-    setIsLoading(true);
     setIsReady(false);
-    setErrorMessage(null);
-    setReloadNonce((n) => n + 1);
+    setDecodeFailed(false);
+    void refetch();
   }
+
+  const hasError = isUrlError || decodeFailed;
+  const isLoading = !hasError && (isUrlLoading || !isReady);
 
   return (
     <Card>
@@ -254,16 +218,16 @@ export function WaveformPlayer({
           className="min-h-21 w-full rounded-md border bg-muted/20 p-2"
         />
 
-        {isLoading && !errorMessage ? (
+        {isLoading ? (
           <p role="status" className="text-xs text-muted-foreground">
             {t('player.loading')}
           </p>
         ) : null}
 
-        {errorMessage ? (
+        {hasError ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
             <p role="alert" className="text-xs text-destructive">
-              {errorMessage}
+              {t('player.load_error')}
             </p>
             <Button
               type="button"

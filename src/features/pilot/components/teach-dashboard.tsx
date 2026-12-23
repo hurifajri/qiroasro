@@ -277,6 +277,113 @@ function CreateClassForm({
   );
 }
 
+function CreateAssignmentForm({
+  classes,
+  pilotVerses,
+  selectedClassId,
+  selectedVerseId,
+  assignmentTitle,
+  isPending,
+  assignmentError,
+  assignmentMessage,
+  onClassChange,
+  onVerseChange,
+  onTitleChange,
+  onSubmit,
+}: Readonly<{
+  classes: TeachDashboardData['classes'];
+  pilotVerses: TeachDashboardData['pilotVerses'];
+  selectedClassId: string;
+  selectedVerseId: string;
+  assignmentTitle: string;
+  isPending: boolean;
+  assignmentError: string | null;
+  assignmentMessage: string | null;
+  onClassChange: (value: string) => void;
+  onVerseChange: (value: string) => void;
+  onTitleChange: (value: string) => void;
+  onSubmit: () => void;
+}>) {
+  const t = useTranslations('pilot_teach');
+  const selectedVerse = pilotVerses.find((v) => v.id === selectedVerseId);
+
+  return (
+    <div className="space-y-2">
+      <h3 className="text-sm font-medium">{t('assignments.create_title')}</h3>
+      {classes.length === 0 || pilotVerses.length === 0 ? (
+        <p className="text-xs text-muted-foreground">
+          {t('assignments.prerequisites_missing')}
+        </p>
+      ) : (
+        <>
+          <select
+            aria-label={t('assignments.class_label')}
+            value={selectedClassId}
+            onChange={(event) => {
+              onClassChange(event.target.value);
+            }}
+            className="min-h-11 w-full rounded-md border bg-background px-3 text-sm"
+          >
+            {classes.map((cls) => (
+              <option key={cls.id} value={cls.id}>
+                {cls.name}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label={t('assignments.verse_label')}
+            value={selectedVerseId}
+            onChange={(event) => {
+              onVerseChange(event.target.value);
+            }}
+            className="min-h-11 w-full rounded-md border bg-background px-3 text-sm"
+          >
+            {pilotVerses.map((v) => (
+              <option key={v.id} value={v.id}>
+                {v.surahName} ({v.ayahRange}) — {v.verseKey}
+              </option>
+            ))}
+          </select>
+          {selectedVerse ? (
+            <p className="text-xs text-muted-foreground">
+              {t('coverage.preview', {
+                assessCount: selectedVerse.coverage.assessTotalCount,
+                testable: selectedVerse.coverage.testableCheckCount,
+                total: selectedVerse.coverage.checks.length,
+              })}
+            </p>
+          ) : null}
+          <Input
+            value={assignmentTitle}
+            onChange={(event) => {
+              onTitleChange(event.target.value);
+            }}
+            placeholder={t('assignments.title_placeholder')}
+          />
+          <Button
+            type="button"
+            disabled={isPending || !assignmentTitle.trim()}
+            className="min-h-11 w-full"
+            onClick={onSubmit}
+          >
+            {t('assignments.create_button')}
+          </Button>
+        </>
+      )}
+      {assignmentError ? (
+        <p role="alert" className="text-xs text-destructive">
+          {assignmentError}
+        </p>
+      ) : null}
+      {assignmentMessage ? (
+        <p role="status" className="text-xs text-foreground">
+          {assignmentMessage}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function SubmittedReviewsCard({
   submittedReviews,
 }: Readonly<{
@@ -402,8 +509,6 @@ export function TeachDashboard({ data }: TeachDashboardProps) {
     });
   }
 
-  const selectedVerse = data.pilotVerses.find((v) => v.id === selectedVerseId);
-
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -460,81 +565,20 @@ export function TeachDashboard({ data }: TeachDashboardProps) {
                 onSubmit={handleCreateClass}
               />
 
-              <div className="space-y-2">
-                <h3 className="text-sm font-medium">
-                  {t('assignments.create_title')}
-                </h3>
-                {data.classes.length === 0 || data.pilotVerses.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    {t('assignments.prerequisites_missing')}
-                  </p>
-                ) : (
-                  <>
-                    <select
-                      aria-label={t('assignments.class_label')}
-                      value={selectedClassId}
-                      onChange={(event) => {
-                        setSelectedClassId(event.target.value);
-                      }}
-                      className="min-h-11 w-full rounded-md border bg-background px-3 text-sm"
-                    >
-                      {data.classes.map((cls) => (
-                        <option key={cls.id} value={cls.id}>
-                          {cls.name}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      aria-label={t('assignments.verse_label')}
-                      value={selectedVerseId}
-                      onChange={(event) => {
-                        setSelectedVerseId(event.target.value);
-                      }}
-                      className="min-h-11 w-full rounded-md border bg-background px-3 text-sm"
-                    >
-                      {data.pilotVerses.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.surahName} ({v.ayahRange}) — {v.verseKey}
-                        </option>
-                      ))}
-                    </select>
-                    {selectedVerse ? (
-                      <p className="text-xs text-muted-foreground">
-                        {t('coverage.preview', {
-                          assessCount: selectedVerse.coverage.assessTotalCount,
-                          testable: selectedVerse.coverage.testableCheckCount,
-                          total: selectedVerse.coverage.checks.length,
-                        })}
-                      </p>
-                    ) : null}
-                    <Input
-                      value={assignmentTitle}
-                      onChange={(event) => {
-                        setAssignmentTitle(event.target.value);
-                      }}
-                      placeholder={t('assignments.title_placeholder')}
-                    />
-                    <Button
-                      type="button"
-                      disabled={isPending || !assignmentTitle.trim()}
-                      className="min-h-11 w-full"
-                      onClick={handleCreateAssignment}
-                    >
-                      {t('assignments.create_button')}
-                    </Button>
-                  </>
-                )}
-                {assignmentError ? (
-                  <p role="alert" className="text-xs text-destructive">
-                    {assignmentError}
-                  </p>
-                ) : null}
-                {assignmentMessage ? (
-                  <p role="status" className="text-xs text-foreground">
-                    {assignmentMessage}
-                  </p>
-                ) : null}
-              </div>
+              <CreateAssignmentForm
+                classes={data.classes}
+                pilotVerses={data.pilotVerses}
+                selectedClassId={selectedClassId}
+                selectedVerseId={selectedVerseId}
+                assignmentTitle={assignmentTitle}
+                isPending={isPending}
+                assignmentError={assignmentError}
+                assignmentMessage={assignmentMessage}
+                onClassChange={setSelectedClassId}
+                onVerseChange={setSelectedVerseId}
+                onTitleChange={setAssignmentTitle}
+                onSubmit={handleCreateAssignment}
+              />
             </div>
           ) : null}
         </CardContent>

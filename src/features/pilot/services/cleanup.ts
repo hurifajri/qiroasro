@@ -43,34 +43,38 @@ export async function processOutboxRows(
   deleteObject: DeleteStorageObjectFn = deleteAudioObject,
   now: Date = new Date(),
 ): Promise<ProcessOutboxSummary> {
-  let deletedObjects = 0;
-  let failedObjects = 0;
+  const outcomes = await Promise.all(
+    rows.map(async (row): Promise<'deleted' | 'failed'> => {
+      try {
+        await deleteObject(row.objectKey);
+        await database
+          .update(storageDeletionOutbox)
+          .set({
+            attempts: sql`${storageDeletionOutbox.attempts} + 1`,
+            lastError: null,
+            deletedAt: now,
+          })
+          .where(eq(storageDeletionOutbox.id, row.id));
+        return 'deleted';
+      } catch (error: unknown) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : 'Unknown storage delete error';
+        await database
+          .update(storageDeletionOutbox)
+          .set({
+            attempts: sql`${storageDeletionOutbox.attempts} + 1`,
+            lastError: message.slice(0, 1000),
+          })
+          .where(eq(storageDeletionOutbox.id, row.id));
+        return 'failed';
+      }
+    }),
+  );
 
-  for (const row of rows) {
-    try {
-      await deleteObject(row.objectKey);
-      await database
-        .update(storageDeletionOutbox)
-        .set({
-          attempts: sql`${storageDeletionOutbox.attempts} + 1`,
-          lastError: null,
-          deletedAt: now,
-        })
-        .where(eq(storageDeletionOutbox.id, row.id));
-      deletedObjects += 1;
-    } catch (error: unknown) {
-      const message =
-        error instanceof Error ? error.message : 'Unknown storage delete error';
-      await database
-        .update(storageDeletionOutbox)
-        .set({
-          attempts: sql`${storageDeletionOutbox.attempts} + 1`,
-          lastError: message.slice(0, 1000),
-        })
-        .where(eq(storageDeletionOutbox.id, row.id));
-      failedObjects += 1;
-    }
-  }
+  const deletedObjects = outcomes.filter((o) => o === 'deleted').length;
+  const failedObjects = outcomes.length - deletedObjects;
 
   return { attempted: rows.length, deletedObjects, failedObjects };
 }

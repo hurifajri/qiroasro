@@ -185,31 +185,46 @@ export async function purgeExpiredTombstonedUsers(
     .from(user)
     .where(and(isNotNull(user.deletedAt), lte(user.deletedAt, cutoff)));
 
-  let hardDeletedUsers = 0;
-  let scrubbedRetainedReviewerConsents = 0;
+  if (expiredUsers.length === 0) {
+    return { hardDeletedUsers: 0, scrubbedRetainedReviewerConsents: 0 };
+  }
 
-  for (const row of expiredUsers) {
-    const [ownedClass] = await database
-      .select({ id: classes.id })
+  const expiredIds = expiredUsers.map((row) => row.id);
+  const [ownedClasses, authoredReviews] = await Promise.all([
+    database
+      .select({ teacherId: classes.teacherId })
       .from(classes)
-      .where(eq(classes.teacherId, row.id))
-      .limit(1);
-    const [authoredReview] = await database
-      .select({ id: reviews.id })
+      .where(inArray(classes.teacherId, expiredIds)),
+    database
+      .select({ reviewerId: reviews.reviewerId })
       .from(reviews)
-      .where(eq(reviews.reviewerId, row.id))
-      .limit(1);
+      .where(inArray(reviews.reviewerId, expiredIds)),
+  ]);
 
-    if (ownedClass || authoredReview) {
-      const deletedConsents = await database
-        .delete(consents)
-        .where(eq(consents.userId, row.id))
-        .returning({ id: consents.id });
-      scrubbedRetainedReviewerConsents += deletedConsents.length;
-    } else {
-      await database.delete(user).where(eq(user.id, row.id));
-      hardDeletedUsers += 1;
-    }
+  const retainedIdSet = new Set<string>([
+    ...ownedClasses.map((row) => row.teacherId),
+    ...authoredReviews.map((row) => row.reviewerId),
+  ]);
+
+  const retainedReviewerIds = expiredIds.filter((id) => retainedIdSet.has(id));
+  const deletableUserIds = expiredIds.filter((id) => !retainedIdSet.has(id));
+
+  let scrubbedRetainedReviewerConsents = 0;
+  if (retainedReviewerIds.length > 0) {
+    const deletedConsents = await database
+      .delete(consents)
+      .where(inArray(consents.userId, retainedReviewerIds))
+      .returning({ id: consents.id });
+    scrubbedRetainedReviewerConsents = deletedConsents.length;
+  }
+
+  let hardDeletedUsers = 0;
+  if (deletableUserIds.length > 0) {
+    const deletedUsers = await database
+      .delete(user)
+      .where(inArray(user.id, deletableUserIds))
+      .returning({ id: user.id });
+    hardDeletedUsers = deletedUsers.length;
   }
 
   return { hardDeletedUsers, scrubbedRetainedReviewerConsents };

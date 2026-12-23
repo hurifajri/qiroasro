@@ -159,37 +159,38 @@ export async function runTier2ResearchExport(
   });
 
   const tempDir = mkdtempSync(path.join(tmpdir(), 'qiroasro-export-'));
-  const manifest: Tier2ManifestEntry[] = [];
+  let manifest: Tier2ManifestEntry[];
 
   try {
-    for (let i = 0; i < eligible.length; i += 1) {
-      const sub = eligible[i];
-      const item = itemRows[i];
-      const ext = mimeTypeToExtension(sub.mimeType);
-      const rawInputPath = path.join(
-        tempDir,
-        `${item.exportFileRef}.raw.${ext}`,
-      );
-      const strippedOutputPath = path.join(
-        input.outputDir,
-        `${item.exportFileRef}.${ext}`,
-      );
+    manifest = await Promise.all(
+      eligible.map(async (sub, i): Promise<Tier2ManifestEntry> => {
+        const item = itemRows[i];
+        const ext = mimeTypeToExtension(sub.mimeType);
+        const rawInputPath = path.join(
+          tempDir,
+          `${item.exportFileRef}.raw.${ext}`,
+        );
+        const strippedOutputPath = path.join(
+          input.outputDir,
+          `${item.exportFileRef}.${ext}`,
+        );
 
-      const bytes = await fetchBytes(sub.audioKey);
-      writeFileSync(rawInputPath, bytes);
-      await stripAudioMetadataWithFfmpeg({
-        inputPath: rawInputPath,
-        outputPath: strippedOutputPath,
-      });
+        const bytes = await fetchBytes(sub.audioKey);
+        writeFileSync(rawInputPath, bytes);
+        await stripAudioMetadataWithFfmpeg({
+          inputPath: rawInputPath,
+          outputPath: strippedOutputPath,
+        });
 
-      manifest.push({
-        export_file_ref: item.exportFileRef,
-        verse_key: sub.verseKey,
-        mime_type: sub.mimeType,
-        duration_ms: sub.durationMs,
-        exported_at: exportedAtIso,
-      });
-    }
+        return {
+          export_file_ref: item.exportFileRef,
+          verse_key: sub.verseKey,
+          mime_type: sub.mimeType,
+          duration_ms: sub.durationMs,
+          exported_at: exportedAtIso,
+        };
+      }),
+    );
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }

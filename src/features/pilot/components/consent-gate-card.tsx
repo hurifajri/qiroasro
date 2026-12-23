@@ -28,9 +28,9 @@ type ConsentGateCardProps = Readonly<{
   adultCopy: ConsentCopyItem;
   tier1Copy: ConsentCopyItem;
   tier2Copy: ConsentCopyItem;
-  hasAdultConfirmation: boolean;
-  hasTier1Consent: boolean;
-  hasTier2Consent: boolean;
+  initialAdultConfirmed: boolean;
+  initialTier1Accepted: boolean;
+  initialTier2OptIn: boolean;
   isDraftBlockedInProduction: boolean;
 }>;
 
@@ -38,18 +38,22 @@ export function ConsentGateCard({
   adultCopy,
   tier1Copy,
   tier2Copy,
-  hasAdultConfirmation,
-  hasTier1Consent,
-  hasTier2Consent,
+  initialAdultConfirmed,
+  initialTier1Accepted,
+  initialTier2OptIn,
   isDraftBlockedInProduction,
 }: ConsentGateCardProps) {
   const t = useTranslations('pilot_classes.consent_gate');
   const locale = useLocale() as Locale;
   const dir = getLocaleDir(locale);
   const router = useRouter();
-  const [adultConfirmed, setAdultConfirmed] = useState(hasAdultConfirmation);
-  const [tier1Accepted, setTier1Accepted] = useState(hasTier1Consent);
-  const [tier2OptIn, setTier2OptIn] = useState(hasTier2Consent);
+  const [adultConfirmed, setAdultConfirmed] = useState(
+    () => initialAdultConfirmed,
+  );
+  const [tier1Accepted, setTier1Accepted] = useState(
+    () => initialTier1Accepted,
+  );
+  const [tier2OptIn, setTier2OptIn] = useState(() => initialTier2OptIn);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 

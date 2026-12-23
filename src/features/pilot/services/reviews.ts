@@ -703,33 +703,35 @@ export async function getTeachDashboardData(
       hasDraftReview: reviewStatusBySub.get(row.submissionId) === 'draft',
     }));
 
-  const submittedRows = await database
-    .select({
-      reviewId: reviews.id,
-      submissionId: reviews.submissionId,
-      assignmentTitle: assignments.title,
-      className: classes.name,
-      verseKey: pilotVerses.verseKey,
-      submittedAt: reviews.submittedAt,
-      reviewDurationSec: reviews.reviewDurationSec,
-      durationCapped: reviews.durationCapped,
-    })
-    .from(reviews)
-    .innerJoin(submissions, eq(submissions.id, reviews.submissionId))
-    .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
-    .innerJoin(classes, eq(classes.id, assignments.classId))
-    .innerJoin(pilotVerses, eq(pilotVerses.id, assignments.pilotVerseId))
-    .where(
-      and(eq(reviews.reviewerId, actor.id), eq(reviews.status, 'submitted')),
-    )
-    .orderBy(desc(reviews.submittedAt))
-    .limit(50);
-
-  const [userEmailRow] = await database
-    .select({ email: user.email })
-    .from(user)
-    .where(eq(user.id, actor.id))
-    .limit(1);
+  const [submittedRows, userEmailRows] = await Promise.all([
+    database
+      .select({
+        reviewId: reviews.id,
+        submissionId: reviews.submissionId,
+        assignmentTitle: assignments.title,
+        className: classes.name,
+        verseKey: pilotVerses.verseKey,
+        submittedAt: reviews.submittedAt,
+        reviewDurationSec: reviews.reviewDurationSec,
+        durationCapped: reviews.durationCapped,
+      })
+      .from(reviews)
+      .innerJoin(submissions, eq(submissions.id, reviews.submissionId))
+      .innerJoin(assignments, eq(assignments.id, submissions.assignmentId))
+      .innerJoin(classes, eq(classes.id, assignments.classId))
+      .innerJoin(pilotVerses, eq(pilotVerses.id, assignments.pilotVerseId))
+      .where(
+        and(eq(reviews.reviewerId, actor.id), eq(reviews.status, 'submitted')),
+      )
+      .orderBy(desc(reviews.submittedAt))
+      .limit(50),
+    database
+      .select({ email: user.email })
+      .from(user)
+      .where(eq(user.id, actor.id))
+      .limit(1),
+  ]);
+  const userEmailRow = userEmailRows[0];
 
   return {
     userRole: actor.role as 'teacher' | 'assessor',
@@ -856,50 +858,58 @@ export async function getReviewWorkspaceData(
   if (!termsEntry) {
     throw new Error("Missing active registry entry for 'teacher_pilot_terms'.");
   }
-  const latestTerms = await getLatestConsentEvent(
-    database,
-    input.actorUserId,
-    'teacher_pilot_terms',
-  );
+  // Explicitly select only anti-anchoring safe fields & filter strictly role = 'assess'
+  const [latestTerms, verseRows, rawTargets, ownRows] = await Promise.all([
+    getLatestConsentEvent(database, input.actorUserId, 'teacher_pilot_terms'),
+    database
+      .select({
+        verseKey: pilotVerses.verseKey,
+        surahName: pilotVerses.surahName,
+        ayahRange: pilotVerses.ayahRange,
+        arabicTextNormalized: pilotVerses.arabicTextNormalized,
+        wordsJson: pilotVerses.wordsJson,
+      })
+      .from(pilotVerses)
+      .where(eq(pilotVerses.id, authz.assignment.pilotVerseId))
+      .limit(1),
+    database
+      .select({
+        id: pilotVerseTargets.id,
+        targetKey: pilotVerseTargets.targetKey,
+        type: pilotVerseTargets.type,
+        ruleCode: pilotVerseTargets.ruleCode,
+        label: pilotVerseTargets.label,
+        wordIndex: pilotVerseTargets.wordIndex,
+        targetSurfaceText: pilotVerseTargets.targetSurfaceText,
+        textAnchorStart: pilotVerseTargets.textAnchorStart,
+        textAnchorEnd: pilotVerseTargets.textAnchorEnd,
+        orderIndex: pilotVerseTargets.orderIndex,
+      })
+      .from(pilotVerseTargets)
+      .where(
+        and(
+          eq(pilotVerseTargets.pilotVerseId, authz.assignment.pilotVerseId),
+          eq(pilotVerseTargets.role, 'assess'),
+        ),
+      )
+      .orderBy(asc(pilotVerseTargets.orderIndex)),
+    database
+      .select()
+      .from(reviews)
+      .where(
+        and(
+          eq(reviews.submissionId, authz.submission.id),
+          eq(reviews.reviewerId, input.actorUserId),
+        ),
+      )
+      .limit(1),
+  ]);
 
-  const [verse] = await database
-    .select({
-      verseKey: pilotVerses.verseKey,
-      surahName: pilotVerses.surahName,
-      ayahRange: pilotVerses.ayahRange,
-      arabicTextNormalized: pilotVerses.arabicTextNormalized,
-      wordsJson: pilotVerses.wordsJson,
-    })
-    .from(pilotVerses)
-    .where(eq(pilotVerses.id, authz.assignment.pilotVerseId))
-    .limit(1);
-
+  const verse = verseRows[0];
   if (!verse) {
     throw new NotFoundError('Pilot verse not found.');
   }
-
-  // Explicitly select only anti-anchoring safe fields & filter strictly role = 'assess'
-  const rawTargets = await database
-    .select({
-      id: pilotVerseTargets.id,
-      targetKey: pilotVerseTargets.targetKey,
-      type: pilotVerseTargets.type,
-      ruleCode: pilotVerseTargets.ruleCode,
-      label: pilotVerseTargets.label,
-      wordIndex: pilotVerseTargets.wordIndex,
-      targetSurfaceText: pilotVerseTargets.targetSurfaceText,
-      textAnchorStart: pilotVerseTargets.textAnchorStart,
-      textAnchorEnd: pilotVerseTargets.textAnchorEnd,
-      orderIndex: pilotVerseTargets.orderIndex,
-    })
-    .from(pilotVerseTargets)
-    .where(
-      and(
-        eq(pilotVerseTargets.pilotVerseId, authz.assignment.pilotVerseId),
-        eq(pilotVerseTargets.role, 'assess'),
-      ),
-    )
-    .orderBy(asc(pilotVerseTargets.orderIndex));
+  const ownRow = ownRows[0];
 
   const targets: ReviewerAssessTarget[] = rawTargets.map((t) => ({
     id: t.id,
@@ -921,17 +931,6 @@ export async function getReviewWorkspaceData(
       ruleCode: t.ruleCode,
     })),
   );
-
-  const [ownRow] = await database
-    .select()
-    .from(reviews)
-    .where(
-      and(
-        eq(reviews.submissionId, authz.submission.id),
-        eq(reviews.reviewerId, input.actorUserId),
-      ),
-    )
-    .limit(1);
 
   let ownSubmittedReview: SubmittedReviewReadonly | null = null;
   let peerSubmittedReview: SubmittedReviewReadonly | null = null;
