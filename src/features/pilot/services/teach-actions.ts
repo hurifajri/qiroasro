@@ -35,7 +35,7 @@ import {
   type SubmitReviewInput,
 } from './reviews';
 import type { ActionResult } from './student-actions';
-import { markOfflineCopyDeleted } from './tier2-export';
+import { markOfflineCopyDeleted } from './tier2-export-queries';
 
 async function getAuthenticatedUserId(): Promise<string> {
   const session = await auth.api.getSession({

@@ -17,7 +17,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Link, useRouter } from '@/i18n/navigation';
 
 import { markOfflineDeletionsDoneAction } from '../services/teach-actions';
-import type { Tier2ExportAdminData } from '../services/tier2-export';
+import type { Tier2ExportAdminData } from '../services/tier2-export-queries';
 
 type Tier2ExportAdminProps = Readonly<{
   data: Tier2ExportAdminData;

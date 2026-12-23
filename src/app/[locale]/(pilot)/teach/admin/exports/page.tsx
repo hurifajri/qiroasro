@@ -8,7 +8,7 @@ import {
   AuthenticationError,
   AuthorizationError,
 } from '@/features/pilot/services/errors';
-import { getTier2ExportAdminData } from '@/features/pilot/services/tier2-export';
+import { getTier2ExportAdminData } from '@/features/pilot/services/tier2-export-queries';
 import { redirect } from '@/i18n/navigation';
 import { auth } from '@/lib/auth';
 import { db } from '@/lib/db';
