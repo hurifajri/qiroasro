@@ -1,6 +1,6 @@
 # Phase 1 Implementation Clarifications (Addendum)
 
-This document is an addendum to [phase_1_agent_handoff_final_locked.md](phase_1_agent_handoff_final_locked.md) (the main locked handoff remains unchanged). It records cross-repo parity decisions aligned with `qiroasro-phase0-benchmark/docs/phase0-clarifications.md` and repository-audit findings.
+This document is an addendum to [phase_1_agent_handoff_final_locked.md](phase_1_agent_handoff_final_locked.md) (the main locked handoff remains unchanged). It records cross-repo parity decisions aligned with `qiroasro-phase0-benchmark/docs/phase0_clarifications.md` and repository-audit findings.
 
 ---
 

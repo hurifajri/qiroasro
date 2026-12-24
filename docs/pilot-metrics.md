@@ -35,7 +35,7 @@ Implemented by [src/db/metrics-pilot.ts](../src/db/metrics-pilot.ts) and [src/fe
 
 ## 2. Agreement Mapping (Parity with Phase 0 `label_gate`)
 
-Aligned with [phase1-clarifications.md](phase1-clarifications.md) Section 7 and `qiroasro-phase0-benchmark/docs/phase0-clarifications.md`:
+Aligned with [phase1-clarifications.md](phase1-clarifications.md) Section 7 and `qiroasro-phase0-benchmark/docs/phase0_clarifications.md`:
 
 - **Exclude `unsure` pairs:** Any pair where either teacher or assessor marked `state = 'unsure'` is excluded from agreement metrics and reported separately via `unsurePairCount` and `unsureRate`.
 - **Assessed pairs:** `exactHarakatAgreement` and `truthClassAgreement` are computed over pairs where both reviewers marked `state = 'assessed'`.
