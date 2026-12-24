@@ -102,14 +102,36 @@ export function generateStorageObjectKey(prefix: StorageKeyPrefix): string {
   return `${prefix}/${randomUUID()}`;
 }
 
+function resolveStringOverride(
+  overrides: StorageEnvInput | undefined,
+  key: 'endpoint' | 'bucket' | 'accessKeyId' | 'secretAccessKey',
+  fallback: string | undefined,
+): string | undefined {
+  if (overrides && key in overrides) {
+    return overrides[key];
+  }
+  return fallback;
+}
+
 /** Resolves S3-compatible storage config and fails closed when any required setting is missing. */
 export function getStorageConfig(overrides?: StorageEnvInput): StorageConfig {
-  const endpoint = overrides?.endpoint ?? env.S3_ENDPOINT;
+  const endpoint = resolveStringOverride(
+    overrides,
+    'endpoint',
+    env.S3_ENDPOINT,
+  );
   const region = overrides?.region ?? env.S3_REGION;
-  const bucket = overrides?.bucket ?? env.S3_BUCKET;
-  const accessKeyId = overrides?.accessKeyId ?? env.S3_ACCESS_KEY_ID;
-  const secretAccessKey =
-    overrides?.secretAccessKey ?? env.S3_SECRET_ACCESS_KEY;
+  const bucket = resolveStringOverride(overrides, 'bucket', env.S3_BUCKET);
+  const accessKeyId = resolveStringOverride(
+    overrides,
+    'accessKeyId',
+    env.S3_ACCESS_KEY_ID,
+  );
+  const secretAccessKey = resolveStringOverride(
+    overrides,
+    'secretAccessKey',
+    env.S3_SECRET_ACCESS_KEY,
+  );
   const forcePathStyle = overrides?.forcePathStyle ?? env.S3_FORCE_PATH_STYLE;
 
   const missing: string[] = [];

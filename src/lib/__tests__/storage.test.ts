@@ -70,6 +70,17 @@ void test('storage helpers invariants', async (t) => {
       /Missing required env vars/,
     );
 
+    assert.throws(
+      () =>
+        storage.getStorageConfig({
+          endpoint: 'https://example.r2.cloudflarestorage.com',
+          bucket: 'qiroasro-test',
+          accessKeyId: 'test-key',
+          secretAccessKey: undefined,
+        }),
+      /Missing required env vars: S3_SECRET_ACCESS_KEY/,
+    );
+
     const cfg = storage.getStorageConfig({
       endpoint: 'https://example.r2.cloudflarestorage.com',
       region: 'auto',
