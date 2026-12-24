@@ -2,6 +2,7 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { ReactFlowProvider } from '@xyflow/react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { Playground } from '@/features/tajweed-graph/components/playground';
 import { PlaygroundStoreProvider } from '@/features/tajweed-graph/providers/playground';
@@ -57,7 +58,16 @@ export default async function PlaygroundPage({ params }: Readonly<PageProps>) {
       <PlaygroundStoreProvider>
         <QuizStoreProvider>
           <ReactFlowProvider>
-            <Playground />
+            <Suspense
+              fallback={
+                <div
+                  aria-busy="true"
+                  className="h-[calc(100dvh-49px)] w-full animate-pulse bg-muted/20"
+                />
+              }
+            >
+              <Playground />
+            </Suspense>
           </ReactFlowProvider>
         </QuizStoreProvider>
       </PlaygroundStoreProvider>

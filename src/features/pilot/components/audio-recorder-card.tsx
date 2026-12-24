@@ -144,19 +144,68 @@ async function startActiveRecorder(
   }
 }
 
+function formatVttTimestamp(ms: number): string {
+  const safeMs = Math.max(0, Math.round(ms));
+  const hours = Math.floor(safeMs / 3_600_000);
+  const minutes = Math.floor((safeMs % 3_600_000) / 60_000);
+  const seconds = Math.floor((safeMs % 60_000) / 1000);
+  const millis = safeMs % 1000;
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(millis).padStart(3, '0')}`;
+}
+
+function buildRecitationVttDataUri(text: string, durationMs: number): string {
+  const cueText = text.replace(/\r?\n+/g, ' ').trim();
+  const end = formatVttTimestamp(Math.max(durationMs, 1000));
+  const vtt = `WEBVTT\n\n00:00:00.000 --> ${end}\n${cueText}\n`;
+  return `data:text/vtt;charset=utf-8,${encodeURIComponent(vtt)}`;
+}
+
+function RecordedAudioPreview({
+  blob,
+  captionText,
+  durationMs,
+}: Readonly<{
+  blob: Blob;
+  captionText: string;
+  durationMs: number;
+}>) {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const audioEl = audioRef.current;
+    if (!audioEl) return;
+    const objectUrl = URL.createObjectURL(blob);
+    audioEl.src = objectUrl;
+    return () => {
+      audioEl.pause();
+      audioEl.removeAttribute('src');
+      audioEl.load();
+      URL.revokeObjectURL(objectUrl);
+    };
+  }, [blob]);
+
+  const captionsSrc = buildRecitationVttDataUri(captionText, durationMs);
+
+  return (
+    <audio ref={audioRef} controls className="w-full">
+      <track kind="captions" src={captionsSrc} srcLang="ar" label="العربية" />
+    </audio>
+  );
+}
+
 function RecorderStage({
   phase,
   elapsedSec,
-  previewUrl,
   recorded,
+  captionText,
   maxAudioBytes,
   onStart,
   onStop,
 }: Readonly<{
   phase: RecorderPhase;
   elapsedSec: number;
-  previewUrl: string | null;
   recorded: RecordedAudioResult | null;
+  captionText: string;
   maxAudioBytes: number;
   onStart: () => void;
   onStop: () => void;
@@ -196,9 +245,13 @@ function RecorderStage({
         </Button>
       )}
 
-      {isPreviewing && previewUrl && recorded && (
+      {isPreviewing && recorded && (
         <div className="flex w-full flex-col gap-3">
-          <audio controls src={previewUrl} className="w-full" />
+          <RecordedAudioPreview
+            blob={recorded.blob}
+            captionText={captionText}
+            durationMs={recorded.durationMs}
+          />
           <p className="text-center text-xs text-muted-foreground">
             {recorded.mimeType} · {(recorded.blob.size / 1024).toFixed(0)} KB /{' '}
             {(maxAudioBytes / 1_048_576).toFixed(1)} MB
@@ -280,31 +333,20 @@ export function AudioRecorderCard({
   const [preferWavFallback, setPreferWavFallback] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [recorded, setRecorded] = useState<RecordedAudioResult | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showMicFallback, setShowMicFallback] = useState(false);
 
   const recorderRef = useRef<BrowserAudioRecorder | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const previewUrlRef = useRef<string | null>(null);
 
   useEffect(() => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
       recorderRef.current?.cancel();
-      if (previewUrlRef.current) {
-        URL.revokeObjectURL(previewUrlRef.current);
-        previewUrlRef.current = null;
-      }
     };
   }, []);
 
   const clearPreview = () => {
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-      previewUrlRef.current = null;
-    }
-    setPreviewUrl(null);
     setRecorded(null);
     setElapsedSec(0);
     setErrorMessage(null);
@@ -357,13 +399,7 @@ export function AudioRecorderCard({
         }),
       );
     }
-    if (previewUrlRef.current) {
-      URL.revokeObjectURL(previewUrlRef.current);
-    }
-    const nextPreviewUrl = URL.createObjectURL(stopped.data.blob);
-    previewUrlRef.current = nextPreviewUrl;
     setRecorded(stopped.data);
-    setPreviewUrl(nextPreviewUrl);
     setPhase('preview');
   };
 
@@ -442,8 +478,8 @@ export function AudioRecorderCard({
         <RecorderStage
           phase={phase}
           elapsedSec={elapsedSec}
-          previewUrl={previewUrl}
           recorded={recorded}
+          captionText={assignment.arabicTextNormalized}
           maxAudioBytes={maxAudioBytes}
           onStart={() => void handleStartRecording()}
           onStop={() => void handleStopRecording()}
