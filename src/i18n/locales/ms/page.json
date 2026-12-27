@@ -919,7 +919,130 @@
       "verdict_not_applicable": "T/B"
     }
   },
+  "mad_lab": {
+    "title": "Makmal Mad (Beta Guru)",
+    "subtitle": "Ujian beta jurulatih panjang mad interaktif (tempo berpandu & bacaan bebas dengan AI Method B).",
+    "beta_badge": "Beta Guru · v_final",
+    "back_to_teach": "Kembali ke /teach",
+    "empty_verses_title": "Tiada ayat pilot lagi",
+    "empty_verses_description": "Jalankan pnpm pilot:seed dahulu untuk memuatkan 4 surah pilot.",
+    "tabs": {
+      "guided": "Latihan Tempo (Langsung)",
+      "free": "Baca Bebas + Audit AI",
+      "streaming": "Strim Langsung (Akan Datang)"
+    },
+    "guided": {
+      "title": "Mod Latihan Tempo (Langsung)",
+      "description": "Ikuti bar yang bergerak mengikut tempo pilihan. Tahan vokal pada zon hijau dan lepaskan sebelum merah.",
+      "live_badge": "60 FPS Langsung · Tempatan",
+      "presets": {
+        "hadr": "Hadr",
+        "tadwir": "Tadwir",
+        "tahqiq": "Tahqiq"
+      },
+      "legend": "Hijau: tepat · Merah: terlebih panjang · Kuning: terlalu pendek",
+      "active_target": "Sasaran aktif: {label} · {harakat} harakat",
+      "hold_meter_idle": "Tempoh suara semasa: {harakat} harakat",
+      "start": "Mula Latihan & Rakam",
+      "stop": "Henti",
+      "audit_with_ai": "Audit Rakaman Ini dengan AI (Method B)"
+    },
+    "free": {
+      "title": "Bacaan Bebas + Audit AI Method B",
+      "description": "Baca mengikut tempo semula jadi. Audio disimpan dalam R2 dan dianalisis oleh model v_final.",
+      "model_badge": "Method B · auto_clip · v_final",
+      "live_hold_label": "Pratonton tempoh suara: {harakat} harakat",
+      "start_record": "Mula Rakam Bebas",
+      "stop_and_analyze": "Henti & Analisis AI",
+      "analyzing": "Sedang menganalisis...",
+      "session_meta": "Model: {model} · asas {baseline} ms ({refs} ruj) · {procSec}s"
+    },
+    "player": {
+      "waveform_aria": "Gelombang audio Makmal Mad",
+      "load_error": "Gagal memuat audio. Cuba minta pautan baharu.",
+      "retry": "Muat semula",
+      "play": "Main",
+      "pause": "Jeda",
+      "mode_tight": "Tepat mad",
+      "mode_context": "+Konteks",
+      "ai_span_hint": "Had AI: {startMs}–{endMs} ms"
+    },
+    "results": {
+      "title": "Bar Keputusan AI bagi Setiap Mad",
+      "description": "Klik mana-mana bar untuk memainkan segmen tersebut dan memberi maklum balas guru.",
+      "ai_harakat": "AI: ~{harakat} harakat",
+      "ai_harakat_empty": "AI: tidak diukur",
+      "ai_ratio": "Nisbah AI: {ratio}×",
+      "ai_ratio_empty": "Nisbah AI: tidak diukur",
+      "ai_ratio_title": "Nisbah AI (tempoh ÷ asas)",
+      "ratio_explainer": "Anggaran harakat AI dikalibrasi daripada nisbah tempoh vokal kepada asas 1 harakat (faktor kalibrasi 1.55). Had atas automatik belum ditetapkan bagi muttasil, munfasil, dan lazim.",
+      "expected_harakat": "Sepatutnya: {harakat} harakat",
+      "expected_waqaf_harakat": "Sah: {harakat} harakat",
+      "ms_summary": "{durMs} ms / asas {baseMs} ms",
+      "ai_metric_title": "Anggaran AI",
+      "expected_metric_title": "Kadar betul"
+    },
+    "zones": {
+      "green": "Tepat",
+      "yellow": "Pendek",
+      "red": "Panjang",
+      "abstain": "Langkau",
+      "info": "Info",
+      "info_waqaf": "Info · 2/4/6h"
+    },
+    "info_notes": {
+      "mad_arid_lissukun": "Sah dibaca 2, 4, atau 6 harakat ketika waqaf (perlu konsisten dalam satu sesi). AI memaparkan tempoh sebagai maklumat tanpa menghukum betul/salah.",
+      "mad_layyin": "Sah dibaca 2, 4, atau 6 harakat ketika waqaf (konsisten dan ≤ mad 'arid lissukun). AI memaparkan tempoh sebagai maklumat sahaja.",
+      "abstain": "AI melangkau penilaian sasaran ini kerana sempadan vokal atau asas rujukan kurang jelas pada rakaman.",
+      "generic": "Sasaran ini dipaparkan sebagai maklumat tempoh sahaja dan tidak dinilai secara automatik."
+    },
+    "borderline_notes": {
+      "mad_thabii_borderline": "Zon sempadan (hampir had atas 3.50×). Sila semak sama ada kedengaran 2 harakat biasa atau agak panjang.",
+      "mad_4_5_borderline": "Zon sempadan / kelabu (di atas had kasar 3.25×). Mungkin belum cukup 4–5 harakat — sila sahkan.",
+      "mad_lazim_borderline": "Zon sempadan / kelabu (di atas had kasar 5.50×). Mungkin kedengaran 4–5 harakat, bukan 6 penuh — sila sahkan."
+    },
+    "feedback": {
+      "title": "Maklum Balas Guru",
+      "agree": "AI Betul",
+      "disagree": "AI Salah",
+      "agreed_badge": "Setuju",
+      "disagreed_badge": "Pembetulan",
+      "harakat_label": "Harakat yang didengar (pilihan)",
+      "note_label": "Nota (pilihan)",
+      "note_placeholder": "Contoh: dibaca 2 harakat secara normal...",
+      "save": "Simpan Maklum Balas",
+      "saving": "Menyimpan...",
+      "saved": "Maklum balas disimpan.",
+      "save_error": "Gagal menyimpan maklum balas."
+    },
+    "history": {
+      "title": "Sejarah Sesi Makmal Mad",
+      "description": "Pilih sesi terdahulu untuk main semula audio dan kemas kini maklum balas.",
+      "green_count": "{count} tepat",
+      "flagged_count": "{count} ditanda",
+      "feedback_count": "{count} maklum balas",
+      "delete_aria": "Padam sejarah sesi {surah}",
+      "delete_dialog_title": "Padam sejarah bacaan ini?",
+      "delete_dialog_description": "Sesi {surah} ({ayahRange}), fail rakaman audio di storan, dan maklum balas guru berkaitan akan dipadam secara kekal.",
+      "delete_cancel": "Batal",
+      "delete_confirm": "Padam Kekal",
+      "deleting": "Memadam...",
+      "delete_error": "Gagal memadam sejarah sesi."
+    },
+    "errors": {
+      "mic_denied": "Akses mikrofon ditolak atau tidak tersedia.",
+      "analyze_failed": "Gagal menganalisis rakaman. Pastikan API Python berjalan."
+    },
+    "mushaf": {
+      "ayah_aria": "Ayat {number}",
+      "start_from_ayah_one": "Bacaan bermula terus dari ayat 1 (basmalah tidak termasuk dalam analisis).",
+      "font_label": "Fon Mushaf",
+      "font_kfgqpc_hafs": "KFGQPC Uthmani HAFS",
+      "font_amiri_quran": "Amiri Quran"
+    }
+  },
   "pilot_teach": {
+    "mad_lab_link": "Makmal Mad (Beta AI)",
     "title": "Co-Pilot Guru & Penilai",
     "subtitle": "Semak rakaman secara bebas dengan pemerhatian neutral, nota cap masa, dan maklum balas suara pilihan.",
     "back_to_dashboard": "Kembali ke papan pemuka",

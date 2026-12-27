@@ -919,7 +919,130 @@
       "verdict_not_applicable": "غ/م"
     }
   },
+  "mad_lab": {
+    "title": "مختبر المد (تجريبي للمعلمين)",
+    "subtitle": "اختبار تجريبي لمؤشر طول المد بأسلوب تفاعلي (إيقاع موجّه وقراءة حرة مع تحليل الذكاء الاصطناعي).",
+    "beta_badge": "نسخة المعلمين · v_final",
+    "back_to_teach": "العودة إلى لوحة المعلم",
+    "empty_verses_title": "لا توجد آيات تجريبية بعد",
+    "empty_verses_description": "شغّل pnpm pilot:seed أولاً لتحميل السور الأربع.",
+    "tabs": {
+      "guided": "إيقاع موجّه (مباشر)",
+      "free": "قراءة حرة + تدقيق AI",
+      "streaming": "بث مباشر (قريباً)"
+    },
+    "guided": {
+      "title": "وضع الإيقاع الموجّه (مباشر)",
+      "description": "اتبع أشرطة المد المتحركة حسب السرعة المختارة. استمر في النطاق الأخضر وتوقف قبل الأحمر.",
+      "live_badge": "مباشر 60 FPS · محلي",
+      "presets": {
+        "hadr": "حدر",
+        "tadwir": "تدوير",
+        "tahqiq": "تحقيق"
+      },
+      "legend": "أخضر: مقدار صحيح · أحمر: أطول من اللازم · أصفر: أقصر من اللازم",
+      "active_target": "الهدف النشط: {label} · {harakat} حركة",
+      "hold_meter_idle": "مدة الصوت الحالية: {harakat} حركة",
+      "start": "بدء التدريب والتسجيل",
+      "stop": "إيقاف",
+      "audit_with_ai": "تدقيق هذا التسجيل بالذكاء الاصطناعي"
+    },
+    "free": {
+      "title": "قراءة حرة + تدقيق AI (Method B)",
+      "description": "اقرأ بالسرعة الطبيعية ثم يُحفظ الصوت في R2 ويُحلّل لكل موضع مد.",
+      "model_badge": "Method B · auto_clip · v_final",
+      "live_hold_label": "مقياس الصوت المؤقت: {harakat} حركة",
+      "start_record": "بدء تسجيل قراءة حرة",
+      "stop_and_analyze": "إيقاف وتحليل AI",
+      "analyzing": "جارٍ التحليل...",
+      "session_meta": "النموذج: {model} · الأساس {baseline} ms ({refs} مرجع) · {procSec} ث"
+    },
+    "player": {
+      "waveform_aria": "موجة صوت مختبر المد",
+      "load_error": "تعذر تحميل الصوت. أعد طلب الرابط.",
+      "retry": "إعادة التحميل",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "mode_tight": "حد المد",
+      "mode_context": "+سياق",
+      "ai_span_hint": "حدود AI: {startMs}–{endMs} ms"
+    },
+    "results": {
+      "title": "نتائج تحليل الذكاء الاصطناعي لكل مد",
+      "description": "اضغط على أي شريط لتشغيل المقطع وتسجيل ملاحظات المعلم.",
+      "ai_harakat": "AI: ~{harakat} حركة",
+      "ai_harakat_empty": "AI: غير مقاس",
+      "ai_ratio": "نسبة AI: {ratio}×",
+      "ai_ratio_empty": "نسبة AI: غير مقاسة",
+      "ai_ratio_title": "نسبة AI (المدة ÷ الأساس)",
+      "ratio_explainer": "يتم معايرة تقدير الحركات بالذكاء الاصطناعي من نسبة مدة الصوت إلى الأساس (معامل المعايرة 1.55). لا يوجد حد أعلى آلي للمتصل والمنفصل واللازم.",
+      "expected_harakat": "المقدار الصحيح: {harakat} حركة",
+      "expected_waqaf_harakat": "الجائز: {harakat} حركة",
+      "ms_summary": "{durMs} ms / الأساس {baseMs} ms",
+      "ai_metric_title": "تقدير AI",
+      "expected_metric_title": "المقدار الصحيح"
+    },
+    "zones": {
+      "green": "صحيح",
+      "yellow": "قصير",
+      "red": "طويل",
+      "abstain": "تجاوز",
+      "info": "معلومة",
+      "info_waqaf": "معلومة · 2/4/6"
+    },
+    "info_notes": {
+      "mad_arid_lissukun": "يجوز مده 2 أو 4 أو 6 حركات عند الوقف مع الالتزام بالتوحيد في الجلسة. يعرض AI المدة للمعلومة فقط دون حكم خطأ أو صواب.",
+      "mad_layyin": "يجوز مده 2 أو 4 أو 6 حركات عند الوقف (بالتوحيد وأن يكون ≤ المد العارض للسكون). يعرض AI المدة للمعلومة فقط.",
+      "abstain": "تجاوز AI تقييم هذا الموضع لعدم وضوح حدود الصوت أو خط الأساس المرجعي في التسجيل.",
+      "generic": "يُعرض هذا الموضع كمعلومة زمنية فقط ولا يدخل في التقييم الآلي."
+    },
+    "borderline_notes": {
+      "mad_thabii_borderline": "منطقة حدّية (قريبة من الحد الأعلى 3.50×). يُرجى التحقق إن كان طبيعياً حركتين أو مطوّلاً.",
+      "mad_4_5_borderline": "منطقة رمادية/حدّية (أعلى من 3.25×). قد يكون أقل من 4–5 حركات كاملة — يُرجى المراجعة.",
+      "mad_lazim_borderline": "منطقة رمادية/حدّية (أعلى من 5.50×). قد يُسمع 4–5 حركات لا 6 كاملة — يُرجى المراجعة."
+    },
+    "feedback": {
+      "title": "ملاحظات المعلم",
+      "agree": "AI صحيح",
+      "disagree": "AI مخطئ",
+      "agreed_badge": "موافق",
+      "disagreed_badge": "تصحيح",
+      "harakat_label": "عدد الحركات المسموع (اختياري)",
+      "note_label": "ملاحظة (اختيارية)",
+      "note_placeholder": "مثال: قُرئ بمقدار حركتين طبيعياً...",
+      "save": "حفظ الملاحظة",
+      "saving": "جارٍ الحفظ...",
+      "saved": "تم حفظ الملاحظة.",
+      "save_error": "فشل حفظ الملاحظة."
+    },
+    "history": {
+      "title": "سجل جلسات مختبر المد",
+      "description": "اختر جلسة سابقة لإعادة الاستماع وتحديث الملاحظات.",
+      "green_count": "{count} صحيح",
+      "flagged_count": "{count} منبّه",
+      "feedback_count": "{count} ملاحظة",
+      "delete_aria": "حذف سجل جلسة {surah}",
+      "delete_dialog_title": "حذف سجل التلاوة هذا؟",
+      "delete_dialog_description": "سيتم حذف جلسة {surah} ({ayahRange}) وملف التسجيل الصوتي من التخزين وملاحظات المعلم المرتبطة نهائيًا.",
+      "delete_cancel": "إلغاء",
+      "delete_confirm": "حذف نهائي",
+      "deleting": "جارٍ الحذف...",
+      "delete_error": "فشل حذف سجل الجلسة."
+    },
+    "errors": {
+      "mic_denied": "تم رفض إذن الميكروفون أو غير متاح.",
+      "analyze_failed": "فشل تحليل التسجيل. تأكد من تشغيل خدمة Python."
+    },
+    "mushaf": {
+      "ayah_aria": "آية {number}",
+      "start_from_ayah_one": "تبدأ التلاوة مباشرة من الآية 1 (البسملة غير داخلة في التحليل).",
+      "font_label": "خط المصحف",
+      "font_kfgqpc_hafs": "KFGQPC Uthmani HAFS",
+      "font_amiri_quran": "Amiri Quran"
+    }
+  },
   "pilot_teach": {
+    "mad_lab_link": "مختبر المد (تجريبي)",
     "title": "مساعد المعلم والمقيم",
     "subtitle": "راجع التسجيلات باستقلالية عبر ملاحظات محايدة وملاحظات زمنية وتعليقات صوتية اختيارية.",
     "back_to_dashboard": "العودة إلى لوحة التحكم",

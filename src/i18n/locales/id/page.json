@@ -919,7 +919,130 @@
       "verdict_not_applicable": "T/A"
     }
   },
+  "mad_lab": {
+    "title": "Lab Mad (Beta Ustadz)",
+    "subtitle": "Uji coba detektor panjang mad interaktif (tempo terpandu & baca bebas dengan AI Method B).",
+    "beta_badge": "Beta Ustadz · v_final",
+    "back_to_teach": "Kembali ke /teach",
+    "empty_verses_title": "Belum ada ayat pilot di database",
+    "empty_verses_description": "Jalankan pnpm pilot:seed terlebih dahulu agar 4 surah pilot tersedia di Lab Mad.",
+    "tabs": {
+      "guided": "Latihan Tempo (Live)",
+      "free": "Baca Bebas + Audit AI",
+      "streaming": "Live Streaming (Segera)"
+    },
+    "guided": {
+      "title": "Mode Latihan Tempo (Panduan Durasi Live)",
+      "description": "Ikuti balok yang melintas sesuai tempo pilihan. Tahan bunyi vokal di area hijau dan hentikan sebelum masuk area merah.",
+      "live_badge": "Live 60 FPS · Lokal",
+      "presets": {
+        "hadr": "Hadr",
+        "tadwir": "Tadwir",
+        "tahqiq": "Tahqiq"
+      },
+      "legend": "Hijau: durasi pas · Merah: melewati batas · Kuning: kurang panjang",
+      "active_target": "Target aktif: {label} · {harakat} harakat",
+      "hold_meter_idle": "Durasi vokal saat ini: {harakat} harakat",
+      "start": "Mulai Latihan & Rekam",
+      "stop": "Hentikan",
+      "audit_with_ai": "Audit Rekaman Ini dengan AI (Method B)"
+    },
+    "free": {
+      "title": "Mode Baca Bebas + Audit AI Method B",
+      "description": "Baca ayat dengan tempo alami Antum. Setelah berhenti, audio disimpan ke R2 dan dianalisis oleh model v_final per target mad.",
+      "model_badge": "Method B · auto_clip · v_final",
+      "live_hold_label": "Monitor durasi vokal sementara: {harakat} harakat",
+      "start_record": "Mulai Rekam Baca Bebas",
+      "stop_and_analyze": "Stop & Analisis AI",
+      "analyzing": "Menganalisis dengan AI...",
+      "session_meta": "Model: {model} · baseline {baseline} ms ({refs} ref) · proses {procSec} dtk"
+    },
+    "player": {
+      "waveform_aria": "Gelombang audio sesi Lab Mad",
+      "load_error": "Audio gagal dimuat. Minta tautan baru.",
+      "retry": "Muat ulang",
+      "play": "Putar",
+      "pause": "Jeda",
+      "mode_tight": "Pas mad",
+      "mode_context": "+Konteks",
+      "ai_span_hint": "Batas AI: {startMs}–{endMs} ms"
+    },
+    "results": {
+      "title": "Balok Hasil Analisis AI per Target Mad",
+      "description": "Klik balok untuk memutar ulang potongan audio pada target tersebut dan berikan feedback ustadz.",
+      "ai_harakat": "AI: ~{harakat} harakat",
+      "ai_harakat_empty": "AI: tidak terukur",
+      "ai_ratio": "Rasio AI: {ratio}×",
+      "ai_ratio_empty": "Rasio AI: tidak terukur",
+      "ai_ratio_title": "Rasio AI (durasi ÷ baseline)",
+      "ratio_explainer": "Estimasi harakat AI dikalibrasi dari rasio durasi vokal terhadap baseline 1 harakat (faktor kalibrasi 1.55). Batas atas otomatis belum diterapkan untuk muttasil, munfasil, dan lazim.",
+      "expected_harakat": "Seharusnya: {harakat} harakat",
+      "expected_waqaf_harakat": "Sah: {harakat} harakat",
+      "ms_summary": "{durMs} ms / baseline {baseMs} ms",
+      "ai_metric_title": "Menurut AI",
+      "expected_metric_title": "Kadar benar"
+    },
+    "zones": {
+      "green": "Pas",
+      "yellow": "Kependekan",
+      "red": "Kepanjangan",
+      "abstain": "Lewati",
+      "info": "Info",
+      "info_waqaf": "Info · 2/4/6h"
+    },
+    "info_notes": {
+      "mad_arid_lissukun": "Sah dibaca 2, 4, atau 6 harakat saat waqaf (harus konsisten dalam satu sesi). AI menampilkan durasi sebagai informasi dan tidak memvonis salah/benar.",
+      "mad_layyin": "Sah dibaca 2, 4, atau 6 harakat saat waqaf (konsisten dan ≤ mad 'arid lissukun). AI menampilkan durasi sebagai informasi dan tidak memvonis salah/benar.",
+      "abstain": "AI melewati penilaian target ini karena batas vokal atau baseline referensi belum cukup jelas pada rekaman.",
+      "generic": "Target ini ditampilkan sebagai informasi durasi saja dan tidak masuk penilaian otomatis AI."
+    },
+    "borderline_notes": {
+      "mad_thabii_borderline": "Zona perbatasan (mendekati batas atas 3.50×). Mohon ustadz cek apakah terdengar 2 harakat wajar atau mulai memanjang.",
+      "mad_4_5_borderline": "Zona perbatasan / abu-abu (di atas batas kasar 3.25×). Belum tentu 4–5 harakat sempurna — mohon verifikasi ustadz.",
+      "mad_lazim_borderline": "Zona perbatasan / abu-abu (di atas batas kasar 5.50×). Bisa jadi terdengar 4–5 harakat, bukan 6 penuh — mohon verifikasi ustadz."
+    },
+    "feedback": {
+      "title": "Feedback Ustadz",
+      "agree": "AI Benar",
+      "disagree": "AI Keliru",
+      "agreed_badge": "Sesuai",
+      "disagreed_badge": "Koreksi",
+      "harakat_label": "Harakat menurut ustadz (opsional)",
+      "note_label": "Catatan (opsional)",
+      "note_placeholder": "Mis. mad dibaca 2 harakat wajar, baseline terasa terlalu pendek...",
+      "save": "Simpan Feedback",
+      "saving": "Menyimpan...",
+      "saved": "Feedback tersimpan ke database.",
+      "save_error": "Gagal menyimpan feedback."
+    },
+    "history": {
+      "title": "Riwayat Sesi Lab Mad",
+      "description": "Klik sesi sebelumnya untuk memutar ulang hasil analisis AI dan menambah/memperbarui feedback.",
+      "green_count": "{count} pas",
+      "flagged_count": "{count} ditandai",
+      "feedback_count": "{count} feedback",
+      "delete_aria": "Hapus riwayat sesi {surah}",
+      "delete_dialog_title": "Hapus riwayat bacaan ini?",
+      "delete_dialog_description": "Sesi {surah} ({ayahRange}), file rekaman audio di storage, dan feedback ustadz terkait akan dihapus permanen.",
+      "delete_cancel": "Batal",
+      "delete_confirm": "Hapus Permanen",
+      "deleting": "Menghapus...",
+      "delete_error": "Gagal menghapus sesi riwayat."
+    },
+    "errors": {
+      "mic_denied": "Akses mikrofon ditolak atau tidak tersedia di browser ini.",
+      "analyze_failed": "Gagal menganalisis rekaman. Pastikan API Python Mad Lab berjalan."
+    },
+    "mushaf": {
+      "ayah_aria": "Ayat {number}",
+      "start_from_ayah_one": "Bacaan dimulai langsung dari ayat 1 (basmalah tidak termasuk teks yang dianalisis).",
+      "font_label": "Font Mushaf",
+      "font_kfgqpc_hafs": "KFGQPC Uthmani HAFS",
+      "font_amiri_quran": "Amiri Quran"
+    }
+  },
   "pilot_teach": {
+    "mad_lab_link": "Lab Mad (Beta AI)",
     "title": "Co-Pilot Guru & Asesor",
     "subtitle": "Tinjau rekaman secara independen dengan observasi netral, catatan waktu, dan pesan suara opsional.",
     "back_to_dashboard": "Kembali ke dasbor",

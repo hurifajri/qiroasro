@@ -2,7 +2,8 @@ import '@/styles/global.css';
 
 // import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import type { Metadata, Viewport } from 'next';
-import { Noto_Naskh_Arabic, Outfit } from 'next/font/google';
+import { Amiri_Quran, Noto_Naskh_Arabic, Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
@@ -32,6 +33,21 @@ const arabicFont = Noto_Naskh_Arabic({
   subsets: ['arabic'],
   display: 'swap',
   preload: true,
+});
+
+const mushafHafsFont = localFont({
+  src: '../../assets/fonts/kfgqpc-uthmanic-hafs.woff2',
+  variable: '--next-font-mushaf-hafs',
+  display: 'swap',
+  preload: false,
+});
+
+const mushafAmiriFont = Amiri_Quran({
+  variable: '--next-font-mushaf-amiri',
+  weight: '400',
+  subsets: ['arabic'],
+  display: 'swap',
+  preload: false,
 });
 
 const APP_NAME = env.NEXT_PUBLIC_APP_NAME;
@@ -84,6 +100,8 @@ export default async function RootLayout({
           'font-latin antialiased',
           latinFont.variable,
           arabicFont.variable,
+          mushafHafsFont.variable,
+          mushafAmiriFont.variable,
         )}
       >
         <QueryClientProvider>

@@ -919,7 +919,130 @@
       "verdict_not_applicable": "N/A"
     }
   },
+  "mad_lab": {
+    "title": "Mad Lab (Teacher Beta)",
+    "subtitle": "Closed beta interactive mad duration trainer (guided tempo & free recitation with Method B AI).",
+    "beta_badge": "Teacher Beta · v_final",
+    "back_to_teach": "Back to /teach",
+    "empty_verses_title": "No pilot verses seeded yet",
+    "empty_verses_description": "Run pnpm pilot:seed first to load the 4 pilot surahs into Mad Lab.",
+    "tabs": {
+      "guided": "Guided Tempo (Live)",
+      "free": "Free Read + AI Audit",
+      "streaming": "Live Streaming (Soon)"
+    },
+    "guided": {
+      "title": "Guided Tempo Mode (Live Duration Guide)",
+      "description": "Follow the moving cue blocks at your chosen tempo. Hold the vowel through green and release before red.",
+      "live_badge": "Live 60 FPS · Local",
+      "presets": {
+        "hadr": "Hadr",
+        "tadwir": "Tadwir",
+        "tahqiq": "Tahqiq"
+      },
+      "legend": "Green: target duration · Red: too long · Yellow: too short",
+      "active_target": "Active target: {label} · {harakat} harakat",
+      "hold_meter_idle": "Current voice hold: {harakat} harakat",
+      "start": "Start Practice & Record",
+      "stop": "Stop",
+      "audit_with_ai": "Audit This Recording with AI (Method B)"
+    },
+    "free": {
+      "title": "Free Recitation + Method B AI Audit",
+      "description": "Read naturally at your own pace. Audio is stored in R2 and analyzed per target by the v_final model.",
+      "model_badge": "Method B · auto_clip · v_final",
+      "live_hold_label": "Live voice hold preview: {harakat} harakat",
+      "start_record": "Start Free Recording",
+      "stop_and_analyze": "Stop & Analyze with AI",
+      "analyzing": "Analyzing with AI...",
+      "session_meta": "Model: {model} · baseline {baseline} ms ({refs} refs) · {procSec}s"
+    },
+    "player": {
+      "waveform_aria": "Mad Lab session audio waveform",
+      "load_error": "Failed to load audio. Request a fresh link.",
+      "retry": "Reload",
+      "play": "Play",
+      "pause": "Pause",
+      "mode_tight": "Tight mad",
+      "mode_context": "+Context",
+      "ai_span_hint": "AI span: {startMs}–{endMs} ms"
+    },
+    "results": {
+      "title": "AI Result Bars per Mad Target",
+      "description": "Click any bar to play back that exact segment and submit teacher feedback.",
+      "ai_harakat": "AI: ~{harakat} harakat",
+      "ai_harakat_empty": "AI: unmeasured",
+      "ai_ratio": "AI ratio: {ratio}×",
+      "ai_ratio_empty": "AI ratio: unmeasured",
+      "ai_ratio_title": "AI ratio (duration ÷ baseline)",
+      "ratio_explainer": "AI harakat estimates are calibrated from vowel-to-baseline ratio (calibration slope 1.55). Upper bounds are not auto-flagged for muttasil, munfasil, or lazim.",
+      "expected_harakat": "Expected: {harakat} harakat",
+      "expected_waqaf_harakat": "Valid: {harakat} harakat",
+      "ms_summary": "{durMs} ms / baseline {baseMs} ms",
+      "ai_metric_title": "AI estimate",
+      "expected_metric_title": "Target rule"
+    },
+    "zones": {
+      "green": "OK",
+      "yellow": "Too short",
+      "red": "Too long",
+      "abstain": "Skipped",
+      "info": "Info",
+      "info_waqaf": "Info · 2/4/6h"
+    },
+    "info_notes": {
+      "mad_arid_lissukun": "Valid at 2, 4, or 6 harakat on waqaf (must stay consistent within a session). AI reports duration for reference without judging right/wrong.",
+      "mad_layyin": "Valid at 2, 4, or 6 harakat on waqaf (consistent and ≤ mad 'arid lissukun). AI reports duration for reference without judging right/wrong.",
+      "abstain": "AI skipped scoring this target because vowel boundaries or reference baseline were not reliable enough.",
+      "generic": "This target is shown for duration reference only and is excluded from automated scoring."
+    },
+    "borderline_notes": {
+      "mad_thabii_borderline": "Borderline zone (near 3.50× upper cutoff). Please check whether it sounds like natural 2 harakat or slightly lengthened.",
+      "mad_4_5_borderline": "Borderline / gray zone (above 3.25× coarse cutoff). May be shorter than full 4–5 harakat — please verify.",
+      "mad_lazim_borderline": "Borderline / gray zone (above 5.50× coarse cutoff). May sound like 4–5 harakat rather than full 6 — please verify."
+    },
+    "feedback": {
+      "title": "Teacher Feedback",
+      "agree": "AI Correct",
+      "disagree": "AI Wrong",
+      "agreed_badge": "Agreed",
+      "disagreed_badge": "Flagged",
+      "harakat_label": "Teacher perceived harakat (optional)",
+      "note_label": "Note (optional)",
+      "note_placeholder": "e.g. recited naturally at 2 harakat, baseline looked slightly short...",
+      "save": "Save Feedback",
+      "saving": "Saving...",
+      "saved": "Feedback saved to database.",
+      "save_error": "Failed to save feedback."
+    },
+    "history": {
+      "title": "Recent Mad Lab Sessions",
+      "description": "Select a previous session to replay audio and add or update feedback.",
+      "green_count": "{count} ok",
+      "flagged_count": "{count} flagged",
+      "feedback_count": "{count} feedback",
+      "delete_aria": "Delete {surah} session history",
+      "delete_dialog_title": "Delete this recitation session?",
+      "delete_dialog_description": "The session {surah} ({ayahRange}), its audio recording in storage, and related teacher feedback will be permanently deleted.",
+      "delete_cancel": "Cancel",
+      "delete_confirm": "Delete Permanently",
+      "deleting": "Deleting...",
+      "delete_error": "Failed to delete session history."
+    },
+    "errors": {
+      "mic_denied": "Microphone access was denied or is unavailable in this browser.",
+      "analyze_failed": "Failed to analyze recording. Ensure the Python Mad Lab API is running."
+    },
+    "mushaf": {
+      "ayah_aria": "Ayah {number}",
+      "start_from_ayah_one": "Recitation starts directly at ayah 1 (basmalah is excluded from aligned analysis).",
+      "font_label": "Mushaf font",
+      "font_kfgqpc_hafs": "KFGQPC Uthmani HAFS",
+      "font_amiri_quran": "Amiri Quran"
+    }
+  },
   "pilot_teach": {
+    "mad_lab_link": "Mad Lab (AI Beta)",
     "title": "Teacher & Assessor Co-Pilot",
     "subtitle": "Review recitations independently with neutral observations, timestamped notes, and optional voice feedback.",
     "back_to_dashboard": "Back to dashboard",

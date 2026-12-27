@@ -139,6 +139,8 @@
 @theme inline {
   --font-latin: var(--font-latin);
   --font-arabic: var(--font-arabic);
+  --font-mushaf-hafs: var(--next-font-mushaf-hafs), var(--font-arabic), serif;
+  --font-mushaf-amiri: var(--next-font-mushaf-amiri), var(--font-arabic), serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -254,6 +256,16 @@
 
   html[lang='ar'] .prose blockquote {
     @apply text-2xl;
+  }
+}
+
+@layer utilities {
+  .font-mushaf-hafs {
+    font-family: var(--next-font-mushaf-hafs), var(--font-arabic), serif;
+  }
+
+  .font-mushaf-amiri {
+    font-family: var(--next-font-mushaf-amiri), var(--font-arabic), serif;
   }
 }
 

@@ -2,6 +2,7 @@ import { relations, sql } from 'drizzle-orm';
 import {
   boolean,
   check,
+  doublePrecision,
   index,
   integer,
   jsonb,
@@ -633,6 +634,145 @@ export const pendingOfflineDeletions = pgView('pending_offline_deletions', {
 }).existing();
 
 // =====================================================================
+// CLOSED-BETA MAD LAB (AI ANALYSIS & TEACHER FEEDBACK)
+// =====================================================================
+
+export type MadLabTargetStored = Readonly<{
+  target_key: string;
+  label: string;
+  rule_code: string | null;
+  word_index: number;
+  target_surface_text: string;
+  text_anchor_start: number;
+  text_anchor_end: number;
+  expected_min_harakat: number | null;
+  expected_max_harakat: number | null;
+  near_waqaf: boolean;
+  order_index: number;
+  start_ms: number | null;
+  end_ms: number | null;
+  duration_ms: number | null;
+  baseline_ms: number | null;
+  ratio: number | null;
+  estimated_harakat?: number | null;
+  verdict: string;
+  abstention_reason: string | null;
+  zone: 'yellow' | 'green' | 'red' | 'abstain' | 'info';
+  direction: 'short' | 'ok' | 'long' | null;
+  scored: boolean;
+}>;
+
+export type MadLabAnalysisStored = Readonly<{
+  schema_version: string;
+  calibration_version?: string;
+  harakat_slope?: number;
+  verse_id: string;
+  model_label: string;
+  method: string;
+  baseline_method: string;
+  status: string;
+  audio_duration_ms: number;
+  baseline_ms: number | null;
+  reference_count: number;
+  processing_ms: number;
+  thresholds: Readonly<
+    Record<
+      string,
+      Readonly<{ low_ratio: number | null; high_ratio: number | null }>
+    >
+  >;
+  targets: readonly MadLabTargetStored[];
+}>;
+
+export const madLabSessions = pgTable(
+  'mad_lab_sessions',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    pilotVerseId: uuid('pilot_verse_id')
+      .notNull()
+      .references(() => pilotVerses.id, { onDelete: 'restrict' }),
+    mode: text('mode').notNull(),
+    audioKey: text('audio_key').unique(),
+    mimeType: text('mime_type'),
+    sizeBytes: integer('size_bytes'),
+    audioDurationMs: integer('audio_duration_ms'),
+    modelLabel: text('model_label'),
+    baselineMethod: text('baseline_method'),
+    baselineMs: integer('baseline_ms'),
+    processingMs: integer('processing_ms'),
+    analysisJson: jsonb('analysis_json')
+      .$type<MadLabAnalysisStored>()
+      .notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index('idx_mls_user_created').on(table.userId, table.createdAt),
+    index('idx_mls_verse_created').on(table.pilotVerseId, table.createdAt),
+    check(
+      'chk_mls_mode_domain',
+      sql`${table.mode} IN ('guided_pace', 'free_ai', 'streaming_live')`,
+    ),
+    check(
+      'chk_mls_size_nonneg',
+      sql`${table.sizeBytes} IS NULL OR ${table.sizeBytes} >= 0`,
+    ),
+    check(
+      'chk_mls_duration_nonneg',
+      sql`${table.audioDurationMs} IS NULL OR ${table.audioDurationMs} >= 0`,
+    ),
+  ],
+);
+
+export const madLabFeedback = pgTable(
+  'mad_lab_feedback',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => madLabSessions.id, { onDelete: 'cascade' }),
+    reviewerId: text('reviewer_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    targetKey: text('target_key').notNull(),
+    ruleCode: tajwidRuleCodeEnum('rule_code'),
+    aiVerdict: text('ai_verdict').notNull(),
+    aiZone: text('ai_zone').notNull(),
+    aiRatio: doublePrecision('ai_ratio'),
+    agreesWithAi: boolean('agrees_with_ai').notNull(),
+    teacherPerceivedHarakat: smallint('teacher_perceived_harakat'),
+    note: text('note'),
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .$onUpdate(() => /* @__PURE__ */ new Date())
+      .notNull(),
+  },
+  (table) => [
+    unique('uq_mlf_session_reviewer_target').on(
+      table.sessionId,
+      table.reviewerId,
+      table.targetKey,
+    ),
+    index('idx_mlf_session').on(table.sessionId),
+    check(
+      'chk_mlf_target_key_nonempty',
+      sql`length(btrim(${table.targetKey})) > 0`,
+    ),
+    check(
+      'chk_mlf_harakat_range',
+      sql`${table.teacherPerceivedHarakat} IS NULL OR ${table.teacherPerceivedHarakat} BETWEEN 1 AND 7`,
+    ),
+  ],
+);
+
+// =====================================================================
 // RELATIONS
 // =====================================================================
 
@@ -790,3 +930,29 @@ export const researchExportItemsRelations = relations(
     }),
   }),
 );
+
+export const madLabSessionsRelations = relations(
+  madLabSessions,
+  ({ one, many }) => ({
+    user: one(user, {
+      fields: [madLabSessions.userId],
+      references: [user.id],
+    }),
+    pilotVerse: one(pilotVerses, {
+      fields: [madLabSessions.pilotVerseId],
+      references: [pilotVerses.id],
+    }),
+    feedbackItems: many(madLabFeedback),
+  }),
+);
+
+export const madLabFeedbackRelations = relations(madLabFeedback, ({ one }) => ({
+  session: one(madLabSessions, {
+    fields: [madLabFeedback.sessionId],
+    references: [madLabSessions.id],
+  }),
+  reviewer: one(user, {
+    fields: [madLabFeedback.reviewerId],
+    references: [user.id],
+  }),
+}));

@@ -30,7 +30,7 @@ const ALLOWED_AUDIO_MIME_SET: ReadonlySet<string> = new Set(
 export const MAX_PRESIGNED_GET_TTL_SEC = 900;
 export const MAX_PRESIGNED_PUT_TTL_SEC = 900;
 
-export type StorageKeyPrefix = 'submissions' | 'voice-notes';
+export type StorageKeyPrefix = 'submissions' | 'voice-notes' | 'mad-lab';
 
 export type StorageEnvInput = Readonly<{
   endpoint?: string;
@@ -279,6 +279,28 @@ export async function deleteAudioObject(
   const client = options?.client ?? createS3Client();
 
   await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
+}
+
+export async function putAudioObjectBytes(
+  params: Readonly<{
+    key: string;
+    contentType: string;
+    body: Uint8Array;
+  }>,
+  options?: Readonly<{ client?: S3Client; bucket?: string }>,
+): Promise<void> {
+  const mimeType = assertAllowedMimeType(params.contentType);
+  const bucket = options?.bucket ?? getStorageConfig().bucket;
+  const client = options?.client ?? createS3Client();
+
+  await client.send(
+    new PutObjectCommand({
+      Bucket: bucket,
+      Key: params.key,
+      ContentType: mimeType,
+      Body: params.body,
+    }),
+  );
 }
 
 export async function getAudioObjectBytes(

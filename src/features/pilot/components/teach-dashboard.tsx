@@ -521,11 +521,16 @@ export function TeachDashboard({ data }: TeachDashboardProps) {
           </div>
           <p className="text-sm text-muted-foreground">{t('subtitle')}</p>
         </div>
-        {data.isPilotAdmin ? (
+        <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline" className="min-h-11">
-            <Link href="/teach/admin/exports">{t('exports.link_label')}</Link>
+            <Link href="/teach/mad-lab">{t('mad_lab_link')}</Link>
           </Button>
-        ) : null}
+          {data.isPilotAdmin ? (
+            <Button asChild variant="outline" className="min-h-11">
+              <Link href="/teach/admin/exports">{t('exports.link_label')}</Link>
+            </Button>
+          ) : null}
+        </div>
       </div>
 
       {!data.hasTeacherTerms ? (

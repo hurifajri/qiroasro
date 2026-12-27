@@ -7,6 +7,7 @@ import {
   classes,
   classMembers,
   consents,
+  madLabSessions,
   reviews,
   storageDeletionOutbox,
   submissions,
@@ -110,6 +111,29 @@ export async function deleteUserAccount(
         .delete(classMembers)
         .where(eq(classMembers.studentId, existing.id));
     }
+
+    const labRows = await tx
+      .select({ audioKey: madLabSessions.audioKey })
+      .from(madLabSessions)
+      .where(eq(madLabSessions.userId, existing.id));
+    const labKeys = labRows
+      .map((row) => row.audioKey)
+      .filter((key): key is string => key !== null);
+    if (labKeys.length > 0) {
+      const insertedLabOutbox = await tx
+        .insert(storageDeletionOutbox)
+        .values(
+          labKeys.map((objectKey) => ({
+            objectKey,
+            reason: 'account_deletion',
+          })),
+        )
+        .returning();
+      outboxRows = [...outboxRows, ...insertedLabOutbox];
+    }
+    await tx
+      .delete(madLabSessions)
+      .where(eq(madLabSessions.userId, existing.id));
 
     await tx.delete(session).where(eq(session.userId, existing.id));
     await tx.delete(account).where(eq(account.userId, existing.id));

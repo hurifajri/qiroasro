@@ -919,7 +919,130 @@
       "verdict_not_applicable": "U/D"
     }
   },
+  "mad_lab": {
+    "title": "Med Laboratuvarı (Öğretmen Beta)",
+    "subtitle": "Etkileşimli med süresi egzersizi (rehberli tempo ve Method B AI ile serbest okuma).",
+    "beta_badge": "Öğretmen Beta · v_final",
+    "back_to_teach": "Panele dön",
+    "empty_verses_title": "Henüz pilot ayet eklenmedi",
+    "empty_verses_description": "4 pilot sureyi yüklemek için önce pnpm pilot:seed çalıştırın.",
+    "tabs": {
+      "guided": "Rehberli Tempo (Canlı)",
+      "free": "Serbest Okuma + AI Denetim",
+      "streaming": "Canlı Akış (Yakında)"
+    },
+    "guided": {
+      "title": "Rehberli Tempo Modu (Canlı)",
+      "description": "Seçtiğiniz tempoda ilerleyen çubukları takip edin. Yeşilde tutun ve kırmızıdan önce bırakın.",
+      "live_badge": "Canlı 60 FPS · Yerel",
+      "presets": {
+        "hadr": "Hadr",
+        "tadwir": "Tedvir",
+        "tahqiq": "Tahkik"
+      },
+      "legend": "Yeşil: doğru süre · Kırmızı: fazla uzun · Sarı: kısa",
+      "active_target": "Aktif hedef: {label} · {harakat} hareke",
+      "hold_meter_idle": "Mevcut ses süresi: {harakat} hareke",
+      "start": "Egzersizi Başlat ve Kaydet",
+      "stop": "Durdur",
+      "audit_with_ai": "Bu Kaydı AI ile Denetle (Method B)"
+    },
+    "free": {
+      "title": "Serbest Okuma + Method B AI Denetimi",
+      "description": "Doğal hızınızda okuyun. Ses R2'ye kaydedilir ve v_final modeli ile analiz edilir.",
+      "model_badge": "Method B · auto_clip · v_final",
+      "live_hold_label": "Canlı ses süresi önizleme: {harakat} hareke",
+      "start_record": "Serbest Kaydı Başlat",
+      "stop_and_analyze": "Durdur ve AI ile Analiz Et",
+      "analyzing": "Analiz ediliyor...",
+      "session_meta": "Model: {model} · taban {baseline} ms ({refs} ref) · {procSec} sn"
+    },
+    "player": {
+      "waveform_aria": "Med Laboratuvarı ses dalgası",
+      "load_error": "Ses yüklenemedi. Yeni bağlantı isteyin.",
+      "retry": "Yenile",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "mode_tight": "Tam med",
+      "mode_context": "+Bağlam",
+      "ai_span_hint": "AI aralığı: {startMs}–{endMs} ms"
+    },
+    "results": {
+      "title": "Her Med Hedefi için AI Sonuç Çubukları",
+      "description": "İlgili bölümü oynatmak ve öğretmen geri bildirimi vermek için çubuğa tıklayın.",
+      "ai_harakat": "AI: ~{harakat} hareke",
+      "ai_harakat_empty": "AI: ölçülemedi",
+      "ai_ratio": "AI oranı: {ratio}×",
+      "ai_ratio_empty": "AI oranı: ölçülemedi",
+      "ai_ratio_title": "AI oranı (süre ÷ taban)",
+      "ratio_explainer": "AI hareke tahminleri ünlü-taban süre oranından kalibre edilir (kalibrasyon katsayısı 1.55). Muttasıl, munfasıl ve lazım için otomatik üst sınır yoktur.",
+      "expected_harakat": "Olması gereken: {harakat} hareke",
+      "expected_waqaf_harakat": "Caiz: {harakat} hareke",
+      "ms_summary": "{durMs} ms / taban {baseMs} ms",
+      "ai_metric_title": "AI tahmini",
+      "expected_metric_title": "Doğru ölçü"
+    },
+    "zones": {
+      "green": "Doğru",
+      "yellow": "Kısa",
+      "red": "Uzun",
+      "abstain": "Atlandı",
+      "info": "Bilgi",
+      "info_waqaf": "Bilgi · 2/4/6h"
+    },
+    "info_notes": {
+      "mad_arid_lissukun": "Vakıf halinde 2, 4 veya 6 hareke caizdir (oturum boyunca tutarlı olmalıdır). AI süreyi bilgi amaçlı gösterir, doğru/yanlış hükmü vermez.",
+      "mad_layyin": "Vakıf halinde 2, 4 veya 6 hareke caizdir (tutarlı ve ≤ medd-i ârız). AI süreyi bilgi amaçlı gösterir.",
+      "abstain": "Ses sınırları veya referans taban süresi yeterince net olmadığı için AI bu hedefi atladı.",
+      "generic": "Bu hedef yalnızca süre bilgisi olarak gösterilir ve otomatik puanlamaya dahil edilmez."
+    },
+    "borderline_notes": {
+      "mad_thabii_borderline": "Sınır bölgesi (3.50× üst sınırına yakın). Doğal 2 hareke mi yoksa uzatılmış mı lütfen kontrol edin.",
+      "mad_4_5_borderline": "Sınır / gri bölge (3.25× kaba sınırının üzerinde). Tam 4–5 hareke olmayabilir — lütfen doğrulayın.",
+      "mad_lazim_borderline": "Sınır / gri bölge (5.50× kaba sınırının üzerinde). Tam 6 değil 4–5 hareke olabilir — lütfen doğrulayın."
+    },
+    "feedback": {
+      "title": "Öğretmen Geri Bildirimi",
+      "agree": "AI Doğru",
+      "disagree": "AI Hatalı",
+      "agreed_badge": "Uygun",
+      "disagreed_badge": "Düzeltme",
+      "harakat_label": "Duyulan hareke (isteğe bağlı)",
+      "note_label": "Not (isteğe bağlı)",
+      "note_placeholder": "Örn: doğal 2 hareke okundu...",
+      "save": "Geri Bildirimi Kaydet",
+      "saving": "Kaydediliyor...",
+      "saved": "Geri bildirim kaydedildi.",
+      "save_error": "Geri bildirim kaydedilemedi."
+    },
+    "history": {
+      "title": "Son Med Laboratuvarı Oturumları",
+      "description": "Sesi yeniden oynatmak ve geri bildirim güncellemek için bir oturum seçin.",
+      "green_count": "{count} doğru",
+      "flagged_count": "{count} işaretli",
+      "feedback_count": "{count} geri bildirim",
+      "delete_aria": "{surah} oturum geçmişini sil",
+      "delete_dialog_title": "Bu tilavet oturumu silinsin mi?",
+      "delete_dialog_description": "{surah} ({ayahRange}) oturumu, depolamadaki ses kaydı ve ilgili öğretmen geri bildirimleri kalıcı olarak silinecek.",
+      "delete_cancel": "İptal",
+      "delete_confirm": "Kalıcı Olarak Sil",
+      "deleting": "Siliniyor...",
+      "delete_error": "Oturum geçmişi silinemedi."
+    },
+    "errors": {
+      "mic_denied": "Mikrofon izni reddedildi veya kullanılamıyor.",
+      "analyze_failed": "Kayıt analiz edilemedi. Python API servisinin çalıştığından emin olun."
+    },
+    "mushaf": {
+      "ayah_aria": "Ayet {number}",
+      "start_from_ayah_one": "Tilavet doğrudan 1. ayetten başlar (besmele analize dahil değildir).",
+      "font_label": "Mushaf yazı tipi",
+      "font_kfgqpc_hafs": "KFGQPC Uthmani HAFS",
+      "font_amiri_quran": "Amiri Quran"
+    }
+  },
   "pilot_teach": {
+    "mad_lab_link": "Med Lab (AI Beta)",
     "title": "Öğretmen & Değerlendirici Paneli",
     "subtitle": "Kayıtları tarafsız gözlemler, zaman damgalı notlar ve isteğe bağlı sesli geri bildirimle bağımsız olarak inceleyin.",
     "back_to_dashboard": "Panele dön",

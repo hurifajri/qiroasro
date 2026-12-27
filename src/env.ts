@@ -58,6 +58,8 @@ export const env = createEnv({
     ASSESSOR_SAMPLE_PERCENT: intEnvSchema(30, 0, 100),
     CONSENT_EVIDENCE_RETENTION_DAYS: intEnvSchema(730, 1),
     PILOT_ADMIN_EMAILS: optional(string()),
+    MAD_API_URL: optional(pipe(string(), url(), minLength(1))),
+    MAD_API_TOKEN: optional(pipe(string(), minLength(1))),
   },
   runtimeEnv: {
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
@@ -78,5 +80,7 @@ export const env = createEnv({
     CONSENT_EVIDENCE_RETENTION_DAYS:
       process.env.CONSENT_EVIDENCE_RETENTION_DAYS,
     PILOT_ADMIN_EMAILS: process.env.PILOT_ADMIN_EMAILS,
+    MAD_API_URL: process.env.MAD_API_URL,
+    MAD_API_TOKEN: process.env.MAD_API_TOKEN,
   },
 });
