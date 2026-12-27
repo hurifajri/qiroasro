@@ -85,6 +85,32 @@ const MUSHAF_SURAH_META: Readonly<Record<string, MushafSurahMeta>> = {
       { ayahNumber: 5, startWord: 25, endWord: 29 },
     ],
   },
+  s104_a001_009: {
+    arabicTitle: 'سُورَةُ الهُمَزَةِ',
+    includesBasmalahAsAyahOne: false,
+    ayahRanges: [
+      { ayahNumber: 1, startWord: 0, endWord: 3 },
+      { ayahNumber: 2, startWord: 4, endWord: 7 },
+      { ayahNumber: 3, startWord: 8, endWord: 11 },
+      { ayahNumber: 4, startWord: 12, endWord: 16 },
+      { ayahNumber: 5, startWord: 17, endWord: 20 },
+      { ayahNumber: 6, startWord: 21, endWord: 23 },
+      { ayahNumber: 7, startWord: 24, endWord: 27 },
+      { ayahNumber: 8, startWord: 28, endWord: 30 },
+      { ayahNumber: 9, startWord: 31, endWord: 33 },
+    ],
+  },
+  s105_a001_005: {
+    arabicTitle: 'سُورَةُ الفِيلِ',
+    includesBasmalahAsAyahOne: false,
+    ayahRanges: [
+      { ayahNumber: 1, startWord: 0, endWord: 6 },
+      { ayahNumber: 2, startWord: 7, endWord: 11 },
+      { ayahNumber: 3, startWord: 12, endWord: 15 },
+      { ayahNumber: 4, startWord: 16, endWord: 19 },
+      { ayahNumber: 5, startWord: 20, endWord: 22 },
+    ],
+  },
   s106_a001_004: {
     arabicTitle: 'سُورَةُ قُرَيْشٍ',
     includesBasmalahAsAyahOne: false,
@@ -102,6 +128,17 @@ const MUSHAF_SURAH_META: Readonly<Record<string, MushafSurahMeta>> = {
       { ayahNumber: 1, startWord: 0, endWord: 4 },
       { ayahNumber: 2, startWord: 5, endWord: 11 },
       { ayahNumber: 3, startWord: 12, endWord: 19 },
+    ],
+  },
+  s111_a001_005: {
+    arabicTitle: 'سُورَةُ المَسَدِ',
+    includesBasmalahAsAyahOne: false,
+    ayahRanges: [
+      { ayahNumber: 1, startWord: 0, endWord: 4 },
+      { ayahNumber: 2, startWord: 5, endWord: 10 },
+      { ayahNumber: 3, startWord: 11, endWord: 14 },
+      { ayahNumber: 4, startWord: 15, endWord: 17 },
+      { ayahNumber: 5, startWord: 18, endWord: 22 },
     ],
   },
 };

@@ -920,8 +920,19 @@
     }
   },
   "mad_lab": {
-    "title": "Mad Lab (Teacher Beta)",
-    "subtitle": "Closed beta interactive mad duration trainer (guided tempo & free recitation with Method B AI).",
+    "title": "Mad & Ghunnah Lab (Teacher Beta)",
+    "subtitle": "Closed beta interactive duration trainer for mad and ghunnah (shaddah nun/mim, idgham, iqlab, ikhfa, and idzhar).",
+    "focus": {
+      "label": "Rule focus",
+      "mad": "Mad",
+      "ghunnah": "Ghunnah",
+      "both": "Both"
+    },
+    "ghunnah_levels": {
+      "akmal": "Akmal (full)",
+      "kamilah": "Kamilah (full)",
+      "naqishah": "Naqishah (short)"
+    },
     "beta_badge": "Teacher Beta · v_final",
     "back_to_teach": "Back to /teach",
     "empty_verses_title": "No pilot verses seeded yet",
@@ -978,6 +989,7 @@
       "ratio_explainer": "AI harakat estimates are calibrated from vowel-to-baseline ratio (calibration slope 1.55). Upper bounds are not auto-flagged for muttasil, munfasil, or lazim.",
       "expected_harakat": "Expected: {harakat} harakat",
       "expected_waqaf_harakat": "Valid: {harakat} harakat",
+      "expected_idzhar": "Short (1 harakat, no prolonged ghunnah)",
       "ms_summary": "{durMs} ms / baseline {baseMs} ms",
       "ai_metric_title": "AI estimate",
       "expected_metric_title": "Target rule"
@@ -999,7 +1011,9 @@
     "borderline_notes": {
       "mad_thabii_borderline": "Borderline zone (near 3.50× upper cutoff). Please check whether it sounds like natural 2 harakat or slightly lengthened.",
       "mad_4_5_borderline": "Borderline / gray zone (above 3.25× coarse cutoff). May be shorter than full 4–5 harakat — please verify.",
-      "mad_lazim_borderline": "Borderline / gray zone (above 5.50× coarse cutoff). May sound like 4–5 harakat rather than full 6 — please verify."
+      "mad_lazim_borderline": "Borderline / gray zone (above 5.50× coarse cutoff). May sound like 4–5 harakat rather than full 6 — please verify.",
+      "ghunnah_full_borderline": "Full ghunnah borderline zone (near edges of 3.50×–10.50×). Please verify whether the nasal hold sounds like a clean 2 harakat.",
+      "ghunnah_idzhar_borderline": "Idzhar borderline zone (approaching 3.50× upper cutoff). Please check that nun/mim stays crisp without prolonged nasalization."
     },
     "feedback": {
       "title": "Teacher Feedback",

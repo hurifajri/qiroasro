@@ -920,8 +920,19 @@
     }
   },
   "mad_lab": {
-    "title": "Makmal Mad (Beta Guru)",
-    "subtitle": "Ujian beta jurulatih panjang mad interaktif (tempo berpandu & bacaan bebas dengan AI Method B).",
+    "title": "Makmal Mad & Ghunnah (Beta Guru)",
+    "subtitle": "Latihan interaktif pengesanan tempoh mad dan kadar ghunnah (nun/mim bersabdu, idgham, iqlab, ikhfa, dan idzhar).",
+    "focus": {
+      "label": "Fokus hukum",
+      "mad": "Mad",
+      "ghunnah": "Ghunnah",
+      "both": "Kedua-dua"
+    },
+    "ghunnah_levels": {
+      "akmal": "Akmal (penuh)",
+      "kamilah": "Kamilah (penuh)",
+      "naqishah": "Naqishah (pendek)"
+    },
     "beta_badge": "Beta Guru · v_final",
     "back_to_teach": "Kembali ke /teach",
     "empty_verses_title": "Tiada ayat pilot lagi",
@@ -978,6 +989,7 @@
       "ratio_explainer": "Anggaran harakat AI dikalibrasi daripada nisbah tempoh vokal kepada asas 1 harakat (faktor kalibrasi 1.55). Had atas automatik belum ditetapkan bagi muttasil, munfasil, dan lazim.",
       "expected_harakat": "Sepatutnya: {harakat} harakat",
       "expected_waqaf_harakat": "Sah: {harakat} harakat",
+      "expected_idzhar": "Pendek (1 harakat, tanpa dengung panjang)",
       "ms_summary": "{durMs} ms / asas {baseMs} ms",
       "ai_metric_title": "Anggaran AI",
       "expected_metric_title": "Kadar betul"
@@ -999,7 +1011,9 @@
     "borderline_notes": {
       "mad_thabii_borderline": "Zon sempadan (hampir had atas 3.50×). Sila semak sama ada kedengaran 2 harakat biasa atau agak panjang.",
       "mad_4_5_borderline": "Zon sempadan / kelabu (di atas had kasar 3.25×). Mungkin belum cukup 4–5 harakat — sila sahkan.",
-      "mad_lazim_borderline": "Zon sempadan / kelabu (di atas had kasar 5.50×). Mungkin kedengaran 4–5 harakat, bukan 6 penuh — sila sahkan."
+      "mad_lazim_borderline": "Zon sempadan / kelabu (di atas had kasar 5.50×). Mungkin kedengaran 4–5 harakat, bukan 6 penuh — sila sahkan.",
+      "ghunnah_full_borderline": "Zon sempadan ghunnah penuh (di tepi julat 3.50×–10.50×). Sila semak sama ada kadar dengung tepat 2 harakat.",
+      "ghunnah_idzhar_borderline": "Zon sempadan idzhar (hampir had atas 3.50×). Sila pastikan nun/mim kekal jelas tanpa didengungkan."
     },
     "feedback": {
       "title": "Maklum Balas Guru",

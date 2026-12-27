@@ -26,6 +26,8 @@ import {
   formatAiHarakat,
   formatAiRatio,
   formatExpectedHarakat,
+  isGhunnahTarget,
+  isIdzharRule,
   isWaqafFlexibleRule,
   resolveBorderlineHintKey,
   resolveCalibratedHarakat,
@@ -104,6 +106,8 @@ export function MadFeedbackPanel({
   const aiHarakat = formatAiHarakat(resolveCalibratedHarakat(target));
   const expectedHarakat = formatExpectedHarakat(target);
   const isWaqafFlexible = isWaqafFlexibleRule(target.rule_code);
+  const isGhunnah = isGhunnahTarget(target);
+  const isIdzhar = isIdzharRule(target.rule_code);
   const infoNoteKey = resolveInfoNoteKey(target);
   const borderlineKey = resolveBorderlineHintKey(target);
   const zoneLabel =
@@ -132,6 +136,11 @@ export function MadFeedbackPanel({
             {fullWord}
           </span>{' '}
           · {target.label} · {target.rule_code ?? ''}
+          {isGhunnah && target.ghunnah_level ? (
+            <Badge variant="outline" className="ms-1.5 text-[10px]">
+              {t(`ghunnah_levels.${target.ghunnah_level}`)}
+            </Badge>
+          ) : null}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -156,7 +165,9 @@ export function MadFeedbackPanel({
                 {t('results.expected_metric_title')}
               </p>
               <p className="text-sm font-semibold text-foreground">
-                {expectedHarakat} h
+                {isIdzhar
+                  ? t('results.expected_idzhar')
+                  : `${expectedHarakat} h`}
               </p>
               <p className="font-mono text-[11px] text-muted-foreground">
                 {target.baseline_ms !== null

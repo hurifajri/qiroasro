@@ -920,8 +920,19 @@
     }
   },
   "mad_lab": {
-    "title": "Lab Mad (Beta Ustadz)",
-    "subtitle": "Uji coba detektor panjang mad interaktif (tempo terpandu & baca bebas dengan AI Method B).",
+    "title": "Lab Mad & Ghunnah (Beta Ustadz)",
+    "subtitle": "Uji coba detektor panjang mad dan kadar ghunnah (nun/mim tasydid, idgham, iqlab, ikhfa, dan idzhar) secara interaktif.",
+    "focus": {
+      "label": "Fokus hukum",
+      "mad": "Mad",
+      "ghunnah": "Ghunnah",
+      "both": "Keduanya"
+    },
+    "ghunnah_levels": {
+      "akmal": "Akmal (penuh)",
+      "kamilah": "Kamilah (penuh)",
+      "naqishah": "Naqishah (pendek)"
+    },
     "beta_badge": "Beta Ustadz · v_final",
     "back_to_teach": "Kembali ke /teach",
     "empty_verses_title": "Belum ada ayat pilot di database",
@@ -978,6 +989,7 @@
       "ratio_explainer": "Estimasi harakat AI dikalibrasi dari rasio durasi vokal terhadap baseline 1 harakat (faktor kalibrasi 1.55). Batas atas otomatis belum diterapkan untuk muttasil, munfasil, dan lazim.",
       "expected_harakat": "Seharusnya: {harakat} harakat",
       "expected_waqaf_harakat": "Sah: {harakat} harakat",
+      "expected_idzhar": "Pendek (1 harakat, tanpa dengung panjang)",
       "ms_summary": "{durMs} ms / baseline {baseMs} ms",
       "ai_metric_title": "Menurut AI",
       "expected_metric_title": "Kadar benar"
@@ -999,7 +1011,9 @@
     "borderline_notes": {
       "mad_thabii_borderline": "Zona perbatasan (mendekati batas atas 3.50×). Mohon ustadz cek apakah terdengar 2 harakat wajar atau mulai memanjang.",
       "mad_4_5_borderline": "Zona perbatasan / abu-abu (di atas batas kasar 3.25×). Belum tentu 4–5 harakat sempurna — mohon verifikasi ustadz.",
-      "mad_lazim_borderline": "Zona perbatasan / abu-abu (di atas batas kasar 5.50×). Bisa jadi terdengar 4–5 harakat, bukan 6 penuh — mohon verifikasi ustadz."
+      "mad_lazim_borderline": "Zona perbatasan / abu-abu (di atas batas kasar 5.50×). Bisa jadi terdengar 4–5 harakat, bukan 6 penuh — mohon verifikasi ustadz.",
+      "ghunnah_full_borderline": "Zona perbatasan ghunnah penuh (di tepi rentang 3.50×–10.50×). Mohon ustadz cek apakah kadar dengung sudah pas 2 harakat.",
+      "ghunnah_idzhar_borderline": "Zona perbatasan idzhar (mendekati batas atas 3.50×). Mohon cek apakah nun/mim sudah jelas tanpa didengungkan."
     },
     "feedback": {
       "title": "Feedback Ustadz",

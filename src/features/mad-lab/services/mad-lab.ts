@@ -27,6 +27,7 @@ import {
 } from '@/lib/storage';
 import { RULE_CODES, type RuleCode } from '@/lib/tajwid-rules';
 
+import { getGhunnahTargetsForVerse } from '../lib/ghunnah-catalog';
 import type {
   MadLabAnalysisPayload,
   MadLabFeedbackRecord,
@@ -182,6 +183,8 @@ export async function getMadLabWorkspaceData(
     const existing = targetsByVerse.get(row.pilotVerseId) ?? [];
     existing.push({
       targetKey: row.targetKey,
+      category: 'mad',
+      ghunnahLevel: null,
       label: row.label,
       ruleCode: row.ruleCode,
       wordIndex: row.wordIndex,
@@ -198,6 +201,7 @@ export async function getMadLabWorkspaceData(
   const verses: MadLabVerseData[] = verseRows.map((row) => ({
     ...row,
     targets: targetsByVerse.get(row.id) ?? [],
+    ghunnahTargets: getGhunnahTargetsForVerse(row.verseKey),
   }));
 
   const sessionRows = await database
@@ -277,6 +281,7 @@ async function callPythonMadAnalyzer(
   const endpoint = new URL(`${apiUrl}/v1/analyze-mad`);
   endpoint.searchParams.set('verse_id', input.verseKey);
   endpoint.searchParams.set('baseline_method', input.baselineMethod);
+  endpoint.searchParams.set('analysis_scope', 'both');
 
   const headers: Record<string, string> = {
     'Content-Type': 'audio/wav',
@@ -507,10 +512,12 @@ export async function upsertMadLabFeedback(
     );
   }
 
-  const ruleCode: RuleCode | null =
-    target.rule_code && RULE_CODE_SET.has(target.rule_code)
-      ? (target.rule_code as RuleCode)
-      : null;
+  let ruleCode: RuleCode | null = null;
+  if (target.rule_code && RULE_CODE_SET.has(target.rule_code)) {
+    ruleCode = target.rule_code as RuleCode;
+  } else if (target.category === 'ghunnah') {
+    ruleCode = 'sifat_ghunnah';
+  }
 
   const trimmedNote = input.note ? input.note.trim() : null;
   const [saved] = await database

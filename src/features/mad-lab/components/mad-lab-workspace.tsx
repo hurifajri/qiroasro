@@ -25,6 +25,7 @@ import { Link } from '@/i18n/navigation';
 import { useMushafFont } from '../lib/mushaf-font-store';
 import type { MushafFontId } from '../lib/mushaf-layout';
 import type {
+  LabFocusFilter,
   MadLabFeedbackRecord,
   MadLabSessionDetail,
   MadLabSessionSummary,
@@ -79,6 +80,7 @@ export function MadLabWorkspace({ data }: MadLabWorkspaceProps) {
   const [selectedVerseId, setSelectedVerseId] = useState<string>(
     data.verses[0]?.id ?? '',
   );
+  const [focusFilter, setFocusFilter] = useState<LabFocusFilter>('both');
   const [activeTab, setActiveTab] = useState<string>('guided');
   const [activeSession, setActiveSession] =
     useState<MadLabSessionDetail | null>(null);
@@ -245,11 +247,31 @@ export function MadLabWorkspace({ data }: MadLabWorkspaceProps) {
                 {data.verses.map((verse) => (
                   <SelectItem key={verse.id} value={verse.id}>
                     {verse.surahName} ({verse.ayahRange}) ·{' '}
-                    {verse.targets.length}
+                    {verse.targets.length} mad · {verse.ghunnahTargets.length}{' '}
+                    ghunnah
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
+
+            <div
+              role="group"
+              aria-label={t('focus.label')}
+              className="flex items-center gap-1 rounded-md border bg-muted/30 p-0.5"
+            >
+              {(['mad', 'ghunnah', 'both'] as const).map((option) => (
+                <Button
+                  key={option}
+                  type="button"
+                  size="sm"
+                  variant={focusFilter === option ? 'default' : 'ghost'}
+                  className="h-8 px-2.5 text-xs"
+                  onClick={() => setFocusFilter(option)}
+                >
+                  {t(`focus.${option}`)}
+                </Button>
+              ))}
+            </div>
 
             <div className="flex items-center gap-2">
               <span className="text-xs text-muted-foreground">
@@ -286,6 +308,7 @@ export function MadLabWorkspace({ data }: MadLabWorkspaceProps) {
             <TabsContent value="guided" className="mt-4">
               <MadGuidedStage
                 verse={selectedVerse}
+                focusFilter={focusFilter}
                 mushafFont={mushafFont}
                 isAnalyzing={isAnalyzing}
                 onAuditRecordedWav={(blob) =>
@@ -297,6 +320,7 @@ export function MadLabWorkspace({ data }: MadLabWorkspaceProps) {
             <TabsContent value="free" className="mt-4">
               <MadFreeStage
                 verse={selectedVerse}
+                focusFilter={focusFilter}
                 mushafFont={mushafFont}
                 session={activeSession}
                 isAnalyzing={isAnalyzing}

@@ -920,8 +920,19 @@
     }
   },
   "mad_lab": {
-    "title": "Med Laboratuvarı (Öğretmen Beta)",
-    "subtitle": "Etkileşimli med süresi egzersizi (rehberli tempo ve Method B AI ile serbest okuma).",
+    "title": "Med & Gunne Laboratuvarı (Öğretmen Beta)",
+    "subtitle": "Med ve gunne süreleri için etkileşimli beta eğitmeni (şeddeli nun/mim, idgam, iklab, ihfa ve izhar).",
+    "focus": {
+      "label": "Kural odağı",
+      "mad": "Med",
+      "ghunnah": "Gunne",
+      "both": "Her ikisi"
+    },
+    "ghunnah_levels": {
+      "akmal": "Ekmel (tam)",
+      "kamilah": "Kâmile (tam)",
+      "naqishah": "Nâkısa (kısa)"
+    },
     "beta_badge": "Öğretmen Beta · v_final",
     "back_to_teach": "Panele dön",
     "empty_verses_title": "Henüz pilot ayet eklenmedi",
@@ -978,6 +989,7 @@
       "ratio_explainer": "AI hareke tahminleri ünlü-taban süre oranından kalibre edilir (kalibrasyon katsayısı 1.55). Muttasıl, munfasıl ve lazım için otomatik üst sınır yoktur.",
       "expected_harakat": "Olması gereken: {harakat} hareke",
       "expected_waqaf_harakat": "Caiz: {harakat} hareke",
+      "expected_idzhar": "Kısa (1 hareke, uzatılmış gunne yok)",
       "ms_summary": "{durMs} ms / taban {baseMs} ms",
       "ai_metric_title": "AI tahmini",
       "expected_metric_title": "Doğru ölçü"
@@ -999,7 +1011,9 @@
     "borderline_notes": {
       "mad_thabii_borderline": "Sınır bölgesi (3.50× üst sınırına yakın). Doğal 2 hareke mi yoksa uzatılmış mı lütfen kontrol edin.",
       "mad_4_5_borderline": "Sınır / gri bölge (3.25× kaba sınırının üzerinde). Tam 4–5 hareke olmayabilir — lütfen doğrulayın.",
-      "mad_lazim_borderline": "Sınır / gri bölge (5.50× kaba sınırının üzerinde). Tam 6 değil 4–5 hareke olabilir — lütfen doğrulayın."
+      "mad_lazim_borderline": "Sınır / gri bölge (5.50× kaba sınırının üzerinde). Tam 6 değil 4–5 hareke olabilir — lütfen doğrulayın.",
+      "ghunnah_full_borderline": "Tam gunne sınır bölgesi (3.50×–10.50× aralığının kenarında). Gunne süresinin 2 hareke olduğunu doğrulayın.",
+      "ghunnah_idzhar_borderline": "İzhar sınır bölgesi (3.50× üst sınırına yakın). Nun/mim harfinin uzatılmadan net okunduğunu kontrol edin."
     },
     "feedback": {
       "title": "Öğretmen Geri Bildirimi",

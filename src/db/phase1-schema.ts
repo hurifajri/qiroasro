@@ -639,6 +639,8 @@ export const pendingOfflineDeletions = pgView('pending_offline_deletions', {
 
 export type MadLabTargetStored = Readonly<{
   target_key: string;
+  category?: 'mad' | 'ghunnah';
+  ghunnah_level?: 'akmal' | 'kamilah' | 'naqishah' | null;
   label: string;
   rule_code: string | null;
   word_index: number;
@@ -665,6 +667,8 @@ export type MadLabTargetStored = Readonly<{
 export type MadLabAnalysisStored = Readonly<{
   schema_version: string;
   calibration_version?: string;
+  ghunnah_calibration_version?: string;
+  analysis_scope?: 'mad' | 'ghunnah' | 'both';
   harakat_slope?: number;
   verse_id: string;
   model_label: string;
@@ -676,6 +680,12 @@ export type MadLabAnalysisStored = Readonly<{
   reference_count: number;
   processing_ms: number;
   thresholds: Readonly<
+    Record<
+      string,
+      Readonly<{ low_ratio: number | null; high_ratio: number | null }>
+    >
+  >;
+  ghunnah_thresholds?: Readonly<
     Record<
       string,
       Readonly<{ low_ratio: number | null; high_ratio: number | null }>

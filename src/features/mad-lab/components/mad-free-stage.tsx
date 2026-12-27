@@ -22,10 +22,15 @@ import {
   startMadAudioCapture,
 } from '../lib/mad-audio-engine';
 import {
+  filterAnalysisTargetsByFocus,
+  mergeVerseTargetsByFocus,
+} from '../lib/mad-target-display';
+import {
   buildSingleTargetWordSegments,
   type MushafFontId,
 } from '../lib/mushaf-layout';
 import type {
+  LabFocusFilter,
   MadLabSessionDetail,
   MadLabVerseData,
   MadTargetAnalysis,
@@ -41,6 +46,7 @@ import { MadVerseDisplay } from './mad-verse-display';
 
 type MadFreeStageProps = Readonly<{
   verse: MadLabVerseData;
+  focusFilter: LabFocusFilter;
   mushafFont: MushafFontId;
   session: MadLabSessionDetail | null;
   isAnalyzing: boolean;
@@ -61,6 +67,7 @@ function computeLiveHoldTone(harakat: number): string {
 
 export function MadFreeStage({
   verse,
+  focusFilter,
   mushafFont,
   session,
   isAnalyzing,
@@ -92,9 +99,17 @@ export function MadFreeStage({
     };
   }, []);
 
-  const targets = useMemo(
+  const allTargets = useMemo(
     () => session?.analysis.targets ?? [],
     [session?.analysis.targets],
+  );
+  const targets = useMemo(
+    () => filterAnalysisTargetsByFocus(allTargets, focusFilter),
+    [allTargets, focusFilter],
+  );
+  const verseTargets = useMemo(
+    () => mergeVerseTargetsByFocus(verse, focusFilter),
+    [verse, focusFilter],
   );
   const maxDurationMs = useMemo(() => {
     const vals = targets
@@ -187,7 +202,7 @@ export function MadFreeStage({
             ayahRange={verse.ayahRange}
             arabicTextNormalized={verse.arabicTextNormalized}
             words={verse.words}
-            targets={verse.targets}
+            targets={verseTargets}
             zoneByTargetKey={isRecording ? {} : zoneByTargetKey}
             selectedTargetKey={
               isRecording ? null : (activeTarget?.target_key ?? null)

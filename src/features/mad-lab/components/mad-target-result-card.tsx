@@ -11,6 +11,8 @@ import {
   formatAiHarakat,
   formatAiRatio,
   formatExpectedHarakat,
+  isGhunnahTarget,
+  isIdzharRule,
   isWaqafFlexibleRule,
   resolveBorderlineHintKey,
   resolveCalibratedHarakat,
@@ -104,12 +106,24 @@ export function MadTargetResultCard({
   const aiHarakat = formatAiHarakat(resolveCalibratedHarakat(target));
   const expectedHarakat = formatExpectedHarakat(target);
   const isWaqafFlexible = isWaqafFlexibleRule(target.rule_code);
+  const isGhunnah = isGhunnahTarget(target);
+  const isIdzhar = isIdzharRule(target.rule_code);
   const infoNoteKey = resolveInfoNoteKey(target);
   const borderlineKey = resolveBorderlineHintKey(target);
   const zoneLabel =
     isWaqafFlexible && target.zone === 'info'
       ? t('zones.info_waqaf')
       : t(`zones.${target.zone}`);
+  let expectedLabel = t('results.expected_harakat', {
+    harakat: expectedHarakat,
+  });
+  if (isWaqafFlexible) {
+    expectedLabel = t('results.expected_waqaf_harakat', {
+      harakat: expectedHarakat,
+    });
+  } else if (isIdzhar) {
+    expectedLabel = t('results.expected_idzhar');
+  }
   const msSummary = formatDurationSummary(target, (durMs, baseMs) =>
     t('results.ms_summary', { durMs, baseMs }),
   );
@@ -137,6 +151,11 @@ export function MadTargetResultCard({
           <span className="font-mono text-[11px] text-muted-foreground">
             {target.rule_code ?? ''}
           </span>
+          {isGhunnah && target.ghunnah_level ? (
+            <Badge variant="outline" className="text-[10px]">
+              {t(`ghunnah_levels.${target.ghunnah_level}`)}
+            </Badge>
+          ) : null}
         </div>
         <div className="flex items-center gap-1.5">
           {feedback ? (
@@ -168,11 +187,7 @@ export function MadTargetResultCard({
             ? t('results.ai_harakat', { harakat: aiHarakat })
             : t('results.ai_harakat_empty')}
         </span>
-        <span className="text-muted-foreground">
-          {isWaqafFlexible
-            ? t('results.expected_waqaf_harakat', { harakat: expectedHarakat })
-            : t('results.expected_harakat', { harakat: expectedHarakat })}
-        </span>
+        <span className="text-muted-foreground">{expectedLabel}</span>
       </div>
 
       <div className="flex flex-wrap justify-between font-mono text-[11px] text-muted-foreground">

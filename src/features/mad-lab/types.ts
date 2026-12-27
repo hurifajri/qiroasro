@@ -5,6 +5,10 @@ import type {
 
 export type MadLabMode = 'guided_pace' | 'free_ai' | 'streaming_live';
 
+export type LabFocusFilter = 'mad' | 'ghunnah' | 'both';
+
+export type GhunnahLevel = 'akmal' | 'kamilah' | 'naqishah';
+
 export type MadZone = 'yellow' | 'green' | 'red' | 'abstain' | 'info';
 
 export type MadDirection = 'short' | 'ok' | 'long' | null;
@@ -32,6 +36,8 @@ export type MadLabAnalysisPayload = MadLabAnalysisStored;
 
 export type MadLabAssessTarget = Readonly<{
   targetKey: string;
+  category?: 'mad' | 'ghunnah';
+  ghunnahLevel?: GhunnahLevel | null;
   label: string;
   ruleCode: string | null;
   wordIndex: number;
@@ -51,6 +57,7 @@ export type MadLabVerseData = Readonly<{
   arabicTextNormalized: string;
   words: readonly string[];
   targets: readonly MadLabAssessTarget[];
+  ghunnahTargets: readonly MadLabAssessTarget[];
 }>;
 
 export type MadLabFeedbackRecord = Readonly<{

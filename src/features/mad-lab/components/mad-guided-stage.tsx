@@ -27,12 +27,19 @@ import {
   type MadAudioCaptureHandle,
   startMadAudioCapture,
 } from '../lib/mad-audio-engine';
+import { mergeVerseTargetsByFocus } from '../lib/mad-target-display';
 import { MUSHAF_FONT_CLASS, type MushafFontId } from '../lib/mushaf-layout';
-import type { LiveMadMeterEvent, MadLabVerseData, MadZone } from '../types';
+import type {
+  LabFocusFilter,
+  LiveMadMeterEvent,
+  MadLabVerseData,
+  MadZone,
+} from '../types';
 import { MadVerseDisplay } from './mad-verse-display';
 
 type MadGuidedStageProps = Readonly<{
   verse: MadLabVerseData;
+  focusFilter: LabFocusFilter;
   mushafFont: MushafFontId;
   isAnalyzing: boolean;
   onAuditRecordedWav: (wavBlob: Blob) => void;
@@ -50,6 +57,7 @@ const METER_BAR_CLASS: Readonly<Record<LiveMadMeterEvent['zone'], string>> = {
 
 export function MadGuidedStage({
   verse,
+  focusFilter,
   mushafFont,
   isAnalyzing,
   onAuditRecordedWav,
@@ -86,9 +94,14 @@ export function MadGuidedStage({
   const cueZonesRef = useRef<Record<string, MadZone>>({});
   const [cueZones, setCueZones] = useState<Record<string, MadZone>>({});
 
+  const visibleTargets = useMemo(
+    () => mergeVerseTargetsByFocus(verse, focusFilter),
+    [verse, focusFilter],
+  );
+
   const schedule = useMemo(
-    () => buildGuidedPaceSchedule(verse.targets, harakatMs),
-    [verse.targets, harakatMs],
+    () => buildGuidedPaceSchedule(visibleTargets, harakatMs),
+    [visibleTargets, harakatMs],
   );
 
   function stopLoopAndCapture(keepBlob: boolean): void {
@@ -220,7 +233,7 @@ export function MadGuidedStage({
           ayahRange={verse.ayahRange}
           arabicTextNormalized={verse.arabicTextNormalized}
           words={verse.words}
-          targets={verse.targets}
+          targets={visibleTargets}
           zoneByTargetKey={cueZones}
           selectedTargetKey={null}
           activeTargetKey={meterEvent.targetKey}

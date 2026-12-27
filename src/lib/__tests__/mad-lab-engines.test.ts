@@ -9,9 +9,11 @@ import {
   evaluateGuidedFrame,
 } from '@/features/mad-lab/lib/guided-pace-engine';
 import {
+  filterAnalysisTargetsByFocus,
   formatAiHarakat,
   formatAiRatio,
   formatExpectedHarakat,
+  isGhunnahTarget,
   resolveBorderlineHintKey,
   resolveCalibratedHarakat,
   resolveInfoNoteKey,
@@ -375,4 +377,141 @@ void test('mad_lab i18n keys match identically across all 5 locales including hi
       `mad_lab key mismatch for locale ${locale}`,
     );
   }
+});
+
+void test('lab_ghunnah_catalog covers 7 surahs and 8 rules with clean mushaf layout and display helpers', () => {
+  const catalog = JSON.parse(
+    readFileSync(
+      path.resolve(process.cwd(), 'lab_ghunnah_catalog.json'),
+      'utf8',
+    ),
+  ) as {
+    extra_verses: {
+      verse_id: string;
+      arabic_text_normalized: string;
+      words: string[];
+      targets: {
+        target_key: string;
+        role: string;
+        word_index: number;
+        order_index: number;
+        text_anchor_start: number;
+        text_anchor_end: number;
+      }[];
+    }[];
+    ghunnah_targets_by_verse: Record<
+      string,
+      {
+        target_key: string;
+        rule_code: string;
+        ghunnah_level: string;
+        text_anchor_start: number;
+        text_anchor_end: number;
+        target_surface_text: string;
+      }[]
+    >;
+  };
+
+  assert.equal(catalog.extra_verses.length, 3);
+  assert.equal(Object.keys(catalog.ghunnah_targets_by_verse).length, 7);
+
+  const expectedCounts: Record<string, number> = {
+    s104_a001_009: 9,
+    s105_a001_005: 5,
+    s111_a001_005: 5,
+  };
+  for (const verse of catalog.extra_verses) {
+    const assess = verse.targets
+      .filter((t) => t.role === 'assess')
+      .map((t) => ({
+        targetKey: t.target_key,
+        wordIndex: t.word_index,
+        orderIndex: t.order_index,
+        textAnchorStart: t.text_anchor_start,
+        textAnchorEnd: t.text_anchor_end,
+      }));
+    const ayahs = buildMushafAyahs({
+      verseKey: verse.verse_id,
+      words: verse.words,
+      arabicTextNormalized: verse.arabic_text_normalized,
+      targets: assess,
+    });
+    assert.equal(ayahs.length, expectedCounts[verse.verse_id]);
+    assert.deepEqual(
+      ayahs.flatMap((a) => a.words.map((w) => w.text)),
+      verse.words,
+    );
+  }
+
+  const allGhunnah = Object.values(catalog.ghunnah_targets_by_verse).flat();
+  assert.equal(allGhunnah.length, 42);
+  const rules = new Set(allGhunnah.map((item) => item.rule_code));
+  assert.deepEqual(
+    [...rules].sort((a, b) => a.localeCompare(b)),
+    [
+      'ghunnah_musyaddadah',
+      'idgham_bighunnah',
+      'idgham_mimi',
+      'idzhar_halqi',
+      'idzhar_syafawi',
+      'ikhfa_haqiqi',
+      'ikhfa_syafawi',
+      'iqlab',
+    ],
+  );
+
+  assert.equal(
+    isGhunnahTarget({ category: 'ghunnah', rule_code: 'iqlab' }),
+    true,
+  );
+  assert.equal(
+    isGhunnahTarget({ category: 'mad', rule_code: 'mad_thabii' }),
+    false,
+  );
+  assert.equal(
+    formatAiHarakat(
+      resolveCalibratedHarakat({
+        category: 'ghunnah',
+        rule_code: 'ghunnah_musyaddadah',
+        ratio: 6.4,
+      }),
+    ),
+    '2',
+  );
+  assert.equal(
+    formatAiHarakat(
+      resolveCalibratedHarakat({
+        category: 'ghunnah',
+        rule_code: 'idzhar_halqi',
+        ratio: 2.5,
+      }),
+    ),
+    '1',
+  );
+  assert.equal(
+    resolveBorderlineHintKey({
+      category: 'ghunnah',
+      rule_code: 'idzhar_halqi',
+      zone: 'green',
+      ratio: 3.1,
+    }),
+    'ghunnah_idzhar_borderline',
+  );
+  assert.equal(
+    resolveBorderlineHintKey({
+      category: 'ghunnah',
+      rule_code: 'idgham_mimi',
+      zone: 'green',
+      ratio: 4.0,
+    }),
+    'ghunnah_full_borderline',
+  );
+
+  const mixed = [
+    { target_key: 'm1', category: 'mad' as const, rule_code: 'mad_thabii' },
+    { target_key: 'g1', category: 'ghunnah' as const, rule_code: 'iqlab' },
+  ];
+  assert.equal(filterAnalysisTargetsByFocus(mixed, 'mad').length, 1);
+  assert.equal(filterAnalysisTargetsByFocus(mixed, 'ghunnah').length, 1);
+  assert.equal(filterAnalysisTargetsByFocus(mixed, 'both').length, 2);
 });
